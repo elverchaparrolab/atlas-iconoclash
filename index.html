@@ -74,7 +74,7 @@
         <h2>Recorrido</h2>
         <ol class="recorrido">
           <li><span><b>Imágenes.</b> El archivo. Cada pieza tiene su ficha con autor, fecha, fuente y crédito.</span></li>
-          <li><span><b>Atlas.</b> Láminas donde las piezas se relacionan. Se leen como intervalo (Warburg), como montaje (Benjamin) o como red en litigio (Latour).</span></li>
+          <li><span><b>Atlas.</b> Láminas donde las piezas se relacionan. Se leen como intervalo (Warburg), como montaje (Benjamin) o como red en tensión (Latour).</span></li>
           <li><span><b>Palimpsesto</b> (dentro del Atlas). Las láminas apiladas como estratos de tiempo, del siglo XVII a hoy. Las líneas verdes son constelaciones, las rojas fallas y las ámbar afloramientos (<em>Nachleben</em>).</span></li>
           <li><span><b>Ejercicios</b> (dentro del Atlas). Casos trabajados con un método. El primero, <em>La lengua cercenada</em>, sigue el método de Warburg.</span></li>
           <li><span><b>Investigaciones.</b> La revisión de literatura que sostiene el proyecto, en dos líneas: “arte y archivo” y “arte, estética y política”, esta última desde Rancière.</span></li>
@@ -97,7 +97,7 @@
       <div class="puertas">
         <div class="puerta"><span class="rot">Warburg</span><h3>Intervalo iconoclasta</h3><span class="prox">Próximamente</span><p>Láminas sobre fondo negro. Lo que importa es el hueco entre una imagen y la siguiente.</p></div>
         <div class="puerta"><span class="rot">Benjamin</span><h3>Montaje en suspenso</h3><span class="prox">Próximamente</span><p>Montajes que se dejan abiertos, sin cerrar su sentido. Mesas de trabajo con fecha y notas.</p></div>
-        <div class="puerta"><span class="rot">Latour</span><h3>Constelación en litigio</h3><p>Mapas de relaciones con dirección, que se pueden superponer como estratos.</p></div>
+        <div class="puerta"><span class="rot">Latour</span><h3>Constelación en tensión</h3><p>Mapas de relaciones con dirección, que se pueden superponer como estratos.</p></div>
       </div>
       <div class="lamina" role="group" aria-label="Lámina de muestra">
         <figure><div class="ph"><span>Hans Bellmer, <em>La Poupée</em>, 1934-1936<br>imagen pendiente de permiso</span></div><figcaption>Bellmer · <em>La Poupée</em> · 1934-1936<br>MoMA, Nueva York · © ADAGP, París<br><a href="https://www.moma.org/collection/works/92609" target="_blank" rel="noopener">ver en el museo ↗</a></figcaption></figure>
@@ -131,7 +131,7 @@
 
 <section class="vista" data-vista="constelacion" hidden>
   <div class="cab-vista banda-lam">
-    <div class="rot">Constelación en litigio</div>
+    <div class="rot">Constelación en tensión</div>
     <h1 id="titulo-mapa">Cuerpo / ominoso</h1>
     <p id="ayuda-mapa"></p>
   </div>
@@ -156,7 +156,7 @@
       <div id="modo-mapa">
         <svg id="grafo" class="plano" role="group" aria-label="Mapa de relaciones de la lámina elegida"></svg>
         <div class="ctrl">
-          <button id="b-litigio" aria-pressed="false">Solo relaciones en litigio</button>
+          <button id="b-litigio" aria-pressed="false">Solo relaciones en tensión</button>
           <button id="b-frag" aria-pressed="false">Mostrar fragmentos</button>
           <button id="b-reset">Volver al centro</button>
         </div>
@@ -194,7 +194,7 @@
       <div class="ley" role="group" aria-label="Leyenda">
         <div class="solo-mapa"><svg viewBox="0 0 46 10"><line x1="2" y1="5" x2="38" y2="5" style="stroke:var(--texto)" stroke-width="1.2"/><path d="M36,1 L44,5 L36,9 Z" style="fill:var(--texto)"/></svg>unidireccional</div>
         <div class="solo-mapa"><svg viewBox="0 0 46 10"><path d="M10,1 L2,5 L10,9 Z" style="fill:var(--texto)"/><line x1="8" y1="5" x2="38" y2="5" style="stroke:var(--texto)" stroke-width="1.2"/><path d="M36,1 L44,5 L36,9 Z" style="fill:var(--texto)"/></svg>bidireccional</div>
-        <div><svg viewBox="0 0 46 10"><line x1="2" y1="5" x2="44" y2="5" style="stroke:var(--litigio)" stroke-width="1.2" stroke-dasharray="4 3"/></svg>en litigio</div>
+        <div><svg viewBox="0 0 46 10"><line x1="2" y1="5" x2="44" y2="5" style="stroke:var(--litigio)" stroke-width="1.2" stroke-dasharray="4 3"/></svg>en tensión</div>
         <div class="solo-pila"><svg viewBox="0 0 46 10"><line x1="2" y1="5" x2="38" y2="5" style="stroke:var(--cruce)" stroke-width="2"/><path d="M36,1 L44,5 L36,9 Z" style="fill:var(--cruce)"/></svg>constelación</div>
         <div class="solo-pila"><svg viewBox="0 0 46 10"><line x1="2" y1="5" x2="38" y2="5" style="stroke:var(--falla)" stroke-width="2" stroke-dasharray="5 3"/><path d="M36,1 L44,5 L36,9 Z" style="fill:var(--falla)"/></svg>falla</div>
         <div class="solo-pila"><svg viewBox="0 0 46 10"><line x1="23" y1="0" x2="23" y2="10" style="stroke:var(--aflora)" stroke-width="2.5"/></svg>afloramiento (Nachleben)</div>
@@ -339,12 +339,12 @@
       <div class="paso"><span class="n">1</span><h3>Recolectar</h3><p>Obras, exposiciones, fotogramas, prensa, enlaces a videos, textos, planos.</p><span class="donde">carpeta de entrada</span></div>
       <div class="paso"><span class="n">2</span><h3>Fichar</h3><p>Una fila por pieza: tipo, autor, fecha, lugar, fuente, licencia.</p><span class="donde">hoja de cálculo</span></div>
       <div class="paso"><span class="n">3</span><h3>Nombrar</h3><p>Uno a tres términos del tesauro por pieza: cuerpo, ominoso, abyecto…</p><span class="donde">hoja · columna términos</span></div>
-      <div class="paso"><span class="n">4</span><h3>Relacionar</h3><p>Desde, hacia, dirección, tipo de relación, si está en litigio, una nota.</p><span class="donde">Obsidian</span></div>
+      <div class="paso"><span class="n">4</span><h3>Relacionar</h3><p>Desde, hacia, dirección, tipo de relación, si está en tensión, una nota.</p><span class="donde">Obsidian</span></div>
       <div class="paso"><span class="n">5</span><h3>Montar</h3><p>Elegir un centro y armar el mapa o la lámina. Recortar fragmentos.</p><span class="donde">Obsidian · nota de mapa</span></div>
       <div class="paso"><span class="n">6</span><h3>Publicar</h3><p>Un script lee hoja y notas, valida fuentes y genera el sitio.</p><span class="donde">GitHub Pages + Hugging Face</span></div>
       <div class="paso"><span class="n">7</span><h3>Descubrir</h3><p>Superponer mapas, expandir vecinos, recibir vecindades sugeridas.</p><span class="donde">el atlas en línea</span></div>
     </div>
-    <p class="bucle">↺ Lo que aparece al descubrir (una rima visual, una pieza que aflora en dos estratos) vuelve al paso 4 como relación nueva, muchas veces marcada en litigio.</p>
+    <p class="bucle">↺ Lo que aparece al descubrir (una rima visual, una pieza que aflora en dos estratos) vuelve al paso 4 como relación nueva, muchas veces marcada en tensión.</p>
     <div><div class="rot">Arquitectura de información</div><h2>Cuatro capas</h2>
       <p class="intro">De arriba abajo: por dónde entra el visitante, qué ve, cómo se organiza y dónde está guardado.</p></div>
     <div class="capas">
@@ -356,7 +356,7 @@
         <div class="caja"><b>Imágenes</b><span>Índice de todas las piezas, con filtros</span></div>
         <div class="caja"><b>Intervalo iconoclasta</b><span>Láminas numeradas</span></div>
         <div class="caja"><b>Montaje en suspenso</b><span>Mesas de trabajo abiertas, con fecha</span></div>
-        <div class="caja"><b>Constelación en litigio</b><span>Mapas con centro, vectores e infranodos; palimpsesto de mapas</span></div>
+        <div class="caja"><b>Constelación en tensión</b><span>Mapas con centro, vectores e infranodos; palimpsesto de mapas</span></div>
         <div class="caja"><b>Conceptos</b><span>Subpáginas que nacen del mapa: Espectro / hantología, Pathosformel. Escenarios de diálogo con voces y preguntas</span></div>
         <div class="caja"><b>Investigaciones</b><span>Dos líneas: arte y archivo; arte, estética y política (Rancière). Literatura reunida por un agente de revisión sistemática</span></div>
         <div class="caja"><b>Ficha de pieza</b><span>La cosa, el término que la nombra, su fuente y sus textos</span></div></div></div>
@@ -364,7 +364,7 @@
       <div class="capa-ia"><span class="rot">Modelo</span><div class="cajas">
         <div class="caja"><b>Piezas</b><span>obra · exposición · imagen · fotograma · fragmento · video · noticia · texto · plano</span></div>
         <div class="caja"><b>Términos</b><span>el tesauro, con definición y autor de referencia</span></div>
-        <div class="caja"><b>Relaciones</b><span>desde · hacia · dirección · tipo · litigio · nota</span></div>
+        <div class="caja"><b>Relaciones</b><span>desde · hacia · dirección · tipo · tensión · nota</span></div>
         <div class="caja"><b>Mapas</b><span>centro + selección; una pieza puede estar en varios mapas</span></div></div></div>
       <div class="flecha-capa">↓ se genera desde</div>
       <div class="capa-ia"><span class="rot">Almacén</span><div class="cajas">
@@ -505,6 +505,6 @@
 </div></footer>
 
 <script src="assets/js/vendor/d3.min.js"></script>
-<script src="assets/js/atlas.js?v=20261203y"></script>
+<script src="assets/js/atlas.js?v=20261203ab"></script>
 </body>
 </html>
