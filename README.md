@@ -1,3 +1,18 @@
+<p align="center">
+  <a href="https://atlasiconoclash.org"><img src=".github/identidad/atlas-iconoclash-marca.png" alt="Atlas Iconoclash" width="520"></a>
+</p>
+
+<p align="center">
+  Macroproyecto de investigación-creación de <a href="https://elverchaparro.com">Elver Chaparro Cardozo</a><br>
+  <a href="https://atlasiconoclash.org">atlasiconoclash.org</a> · <a href="https://huggingface.co/datasets/Elvervisual/atlas-iconoclash-imagenes">banco de imágenes en Hugging Face</a>
+</p>
+
+<p align="center">
+  <a href="https://elverchaparro.com"><img src=".github/identidad/elverchaparro-logo.png" alt="Elver Chaparro Cardozo · Investigación cualitativa · Creación · Estudios visuales · IA" width="380"></a>
+</p>
+
+---
+
 # Atlas Iconoclash
 
 Sitio web estático del macroproyecto de investigación-creación Atlas Iconoclash, de Elver Chaparro. Reúne láminas de imágenes relacionadas (mapa de constelación y palimpsesto por estratos de tiempo), un archivo de imágenes con fichas, conceptos con subpáginas, la revisión de literatura que sostiene el proyecto y un esquema de la arquitectura del sitio.
