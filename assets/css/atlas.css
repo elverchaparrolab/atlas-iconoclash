@@ -411,3 +411,50 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .pie-lic a{color:inherit}
 
 .pie-txt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* ===== entrada: revisión tipográfica y dos columnas ===== */
+.wp-cuerpo{gap:28px}
+.wp-cuerpo p{font-size:16px;line-height:1.6}
+.wp .lead{font-family:var(--display);font-weight:400;font-size:clamp(20px,2.4vw,27px);line-height:1.38;max-width:31em;color:var(--texto);text-wrap:pretty}
+.intro-cols{max-width:1040px}
+.intro-cols p{max-width:none;text-wrap:pretty;margin:0}
+.intro-cols p+p{margin-top:.85em}
+.bloques{display:grid;gap:40px 48px;max-width:1040px}
+.wp .bloque{max-width:none;gap:12px;align-content:start}
+.wp .bloque h2{font-size:clamp(26px,2.6vw,30px);line-height:1.15;font-weight:500}
+.wp .bloque p{max-width:none}
+.wp .bloque p+p{margin-top:2px}
+.recorrido b{font-weight:500}
+.wp .creditos-intro{font-size:13px;opacity:1;color:var(--tenue)}
+.wp-cuerpo > .rot a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+.lamina figcaption a{color:inherit}
+/* mapa del recorrido */
+.mapa-mini{margin-top:14px;display:grid;gap:0;justify-items:center}
+.mm-raiz{border:1px solid var(--texto);padding:8px 16px;text-align:center;display:grid;background:var(--hoja)}
+.mm-raiz b,.mm-ramas b{font-family:var(--display);font-weight:500;font-size:19px}
+.mm-raiz span,.mm-ramas span{font-family:var(--mono);font-size:10.5px;color:var(--tenue);letter-spacing:.03em}
+.mm-ramas{width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:22px;position:relative;padding-top:18px;border-top:1px solid var(--linea)}
+.mm-ramas::before{content:"";position:absolute;left:50%;top:-22px;height:22px;border-left:1px solid var(--linea)}
+.mm-ramas a{display:grid;gap:2px;align-content:start;text-decoration:none;color:var(--texto);border:1px solid var(--linea);padding:8px 10px;background:var(--hoja);position:relative}
+.mm-ramas a::before{content:"";position:absolute;left:50%;top:-19px;height:18px;border-left:1px solid var(--linea)}
+.mm-ramas a:hover{border-color:var(--texto)}
+.mm-nota{justify-self:start;font-size:13px!important;color:var(--tenue);margin:12px 0 0!important}
+.mm-nota a{color:inherit}
+@media (min-width:761px){
+  .intro-cols{columns:2;column-gap:48px;column-rule:1px solid var(--linea)}
+  .intro-cols p{orphans:3;widows:3}
+  .bloques{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bloque-recorrido{grid-column:1/-1}
+  .bloque-recorrido .recorrido{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px}
+}
+@media (max-width:760px){
+  .mm-ramas{grid-template-columns:1fr 1fr;border-top:none;padding-top:0}
+  .mm-ramas::before,.mm-ramas a::before{display:none}
+}
+/* fichas de obras con derechos en el índice de imágenes */
+#rejilla .ficha-der{display:grid;align-content:center;justify-items:start;text-align:left;gap:4px;padding:14px 16px;border-style:solid;font-family:var(--cuerpo);font-size:13px;color:var(--texto)}
+#rejilla .ficha-der .fd-aut{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--tenue)}
+#rejilla .ficha-der .fd-tit{font-family:var(--display);font-size:22px;line-height:1.1}
+#rejilla .ficha-der .fd-der{font-family:var(--mono);font-size:10.5px;color:var(--tenue)}
+#rejilla .ficha-der .fd-ver{font-family:var(--mono);font-size:11px;color:var(--bermellon,#b23a2e);margin-top:4px}
+.lamina img{height:auto}
