@@ -522,24 +522,12 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .guia[hidden]{display:none}
 @media (max-width:760px){.bandas{padding:8px 0 4px}}
 #modo-pila .ctrl.ajustes{padding-right:210px}@media (max-width:760px){#modo-pila .ctrl.ajustes{padding-right:12px;padding-top:52px}}
-/* Cómo está hecho: constelación */
+/* Cómo está hecho: constelación con ciclo de trabajo (estilos en atributos del SVG) */
 .sitio-k{background:var(--hoja);border:1px solid var(--linea);padding:8px 8px 4px}
 .k-scroll{overflow-x:auto}
-#svg-sitio{display:block;width:100%;min-width:640px;height:auto}
-#svg-sitio .k-l line{stroke:var(--cruce);stroke-width:1.3;opacity:.7;transition:opacity .2s,stroke-width .2s}
-#svg-sitio .k-l.acc line{stroke-dasharray:3 5}
-#svg-sitio .k-l text{font-family:var(--mono);font-size:10px;fill:#857e70;font-style:italic;transition:opacity .2s}
-#svg-sitio .k-sat line{stroke:var(--linea);stroke-width:1}
-#svg-sitio .k-sat .lej{stroke-dasharray:2 6}
-#svg-sitio text{text-anchor:middle}
-#svg-sitio .k-l text,#svg-sitio .k-wp text{text-anchor:start}
-#svg-sitio .k-t{font-family:var(--display);font-size:21px;fill:var(--texto)}
-#svg-sitio .k-sub,#svg-sitio .k-s text,#svg-sitio .k-wp text{font-family:var(--mono);font-size:10.5px;fill:var(--tenue)}
-#svg-sitio .k-n circle{transition:opacity .2s,stroke-width .2s;stroke:var(--texto);stroke-width:0}
+#svg-sitio{display:block;width:100%;min-width:680px;height:auto}
+#svg-sitio .k-l,#svg-sitio .k-n circle{transition:opacity .2s}
+#svg-sitio .k-n circle{stroke:var(--texto);stroke-width:0}
 #svg-sitio .k-n:hover circle,#svg-sitio .k-n:focus-visible circle{stroke-width:1.5}
-#svg-sitio .k-wp rect{fill:none;stroke:var(--texto);stroke-dasharray:4 4}
-#svg-sitio .k-wpl{stroke:var(--texto);stroke-dasharray:4 4;opacity:.6}
-#svg-sitio.foco .k-l:not(.on){opacity:.12}
-#svg-sitio.foco .k-l.on line{stroke-width:2.2;opacity:1}
-#svg-sitio.foco .k-n:not(.on) circle{opacity:.35}
-#svg-sitio.foco .k-sat:not(.on),#svg-sitio.foco .k-s{opacity:.3}
+#svg-sitio.foco .k-l:not(.on){opacity:.15}
+#svg-sitio.foco .k-n:not(.on) circle{opacity:.4}

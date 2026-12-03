@@ -638,6 +638,6 @@ addEventListener("hashchange",ruta); ruta();
  const on=k=>{sv.classList.add("foco");const vec=new Set([k]);
   ls.forEach(l=>{const t=l.dataset.a===k||l.dataset.b===k;l.classList.toggle("on",t);if(t){vec.add(l.dataset.a);vec.add(l.dataset.b);}});
   sv.querySelectorAll(".k-n").forEach(n=>n.classList.toggle("on",vec.has(n.dataset.n)));
-  sats.forEach(s=>s.classList.toggle("on",s.dataset.a===k));};
+ };
  const off=()=>sv.classList.remove("foco");
  sv.querySelectorAll(".k-n").forEach(n=>{n.addEventListener("mouseenter",()=>on(n.dataset.n));n.addEventListener("focus",()=>on(n.dataset.n));n.addEventListener("mouseleave",off);n.addEventListener("blur",off);});})();
