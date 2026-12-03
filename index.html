@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/css/atlas.css?v=20261203aj">
+<link rel="stylesheet" href="assets/css/atlas.css?v=20261203al">
 </head>
 <body>
 <header class="barra"><div class="wrap">
@@ -40,6 +40,7 @@
     <a href="#investigaciones">Investigaciones y proyectos afines</a>
     <a href="#conceptos">Conceptos</a>
     <a href="#arquitectura">Cómo está hecho</a>
+    <a href="#mapa-sitio">Mapa del sitio</a>
   </nav>
 </div></header>
 
@@ -382,6 +383,35 @@
   </div>
 </section>
 
+<section class="vista" data-vista="mapa-sitio" hidden>
+  <div class="cab-vista">
+    <div class="rot">Orientación</div>
+    <h1>Mapa del sitio</h1>
+    <p>Todas las secciones del atlas y cómo se conectan. Las imágenes entran por el archivo, se relacionan en los montajes, se apilan en el palimpsesto y se piensan con los conceptos y las investigaciones.</p>
+  </div>
+  <div class="mapa-sitio">
+    <div class="ms-col"><h2><a href="#entrada">Inicio</a></h2><ul>
+      <li><a href="#entrada">Qué es el atlas</a></li><li><a href="#entrada">De dónde viene el nombre</a></li><li><a href="#entrada">Un macroproyecto</a></li><li><a href="#entrada">Recorrido</a></li><li><a href="#entrada">Referencias</a></li></ul></div>
+    <div class="ms-col"><h2><a href="#constelacion">Atlas</a></h2><ul>
+      <li><a href="#constelacion">Todos los montajes</a><ul id="ms-montajes"></ul></li>
+      <li><span>Palimpsesto</span>: bandas de tiempo, corte 3D, estratos I-V</li>
+      <li><span>Ejercicios</span>: <em>La lengua cercenada</em>, con el método de Warburg</li></ul></div>
+    <div class="ms-col"><h2><a href="#imagenes">Imágenes</a></h2><ul>
+      <li><a href="#imagenes">Índice de piezas y fichas</a></li><li><a href="#imagenes">Filtro por gesto (A-E)</a></li>
+      <li><a href="https://huggingface.co/datasets/Elvervisual/atlas-iconoclash-imagenes" target="_blank" rel="noopener">Banco público de imágenes ↗</a></li></ul></div>
+    <div class="ms-col"><h2><a href="#investigaciones">Investigaciones y proyectos afines</a></h2><ul>
+      <li><a href="#investigaciones">Arte y archivo</a></li><li><a href="#investigaciones">Arte, estética y política</a></li></ul></div>
+    <div class="ms-col"><h2><a href="#conceptos">Conceptos</a></h2><ul>
+      <li><a href="#espectro">Espectro / hantología</a></li><li><a href="#pathosformel"><em>Pathosformel</em></a></li></ul></div>
+    <div class="ms-col"><h2><a href="#arquitectura">Cómo está hecho</a></h2><ul>
+      <li><a href="#arquitectura">Constelación del sitio</a></li><li><a href="#arquitectura">Ciclo de trabajo en siete pasos</a></li></ul></div>
+    <div class="ms-col"><h2><a href="#creditos">Créditos</a></h2><ul>
+      <li><a href="#creditos">Licencia y autoría</a></li></ul></div>
+    <div class="ms-col"><h2>Fuera del atlas</h2><ul>
+      <li><a href="https://elverchaparro.com" target="_blank" rel="noopener">elverchaparro.com ↗</a></li>
+      <li><a href="https://github.com/elverchaparrolab/atlas-iconoclash" target="_blank" rel="noopener">Código en GitHub ↗</a></li></ul></div>
+  </div>
+</section>
 <section class="vista" id="creditos" data-vista="creditos" hidden>
   <div class="cab-vista">
     <div class="rot">Atlas Iconoclash</div>
@@ -506,6 +536,6 @@
 
 <script src="assets/js/vendor/d3.min.js"></script>
 <script src="assets/js/orbis-datos.js?v=20261203ak"></script>
-<script src="assets/js/atlas.js?v=20261203ak"></script>
+<script src="assets/js/atlas.js?v=20261203al"></script>
 </body>
 </html>

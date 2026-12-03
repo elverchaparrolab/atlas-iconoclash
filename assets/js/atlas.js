@@ -704,7 +704,7 @@ document.getElementById("b-volver").addEventListener("click",verPortada);
 /* change 6: Esc vuelve a la vista completa */
 addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash==="#constelacion"&&modo==="mapa"&&!document.getElementById("area-mapa").hidden){elegir(mapa.centro);}});
 /* ---------- rutas ---------- */
-const VISTAS=["entrada","constelacion","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos"];const PADRE={espectro:"conceptos",pathosformel:"conceptos"};let iniciado=false;
+const VISTAS=["entrada","constelacion","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos","mapa-sitio"];const PADRE={espectro:"conceptos",pathosformel:"conceptos"};let iniciado=false;
 function ruta(forzar){
   const h=(location.hash||"#entrada").slice(1), v=VISTAS.includes(h)?h:"entrada";
   document.querySelectorAll("[data-vista]").forEach(s=>s.hidden=s.dataset.vista!==v);
@@ -713,6 +713,7 @@ function ruta(forzar){
   vistaPrev=v;
 }
 let vistaPrev=null;
+(function(){const ul=document.getElementById("ms-montajes");if(!ul)return;ul.innerHTML=MAPAS.map(m=>`<li><button type="button" class="ms-lam" data-m="${m.id}"><i style="background:${COLOR_LAM[m.id]||"var(--linea)"}"></i>${esc(m.nombre)}</button></li>`).join("");ul.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>abrirLamina(b.dataset.m)));})();
 addEventListener("hashchange",ruta); ruta();
 document.querySelectorAll('.tabs a[href="#constelacion"]').forEach(a=>a.addEventListener("click",()=>{if(location.hash==="#constelacion")verPortada();}));
 
