@@ -458,3 +458,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 #rejilla .ficha-der .fd-der{font-family:var(--mono);font-size:10.5px;color:var(--tenue)}
 #rejilla .ficha-der .fd-ver{font-family:var(--mono);font-size:11px;color:var(--bermellon,#b23a2e);margin-top:4px}
 .lamina img{height:auto}
+
+/* ===== palimpsesto: botones de estrato y leyenda (revisión 2026-12-03) ===== */
+.ctrl button.t-est{background:var(--hoja)!important;color:var(--tenue)!important;border:1px solid var(--linea)!important;border-left:6px solid color-mix(in srgb,var(--est) 35%,var(--hoja))!important;box-shadow:none!important;text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--tenue) 60%,transparent)}
+.ctrl button.t-est[aria-pressed="true"]{background:color-mix(in srgb,var(--est) 12%,var(--hoja))!important;color:var(--texto)!important;border-color:color-mix(in srgb,var(--est) 55%,var(--hoja))!important;border-left-color:var(--est)!important;text-decoration:none}
+.ctrl button.t-est:focus-visible{outline:2px solid var(--est);outline-offset:2px}
+/* la leyenda sale del lienzo: ya no tapa el mapa ni se corta */
+.ley{position:relative!important;z-index:6!important;background:var(--hoja)!important;display:flex!important;flex-wrap:wrap;gap:6px 20px;align-items:center;margin-top:10px;padding:10px 12px;max-width:none;z-index:auto}
+.ley>div{white-space:nowrap}
+.ley .estr-ley i{display:inline-block;width:10px;height:10px;margin-right:2px;vertical-align:middle}
+#lienzo.en-pila .ley .solo-pila{display:flex;align-items:center}
+@media (max-width:760px){.ley>div{white-space:normal}}
