@@ -686,9 +686,12 @@ function ruta(forzar){
   const h=(location.hash||"#entrada").slice(1), v=VISTAS.includes(h)?h:"entrada";
   document.querySelectorAll("[data-vista]").forEach(s=>s.hidden=s.dataset.vista!==v);
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+(PADRE[v]||v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  if(v==="constelacion"&&!iniciado&&forzar!==true){verPortada();}
+  if(v==="constelacion"&&forzar!==true&&(vistaPrev!=="constelacion"||!iniciado)){verPortada();}
+  vistaPrev=v;
 }
+let vistaPrev=null;
 addEventListener("hashchange",ruta); ruta();
+document.querySelectorAll('.tabs a[href="#constelacion"]').forEach(a=>a.addEventListener("click",()=>{if(location.hash==="#constelacion")verPortada();}));
 
 // Cómo está hecho: al pasar por una sección se encienden sus cruces
 (()=>{const sv=document.getElementById("svg-sitio");if(!sv)return;
