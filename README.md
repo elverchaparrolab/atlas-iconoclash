@@ -51,11 +51,11 @@ Las piezas de archivo propio (*Anatomía abyecta*, *Ensamblaje*) siguen ocultas 
 
 `data/registros.json` es una lista de objetos con estos campos: `linea`, `titulo`, `autores` (lista), `año`, `publicado_en`, `doi`, `url`, `pais_region`, `enfoque`, `genealogia` y `resumen_propio`. Se genera a partir de la base de la revisión sistemática, tomando solo los registros con decisión «incluido». Para añadir uno, se agrega un objeto con los mismos campos (los que no se sepan van como `null`). Los filtros de línea, genealogía y región se arman solos a partir de los datos.
 
-## Licencias (pendientes de confirmar)
+## Licencias
 
-- **Código** (HTML, CSS, JS): licencia por decidir. Mientras no haya un archivo `LICENSE`, todos los derechos quedan reservados.
-- **Textos, fichas y datos**: licencia por decidir.
-- **Imágenes**: cada una tiene la suya (dominio público o Creative Commons BY-SA). Las CC BY-SA exigen citar autor, fuente y licencia; eso irá en la sección de créditos, todavía pendiente.
+- **Textos, conceptos, fichas, láminas y estructura del atlas**: © 2026 Elver Chaparro, licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) (Atribución-NoComercial-CompartirIgual 4.0 Internacional).
+- **Código** (HTML, CSS, JS): licencia MIT, ver `LICENSE`.
+- **Imágenes de terceros**: no están cubiertas por las licencias anteriores; cada una tiene la suya (dominio público o Creative Commons BY-SA). Las CC BY-SA exigen citar autor, fuente y licencia; eso está en la sección de créditos.
 - **Fuentes tipográficas**: Cormorant Garamond, IBM Plex Sans e IBM Plex Mono se distribuyen con licencia SIL Open Font License. El favicon usa los contornos de la «I» y la «c» de Cormorant Garamond.
 
 ## Dominio propio (instrucciones, sin ejecutar)
