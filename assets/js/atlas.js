@@ -1,0 +1,530 @@
+const IMG={c_bamiyan:"assets/img/c_bamiyan.jpg",c_malevich:"assets/img/c_malevich.jpg",c_abraham:"assets/img/c_abraham.jpg",c_sudario:"assets/img/c_sudario.jpg",nepomuceno:"assets/img/nepomuceno.jpg",nepolengua:"assets/img/nepolengua.jpg"};
+const P={
+ cuerpo:{t:"termino",n:"Cuerpo",ref:"Centro del mapa 1",nota:"El cuerpo como lugar donde se cruzan el saber, el miedo y la imagen."},
+ ominoso:{t:"termino",n:"Ominoso",ref:"Sigmund Freud, Das Unheimliche, 1919",nota:"Lo familiar que se vuelve extraño. Es la traducción de Unheimliche en la edición de Amorrortu (José L. Etcheverry); otras traducciones dicen «lo siniestro»."},
+ monstruoso:{t:"termino",n:"Monstruoso",ref:"Umberto Eco, Historia de la fealdad, 2007",nota:"El cuerpo fuera de la norma: prodigio, advertencia, espectáculo."},
+ abyecto:{t:"termino",n:"Abyecto",ref:"Julia Kristeva, Poderes de la perversión, 1980",nota:"Lo que el cuerpo expulsa y aun así lo constituye."},
+ grotesco:{t:"termino",n:"Grotesco",ref:"Mijaíl Bajtín, La cultura popular en la Edad Media y en el Renacimiento",nota:"El cuerpo abierto, en mezcla y transformación."},
+ mn5:{t:"obra",n:"Panel 5",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 39–40",nota:"«Magna Mater, ménade, Orfeo y Penteo». Madre raptada, madre exterminadora, mujer furiosa. Lamentación por los muertos. Asida por la cabeza.",img:"mn5",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn6:{t:"obra",n:"Panel 6",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 41–42",nota:"«Sacrificio y muerte del sacerdote». Rapto de Proserpina, sacrificio de Políxena, muerte de Laocoonte. Conclamatio: el grito colectivo ante el muerto.",img:"mn6",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn7:{t:"obra",n:"Panel 7",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 43–44",nota:"«Triunfo romano». Arco de triunfo, Niké, el emperador como dios. Alzamiento sobre un escudo. Jinetes arrolladores. Asido por la cabeza.",img:"mn7",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn40:{t:"obra",n:"Panel 40",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 87–88",nota:"«Irrupción del temperamento antiguo». Matanza de los inocentes: ¿madre enfurecida? Warburg anota un exceso de fórmulas páticas.",img:"mn40",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn41:{t:"obra",n:"Panel 41",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 89–90",nota:"«Pathos de la destrucción». Sacrificio. La ninfa como bruja. Liberación de la expresión. Medea, muerte de Orfeo.",img:"mn41",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn41a:{t:"obra",n:"Panel 41a",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 91–92",nota:"«Expresión del sufrimiento». Muerte del sacerdote: Laocoonte, en códices, platos y esculturas del Renacimiento.",img:"mn41a",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn42:{t:"obra",n:"Panel 42",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 93–94",nota:"«El sufrimiento en inversión energética». Penteo, la ménade en la cruz. Lamentación fúnebre burguesa y heroizada. Muerte del Redentor. Sepultura.",img:"mn42",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn46:{t:"obra",n:"Panel 46",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 101–102",nota:"«Ninfa». La «Eilbringitte» en el círculo de Tornabuoni: la muchacha que entra corriendo. Domesticación.",img:"mn46",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn47:{t:"obra",n:"Panel 47",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 103–104",nota:"«La ninfa, ángel custodio y cazadora de cabezas». Transporte de la cabeza: Judit y Salomé. Tobías y el ángel como protección del niño.",img:"mn47",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn57:{t:"obra",n:"Panel 57",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 121–122",nota:"«Fórmula pática de Durero». Durero copia a Mantegna: Orfeo, Hércules, rapto de mujeres. Jinetes del Apocalipsis. Triunfo.",img:"mn57",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn77:{t:"obra",n:"Panel 77",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 145–146",nota:"«Medea, publicidad y apoteosis inversa». Delacroix, sellos, carteles. El monumento a Hindenburg como apoteosis inversa. Niké en la publicidad.",img:"mn77",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn78:{t:"obra",n:"Panel 78",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 147–148",nota:"«Iglesia y Estado». Pactos de Letrán, 11 de febrero de 1929: Mussolini y Pío XI. El poder religioso renuncia al poder secular.",img:"mn78",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ mn79:{gesto:"B",gestoNota:"La hostia es imagen de lo que no se ve.",t:"obra",n:"Panel 79",autor:"Aby Warburg",fecha:"1929",fuente:"Atlas Mnemosyne, ed. Akal, 2010, pp. 149–150",nota:"«Misa. Comer a Dios». Bolsena, Botticelli, la hostia sangrante, la transustanciación. Criminales italianos recibiendo la extremaunción.",img:"mn79",cred:"Fotografía del panel (Warburg Institute) reproducida en la edición de Akal. Solo uso privado en este prototipo."},
+ sudario:{img:"c_sudario",cred:"Imagen de referencia: la Sábana Santa en el negativo de Secondo Pia, 1898 (no es el fotograma del incendio de 1997). Wikimedia Commons, dominio público",t:"obra",gesto:"D",gestoNota:"Parece un ataque y es un rescate. Latour lo pone como el iconoclash típico.",n:"Bomberos rompen la vitrina del Sudario",autor:"Fotograma de video",fecha:"1997",fuente:"Incendio de la catedral de Turín (Latour, 2002, p. 14)",nota:"Hombres con hachas golpean el vidrio blindado que protege el Sudario. No son vándalos: lo salvan del fuego."},
+ pieta:{t:"obra",gesto:"A",gestoNota:"Quien la decapitó creyó romper un ídolo; rompió una imagen que ya mostraba un cuerpo roto.",n:"Piedad decapitada",autor:"Anónimo",fecha:"siglo XV",fuente:"Musée Anne de Beaujeu, Moulins (Latour, 2002, p. 31)",nota:"A la Virgen le cortaron la cabeza y a Cristo le rompieron las piernas. Un ángel intacto sostiene la cabeza del muerto."},
+ bamiyan:{img:"c_bamiyan",cred:"El Buda mayor de Bamiyán en 1963 y en 2008, tras la destrucción. UNESCO/A. Lezine y otros, Wikimedia Commons, CC BY-SA 3.0",t:"obra",gesto:"A",gestoNota:"«Son solo piedras», dijo el mulá Omar. Si eran nada, ¿por qué destruirlos? Podría ser C.",n:"Destrucción de los Budas de Bamiyán",autor:"Talibanes",fecha:"2001",fuente:"Afganistán (Latour, 2002, p. 20)",nota:"Las estatuas del siglo VI dinamitadas en marzo de 2001. La reacción mundial mostró que las imágenes religiosas siguen despertando pasiones."},
+ nonaora:{t:"obra",gesto:"E",gestoNota:"¿Irreverencia, provocación barata o imagen respetuosa del papa que sufre como Cristo? Latour deja las tres abiertas.",n:"La Nona Ora",autor:"Maurizio Cattelan",fecha:"1999",fuente:"Resina, pelo natural, piedra, alfombra",nota:"Juan Pablo II derribado por un meteorito."},
+ malevich:{img:"c_malevich",cred:"Kazimir Malévich, Cuadrado negro, 1915, Galería Tretiakov. Wikimedia Commons, dominio público",t:"obra",gesto:"B",gestoNota:"Rompe la pintura representativa para abrir paso a otras imágenes.",n:"Cuadrado negro",autor:"Kazimir Malévich",fecha:"1915",fuente:"Óleo sobre lienzo, Galería Tretiakov",nota:"Latour lo pone entre los ejemplos de quienes rompen imágenes para que el flujo siga."},
+ abraham:{img:"c_abraham",cred:"Abraham rompe los ídolos, ilustración de Sol Aronson. Wikimedia Commons, dominio público",t:"obra",gesto:"B",gestoNota:"¿El hijo avergüenza al padre por adorar ídolos, o el padre al hijo por no entender lo que hacen? Nadie lo sabe.",n:"Abraham y la tienda de ídolos de Téraj",autor:"Génesis Rabá 38:13 (sección Noaj)",fecha:"tradición rabínica",fuente:"Relato citado por Latour como origen de la exposición",nota:"El niño Abraham rompe los ídolos que vende su padre y deja el palo en manos del más grande."},
+ cascada:{t:"termino",n:"Cascada de imágenes",ref:"Latour, 2002",nota:"Una imagen cuenta porque lleva a otra. Lo contrario es congelar: sacar una imagen del flujo. «No congelarás ninguna imagen»."},
+ factiche:{t:"termino",n:"Factiche",ref:"Latour, 1996",nota:"Hecho y fetiche a la vez: algo fabricado que no está del todo bajo el control de quien lo hace."},
+ pathos:{t:"termino",n:"Pathosformel",ref:"Aby Warburg",nota:"Fórmulas de gesto que reaparecen de una época a otra."},
+ archivo:{t:"termino",n:"Archivo",ref:"Jacques Derrida, Mal de archivo, 1995",nota:"El archivo guarda y a la vez excluye: conserva lo que selecciona."},
+ ausencia:{t:"termino",n:"Ausencia",ref:"Término del atlas",nota:"Lo que la imagen muestra por su falta."},
+ montaje:{t:"termino",n:"Montaje",ref:"Walter Benjamin, Libro de los pasajes",nota:"Juntar fragmentos para que el sentido salte entre ellos."},
+ iconoclashT:{t:"termino",n:"Iconoclash",ref:"Bruno Latour, 2002",nota:"Cuando no se sabe si un gesto sobre la imagen la destruye o la crea."},
+ iconoclasia:{t:"termino",n:"Iconoclasia",ref:"Término histórico",nota:"La destrucción deliberada de imágenes por razones religiosas o políticas."},
+ kelley:{t:"proyecto",n:"The Uncanny",autor:"Mike Kelley (curador)",fecha:"1993 · 2004",fuente:"Exposición: Sonsbeek 93, Arnhem; versión ampliada en Tate Liverpool",nota:"Un artista arma una exposición a partir del ensayo de Freud: muñecos, figuras de cera, cuerpos de utilería."},
+ bellmer:{t:"obra",n:"La Poupée",autor:"Hans Bellmer",fecha:"1933–1935",fuente:"Fotografías de una muñeca articulada",nota:"El cuerpo desarmado y vuelto a montar."},
+ "bellmer-art":{t:"obra",frag:"bellmer",n:"Fragmento: la articulación",autor:"Bellmer (detalle)",fecha:"1933–1935",fuente:"Recorte de la pieza madre",nota:"La rótula esférica como unidad mínima del cuerpo montado."},
+ sherman:{t:"obra",n:"Sex Pictures",autor:"Cindy Sherman",fecha:"1992",fuente:"Serie fotográfica",nota:"Maniquíes y prótesis médicas en lugar del cuerpo de la artista."},
+ mueck:{t:"obra",n:"Dead Dad",autor:"Ron Mueck",fecha:"1996–1997",fuente:"Escultura hiperrealista",nota:"El padre muerto, exacto en cada detalle y a escala reducida."},
+ salcedo:{t:"obra",n:"Atrabiliarios",autor:"Doris Salcedo",fecha:"1992–2004",fuente:"Instalación",nota:"Zapatos de personas desaparecidas tras una membrana de piel animal."},
+ munoz:{gesto:"B",gestoNota:"La imagen aparece y desaparece; no deja que se congele.",t:"obra",n:"Aliento",autor:"Óscar Muñoz",fecha:"1995",fuente:"Espejos metálicos con retratos serigrafiados en grasa",nota:"El rostro de un muerto aparece solo cuando el espectador echa su aliento."},
+ "munoz-rostro":{t:"obra",frag:"munoz",n:"Fragmento: el rostro empañado",autor:"Muñoz (detalle)",fecha:"1995",fuente:"Recorte de la pieza madre",nota:"El instante en que el retrato aparece y empieza a borrarse."},
+ abjectart:{t:"proyecto",n:"Abject Art",autor:"Whitney Museum (exposición colectiva)",fecha:"1993",fuente:"Abject Art: Repulsion and Desire in American Art",nota:"Una exposición que lleva la categoría de Kristeva al arte contemporáneo."},
+ kiki:{t:"obra",n:"Tale",autor:"Kiki Smith",fecha:"1992",fuente:"Escultura",nota:"Un cuerpo que gatea y arrastra una cola de excremento."},
+ margolles:{t:"obra",n:"Vaporización",autor:"Teresa Margolles",fecha:"2001",fuente:"Instalación",nota:"Una sala llena de vapor de agua usada en la morgue."},
+ piccinini:{t:"obra",n:"The Young Family",autor:"Patricia Piccinini",fecha:"2002",fuente:"Escultura",nota:"Una criatura híbrida amamanta a sus crías. Ternura y extrañeza al mismo tiempo."},
+ bourgeois:{t:"obra",n:"The Destruction of the Father",autor:"Louise Bourgeois",fecha:"1974",fuente:"Instalación",nota:"Una mesa de comida y formas orgánicas: la familia que devora al padre."},
+ atlasdh:{t:"proyecto",n:"Atlas ¿Cómo llevar el mundo a cuestas?",autor:"Georges Didi-Huberman (curador)",fecha:"2010–2011",fuente:"Exposición, Museo Reina Sofía",nota:"El atlas de Warburg como forma de exposición y de pensamiento."},
+ iconoclash:{t:"proyecto",n:"Iconoclash (exposición)",autor:"Bruno Latour y Peter Weibel (curadores)",fecha:"2002",fuente:"Exposición, ZKM Karlsruhe",nota:"Imágenes en las que no se sabe si el gesto destruye o crea."},
+ richter:{t:"obra",n:"Atlas",autor:"Gerhard Richter",fecha:"1962–",fuente:"Paneles con fotografías, recortes y bocetos",nota:"Miles de imágenes ordenadas en paneles, sin una regla única."},
+ atlasgroup:{t:"proyecto",n:"The Atlas Group",autor:"Walid Raad",fecha:"1989–2004",fuente:"Proyecto de archivo",nota:"Un archivo sobre las guerras del Líbano que mezcla documento y ficción."},
+ renno:{gesto:"A",gestoNota:"Quita la fotografía y deja su descripción. ¿O es B, porque obliga a imaginarla?",t:"obra",n:"Arquivo Universal",autor:"Rosângela Rennó",fecha:"1992–",fuente:"Textos de prensa",nota:"Descripciones de fotografías tomadas de la prensa, sin las fotografías."},
+ fx:{t:"proyecto",n:"Archivo F.X.",autor:"Pedro G. Romero",fecha:"1999–",fuente:"Archivo en línea · fxysudoble.org",nota:"Imágenes de la iconoclasia política anticlerical en España (1845–1945), ordenadas por un tesauro."},
+ warburgM:{img:"mn5",cred:"Imagen de referencia: Panel 5 del Bilderatlas, ed. Akal 2010",gesto:"B",gestoNota:"Ninguna imagen se queda sola: el atlas mueve de una a otra.",t:"proyecto",n:"Bilderatlas Mnemosyne",autor:"Aby Warburg",fecha:"1924–1929",fuente:"Paneles de tela negra con fotografías; inconcluso a su muerte",nota:"Warburg fotografiaba cada montaje de imágenes sobre tela negra; cada foto era una lámina, y el montaje podía rehacerse sin fin. «Dios anida en el detalle»."},
+ ninfa:{t:"obra",frag:"warburgM",img:"mn46",n:"Fragmento: panel 46, la Ninfa",autor:"Aby Warburg",fecha:"1928–1929",fuente:"Panel del Bilderatlas (27 imágenes)",nota:"La figura femenina en movimiento. Para Agamben, ninguna de sus imágenes es el original ni una simple copia."},
+ espectro:{t:"termino",n:"Espectro",ref:"Jacques Derrida, Espectros de Marx, 1993; Didi-Huberman, La imagen superviviente, 2002",nota:"La imagen vuelve como un fantasma: sobrevive a su soporte y regresa a destiempo. Derrida llama hantología al estudio de lo que asedia; en francés suena casi igual que ontologie."},
+ vcontagions:{t:"proyecto",n:"Visual Contagions · Fantasmas",autor:"Béatrice Joyeux-Prunel y equipo, Universidad de Ginebra",fecha:"2022",fuente:"Exposición en línea con el Jeu de Paume, sección VII «Ghosts»",nota:"Rastrea imágenes que circulan en revistas cuando el original ya no está. Cada grupo de imágenes parecidas es, para ellos, el regreso de un fantasma; también el atlas de Warburg."},
+ nachleben:{t:"termino",n:"Nachleben",ref:"Aby Warburg; Didi-Huberman, La imagen superviviente, 2002",nota:"Pervivencia: las formas del pasado regresan transformadas, a destiempo."},
+ silencio:{t:"termino",n:"Silencio",ref:"Walter Benjamin, El origen del Trauerspiel alemán, 1928",nota:"En el barroco, el silencio es virtud y duelo; en la violencia, es imposición."},
+ lengua:{t:"termino",n:"Lengua cercenada",ref:"Urueña Calderón, 2015",nota:"Pathosformel de la relación entre violencia y silencio: el órgano del habla transfigurado."},
+ corbata:{gesto:"C",gestoNota:"Mutilar lo que el adversario considera suyo: el cuerpo como mensaje.",t:"termino",n:"Corte de corbata",ref:"Guzmán, Fals Borda y Umaña; Uribe, 2004",nota:"Práctica de mutilación de la Violencia bipartidista (años cincuenta), convertida en emblema de esa época."},
+ nepomuceno:{gesto:"B",gestoNota:"La reliquia remite a otra cosa: al secreto guardado.",t:"obra",n:"San Juan Nepomuceno",autor:"Anónimo neogranadino",fecha:"siglo XVII",fuente:"Escultura, Museo de Arte Colonial, Bogotá (Borja y Restrepo, 2010)",nota:"El santo que guardó el secreto de confesión. Su lengua es emblema de la virtud del silencio.",img:"nepomuceno",cred:"Foto: capilla de San Juan Nepomuceno, Catedral Primada de Bogotá. SajoR, 2022, Wikimedia Commons, CC BY-SA 4.0."},
+ "nepo-lengua":{t:"obra",frag:"nepomuceno",n:"Fragmento: la lengua del santo",autor:"Nepomuceno (detalle)",fecha:"siglo XVII",fuente:"Recorte de la pieza madre (Restrepo, 2006)",nota:"La lengua conservada como reliquia: el silencio guardado.",img:"nepolengua",cred:"Recorte de la foto de SajoR (CC BY-SA 4.0)."},
+ violencia:{t:"proyecto",n:"La violencia en Colombia",autor:"Guzmán, Fals Borda y Umaña",fecha:"1962",fuente:"Estudio con archivo fotográfico (reed. 2005)",nota:"Describe los cortes de la Violencia. Tiene fotografías del corte de franela, no del de corbata."},
+ sintoma:{t:"obra",n:"Síntoma",autor:"Rosemberg Sandoval",fecha:"1984",fuente:"Performance, Guayaquil",nota:"Escribe sobre el muro palabras como desaparición o muerte, usando como instrumento una lengua humana."},
+ caudillo:{gesto:"E",gestoNota:"Irreverencia frente a la víctima y frente al verdugo. También podría leerse como C.",t:"obra",n:"Caudillo con lengua",autor:"Rosemberg Sandoval",fecha:"2000–2007",fuente:"Performance en una morgue; foto y video",nota:"El artista, vestido de negro, alude directamente al corte de corbata."},
+ cerca:{t:"obra",n:"La cerca",autor:"Rubén Mendoza",fecha:"2004",fuente:"Cortometraje",nota:"El motivo reaparece en el cine colombiano.",img:"cerca",cred:"Fotograma de vimeo.com/39985046. Derechos del autor: solo uso privado en este prototipo."},
+ hannibal:{gesto:"D",gestoNota:"La serie no busca profanar; la profanación ocurre por descuido.",t:"obra",n:"Hannibal",autor:"Serie de televisión",fecha:"2013",fuente:"Fotograma",nota:"El corte, sin su historia, vuelto espectáculo de una serie estadounidense."},
+ espectaculo:{gesto:"D",gestoNota:"Quien se disfraza no quiere destruir nada, y sin embargo vacía la imagen de su historia.",t:"obra",n:"Maquillaje y tatuaje del corte",autor:"Anónimo",fecha:"s. f. (década de 2010)",fuente:"Imágenes en internet",nota:"El corte como disfraz o tatuaje: la imagen circula sin su referente."},
+ uruena:{t:"proyecto",n:"El montaje en Warburg y Benjamin",autor:"Juan Felipe Urueña Calderón",fecha:"2015",fuente:"Tesis de maestría, Universidad del Rosario (dir. Adolfo Chaparro Amaya)",nota:"Arma el montaje de la lengua cercenada con los métodos de Warburg y Benjamin."},
+ abyecta:{t:"proyecto",n:"Anatomía abyecta",autor:"Curaduría de Elver Chaparro",fecha:"por completar",fuente:"Archivo propio",nota:"Curaduría y exposición.",propio:true},
+ manos:{t:"obra",n:"Ensamblaje",autor:"Proceso con estudiantes",fecha:"por completar",fuente:"Archivo propio",nota:"Manos que arman un cuerpo con objetos encontrados.",propio:true}
+};
+Object.keys(P).forEach(k=>P[k].id=k);
+const E=(arr)=>arr.map(([s,t,d,tipo,lit,nota])=>({source:s,target:t,dir:d,tipo,lit:!!lit,nota:nota||""}));
+const MAPAS=[
+ {id:"m1",nombre:"Cuerpo / ominoso",centro:"cuerpo",desc:"Descripción en preparación.",
+  nodos:["cuerpo","ominoso","monstruoso","abyecto","grotesco","pathos","kelley","bellmer","bellmer-art","sherman","mueck","salcedo","munoz","munoz-rostro","abjectart","kiki","margolles","piccinini","bourgeois","atlasdh","iconoclash","abyecta","manos"],
+  enlaces:E([["cuerpo","ominoso","bi","tensión"],["cuerpo","monstruoso","bi","tensión"],["cuerpo","abyecto","bi","tensión"],["cuerpo","grotesco","bi","tensión"],["pathos","cuerpo","uni","forma"],
+   ["kelley","ominoso","uni","nombra","","La exposición toma su título y su método del ensayo de Freud."],["bellmer","ominoso","uni","ejemplo"],["bellmer","sherman","uni","retorno","","Muñecos y prótesis: el cuerpo armado por piezas."],
+   ["mueck","ominoso","uni","ejemplo","","Lo exacto a escala equivocada."],["sherman","abyecto","uni","duda",1,"¿Ominoso o abyecto?"],["sherman","grotesco","uni","ejemplo"],
+   ["abjectart","abyecto","uni","nombra"],["kiki","abyecto","uni","ejemplo"],["margolles","abyecto","uni","duda",1,"¿El cuerpo ausente es abyección o duelo?"],
+   ["salcedo","ominoso","uni","duda",1,"Lo familiar (un zapato) vuelto extraño por la ausencia."],["munoz","ominoso","uni","ejemplo"],
+   ["munoz-rostro","salcedo","bi","rima",1,"Presencia por ausencia: dos obras colombianas sobre la desaparición."],
+   ["piccinini","monstruoso","uni","ejemplo"],["bourgeois","monstruoso","uni","ejemplo"],["bourgeois","grotesco","uni","ejemplo"],
+   ["atlasdh","pathos","uni","nombra"],["iconoclash","atlasdh","bi","montaje","","Dos exposiciones que son, a la vez, teoría."],["iconoclash","margolles","uni","duda",1,"¿Mostrar el rastro del cuerpo lo honra o lo profana?"],
+   ["abyecta","abyecto","uni","nombra"],["abyecta","abjectart","bi","cita",1,"Una curaduría local frente a una canónica."],["bellmer-art","manos","bi","rima",1,"Armar un cuerpo por piezas, con noventa años de distancia."]])},
+ {id:"m2",nombre:"Archivo / ausencia",centro:"archivo",desc:"Descripción en preparación.",
+  nodos:["archivo","ausencia","montaje","pathos","richter","atlasgroup","renno","salcedo","munoz","margolles","atlasdh","abyecta"],
+  enlaces:E([["archivo","ausencia","bi","tensión"],["archivo","montaje","bi","tensión"],["montaje","pathos","bi","forma"],["atlasdh","montaje","uni","ejemplo"],["atlasdh","pathos","uni","nombra"],
+   ["richter","archivo","uni","ejemplo"],["richter","atlasdh","bi","retorno","","Benjamin Buchloh lee el Atlas de Richter junto al de Warburg."],
+   ["atlasgroup","archivo","uni","duda",1,"¿Documento o ficción?"],["renno","ausencia","uni","ejemplo","","La imagen falta; queda su descripción."],
+   ["salcedo","ausencia","uni","ejemplo"],["munoz","ausencia","uni","ejemplo"],["munoz","salcedo","bi","rima",1,"Presencia por ausencia."],
+   ["margolles","ausencia","uni","duda",1,"¿Rastro o borradura?"],["abyecta","archivo","uni","ejemplo"]])},
+ {id:"m3",nombre:"Iconoclash",centro:"iconoclashT",
+  desc:"Lámina armada con los casos que Bruno Latour usa en el ensayo que abre el catálogo de Iconoclash (ZKM, 2002). En cada uno no se sabe si el gesto destruye o construye. Cada pieza lleva una propuesta de gesto según la tipología de Latour, de la A a la E. En el centro, el concepto; alrededor, la cascada de imágenes que Latour opone a la imagen congelada.",
+  nodos:["iconoclashT","iconoclash","iconoclasia","cascada","factiche","sudario","pieta","bamiyan","nonaora","malevich","abraham","warburgM","munoz","renno","fx"],
+  enlaces:E([["iconoclash","iconoclashT","uni","nombra"],["iconoclashT","iconoclasia","bi","tensión","","Iconoclasia: se sabe qué se rompe y por qué. Iconoclash: no se sabe."],
+   ["sudario","iconoclashT","uni","ejemplo",1,"¿Ataque o rescate? Sin más información no se puede saber."],
+   ["pieta","iconoclashT","uni","duda",1,"¿Qué significa crucificar una imagen ya crucificada?"],
+   ["bamiyan","iconoclasia","uni","ejemplo"],["bamiyan","iconoclashT","uni","duda",1,"Si eran solo piedras, ¿por qué hacía falta destruirlas?"],
+   ["nonaora","iconoclashT","uni","duda",1,"La misma obra se lee distinto en Londres y en Varsovia."],
+   ["abraham","iconoclash","uni","origen","","Latour lo presenta como el relato en el origen de la exposición."],
+   ["abraham","factiche","uni","duda",1,"El padre sabe que hizo los ídolos con sus manos. ¿Eso los vuelve falsos?"],
+   ["malevich","cascada","uni","ejemplo","","Romper una imagen para que vengan otras."],
+   ["cascada","iconoclashT","bi","responde","","La salida de Latour a la guerra de imágenes."],
+   ["warburgM","cascada","uni","practica","","El atlas de Warburg hace lo que pide Latour: pasar de una imagen a otra."],
+   ["munoz","cascada","uni","rima","","El rostro aparece y se borra: no se deja congelar."],
+   ["renno","iconoclasia","uni","duda",1,"Quitar la fotografía y dejar solo su descripción: ¿iconoclasia o memoria?"],
+   ["fx","iconoclash","bi","cita",1,"Dos archivos de la destrucción: uno clasifica, el otro suspende el juicio."],
+   ["factiche","iconoclashT","uni","precisa"]])},
+ {id:"m4",nombre:"La lengua cercenada",centro:"lengua",ejercicio:true,
+  desc:"Ejercicio 1, con el método de Aby Warburg. Toma el montaje que Juan Felipe Urueña (2015) arma a partir del Bilderatlas Mnemosyne y de Benjamin: la lengua cercenada como Pathosformel de la violencia y el silencio en Colombia, desde un santo colonial hasta una serie de televisión. Las imágenes son sensibles y se cargarían solo con contexto y permiso.",
+  nodos:["lengua","silencio","pathos","nachleben","montaje","warburgM","ninfa","atlasdh","nepomuceno","nepo-lengua","corbata","violencia","sintoma","caudillo","cerca","hannibal","espectaculo","uruena","munoz","salcedo"],
+  enlaces:E([["lengua","pathos","bi","forma"],["lengua","silencio","bi","tensión"],["nachleben","lengua","uni","pervivencia","","El motivo no desaparece: cambia de soporte y de sentido."],
+   ["warburgM","pathos","uni","nombra"],["warburgM","nachleben","uni","nombra"],["warburgM","atlasdh","bi","retorno","","Didi-Huberman vuelve al Bilderatlas como forma de exposición."],
+   ["uruena","lengua","uni","nombra"],["uruena","montaje","bi","método"],["uruena","warburgM","uni","método"],
+   ["nepomuceno","silencio","uni","emblema","","La lengua como virtud: guardar el secreto."],["corbata","lengua","uni","origen"],["violencia","corbata","uni","documenta"],
+   ["sintoma","lengua","uni","reconfigura","","La lengua deja de ser víctima y se vuelve instrumento de escritura."],["caudillo","corbata","uni","alude",1,"¿Denuncia o reproduce la escena?"],
+   ["cerca","lengua","uni","ejemplo"],["hannibal","lengua","uni","duda",1,"¿Banaliza o recuerda?"],["espectaculo","corbata","uni","copia",1,"El corte como disfraz: la imagen sin su historia."],
+   ["munoz","silencio","uni","rima","","El rostro que aparece y se calla."],["salcedo","silencio","uni","rima","","Los zapatos hablan por quien no está."]])},
+ {id:"m5",nombre:"Mnemosyne: fórmulas del pathos",centro:"pathos",ejercicio:true,
+  desc:"Ejercicio 2, hecho con el propio atlas de Warburg. Reúne trece de los 63 paneles de la última versión del Bilderatlas Mnemosyne (1929), según la edición de Akal. Sigue una sola línea: el sacrificio, el lamento y la cabeza cortada en la Antigüedad; la ninfa que la transporta en el Renacimiento; y los paneles finales, donde la fórmula antigua reaparece en la prensa, la publicidad y la política de 1929. Las flechas entre paneles siguen las remisiones que el mismo Warburg anotó («cfr. Panel 5»). Tres relaciones llevan a La lengua cercenada; dos de ellas están en litigio (línea punteada).",
+  nodos:["pathos","nachleben","espectro","vcontagions","warburgM","mn5","mn6","mn7","mn40","mn41","mn41a","mn42","mn46","mn47","mn57","mn77","mn78","mn79","lengua","corbata","nepomuceno"],
+  enlaces:E([["warburgM","pathos","uni","nombra"],["warburgM","nachleben","uni","nombra"],
+   ["nachleben","espectro","bi","regreso","","Lo que pervive no vuelve igual: vuelve como aparición."],
+   ["vcontagions","espectro","uni","nombra","","Cada grupo de imágenes parecidas es el regreso de un fantasma."],
+   ["vcontagions","warburgM","uni","asedia","","El Bilderatlas reaparece como fantasma en todo atlas de imágenes, incluido este."],
+   ["mn79","espectro","uni","aparición","","El sacrificio antiguo sigue presente en la misa: un muerto que no termina de irse."],
+   ["mn5","pathos","uni","fórmula"],["mn41","pathos","uni","fórmula"],["mn41a","pathos","uni","fórmula"],["mn57","pathos","uni","fórmula","","Warburg habla de la «fórmula pática de Durero»."],
+   ["mn5","mn6","bi","remite","","Cada panel remite al otro: el Panel 5 anota [Panel 6] y el 6 anota [Panel 5]."],
+   ["mn5","mn7","bi","gesto","","El mismo gesto, asir por la cabeza, en la ménade y en el triunfo romano."],
+   ["mn41","mn5","uni","remite","","«Pathos de la destrucción [cfr. Panel 5]»: la ménade y Orfeo vuelven en el Renacimiento."],
+   ["mn41a","mn6","uni","remite","","«Muerte del sacerdote [cfr. Panel 6]»: Laocoonte otra vez."],
+   ["mn41a","mn42","uni","inversión","","Del grito al lamento: la misma energía cambia de signo."],
+   ["mn40","mn41","uni","exceso","","La matanza de los inocentes como exceso de fórmulas páticas."],
+   ["mn57","mn41","uni","copia","","Durero copia la muerte de Orfeo de Mantegna: la fórmula pasa al norte."],
+   ["mn46","mn47","uni","se transforma","","La muchacha que entra corriendo se vuelve ángel custodio y cazadora de cabezas."],
+   ["mn47","mn5","uni","hereda","","La cabeza cortada vuelve: Judit hereda el gesto de la ménade."],
+   ["mn7","mn77","uni","invierte","","El triunfo antiguo reaparece invertido en el monumento a Hindenburg."],
+   ["mn77","nachleben","uni","pervivencia","","La fórmula llega a los sellos, los carteles y la publicidad de 1929."],
+   ["mn77","mn78","uni","presente"],["mn78","mn79","bi","poder","","Iglesia y Estado: el pacto de Letrán y la misa en el mismo año."],
+   ["mn79","mn6","uni","sacrificio","","Comer a Dios: el sacrificio antiguo sobrevive en la eucaristía."],
+   ["mn47","corbata","uni","cabeza",1,"La cabeza como trofeo, en el Renacimiento y en la Violencia colombiana. ¿Es la misma fórmula o una analogía que hay que discutir?"],
+   ["mn79","nepomuceno","uni","reliquia","","La hostia sangrante y la lengua incorrupta: el cuerpo sagrado conservado como prueba."],
+   ["mn41","lengua","uni","expresión",1,"Warburg ve en el sacrificio la liberación de la expresión; el corte de corbata busca lo contrario, callarla."]])}
+];
+const CRUCES=[
+ {de:["e0","nepomuceno"],a:["e1","mn79"],tipo:"reliquia",nota:"El cuerpo sagrado conservado como prueba: la lengua del santo y la hostia que sangra.",texto:["La lengua de San Juan Nepomuceno se guardó como reliquia: según la tradición, apareció incorrupta al abrir su tumba, y eso se tomó como prueba de su santidad. En la escultura colonial esa lengua es el centro del culto.","En el Panel 79, el último del atlas, Warburg reúne la misa, el milagro de Bolsena y la hostia sangrante. Lo llama comer a Dios. Allí el cuerpo sagrado también se vuelve prueba visible.","La constelación une dos formas de creer en la materia: un órgano que no se corrompe y un pan que sangra. Las dos ponen el cuerpo como evidencia, y las dos alimentan la lectura de la lengua en La lengua cercenada."]},
+ {de:["e1","mn47"],a:["e4","caudillo"],tipo:"cabeza",lit:1,nota:"La parte del cuerpo exhibida como trofeo: Judit con la cabeza de Holofernes y el caudillo con la lengua al cuello.",texto:["En el Panel 47 Warburg muestra a la ninfa como cazadora de cabezas: Judit y Salomé llevan la cabeza cortada como trofeo. Es el transporte de la cabeza, un gesto que viene de la ménade antigua.","Rosemberg Sandoval se pone una lengua al cuello en una morgue. El órgano cortado vuelve a exhibirse, ahora sobre el cuerpo del artista.","Es una falla porque la relación está en disputa. La forma se parece, pero la violencia de la que habla Sandoval es real y cercana. Habría que preguntar si leerla con Warburg la ilumina o la estetiza."]},
+ {de:["e4","iconoclashT"],a:["e3","munoz"],tipo:"tensión",lit:1,nota:"El retrato aparece con el aliento y se borra enseguida. ¿El gesto del espectador crea la imagen o la destruye?",texto:["Latour llama iconoclash al momento en que no sabemos si un gesto sobre una imagen la destruye o la hace aparecer. Aliento cabe exactamente ahí. En los espejos de Muñoz no hay nada a la vista hasta que alguien se acerca y respira sobre ellos. Entonces surge un rostro, que pertenece a una persona muerta, y en pocos segundos el vaho se evapora y el rostro se va.","La pregunta es quién hace la imagen. El espectador la trae con su cuerpo, pero también es él quien la deja ir: su aliento revela y borra en el mismo acto. No hay martillo ni censura, y sin embargo la imagen se pierde cada vez.","Puesta junto a la iconoclasia histórica, la obra invierte el gesto. Allí se ataca la imagen para que no quede; aquí la imagen solo existe mientras se está perdiendo. En el atlas, esta línea sirve para pensar las imágenes de duelo como imágenes en litigio: no se sabe si se conservan o se consumen al mirarlas."]},
+ {de:["e1","fx"],a:["e3","kelley"],tipo:"método",nota:"Dos artistas que hacen de la exposición un archivo: uno de imágenes atacadas, otro de cuerpos que inquietan.",texto:["Pedro G. Romero y Mike Kelley llegan al archivo desde la práctica artística y no desde la institución. Romero reúne imágenes de la iconoclasia anticlerical en España y las ordena con un tesauro que parece de biblioteca, pero que es una pieza de arte. Kelley tomó el ensayo de Freud sobre lo ominoso y lo convirtió en exposición: muñecos, figuras de cera, objetos de utilería y cuerpos fabricados.","Lo que los une es el método. Ninguno ilustra una teoría; los dos montan materiales ajenos para que el lector o el visitante encuentre relaciones que nadie le explica. El orden del archivo se vuelve el argumento.","La línea cruza dos estratos alejados: el de la iconoclasia anticlerical en España y el del cuerpo en los años noventa. Sugiere que la imagen atacada y el cuerpo inquietante comparten algo: los dos son objetos que provocan un gesto, de destrucción o de rechazo, y ese gesto queda registrado."]},
+ {de:["e2","atlasgroup"],a:["e3","sherman"],tipo:"tensión",lit:1,nota:"Ficción documental: el archivo inventado y el cuerpo fabricado con prótesis.",texto:["The Atlas Group, de Walid Raad, presenta documentos sobre las guerras del Líbano atribuidos a donantes y autores que en buena parte son inventados. El archivo tiene la forma de la prueba, pero no se deja usar como prueba. En las Sex Pictures, Cindy Sherman retira su propio cuerpo y pone en su lugar maniquíes y prótesis médicas.","En los dos casos lo fabricado se presenta con todos los signos de lo verdadero: el documento con su sello, el cuerpo con sus órganos. Lo inquietante es la duda sobre qué tipo de verdad pueden sostener.","Por eso la línea va marcada en litigio. Una lectura las pone del mismo lado, como críticas al realismo documental. Otra las separa: Raad trabaja sobre la memoria de una guerra, Sherman sobre la mirada que consume cuerpos. El atlas deja las dos lecturas abiertas."]},
+ {de:["e4","ausencia"],a:["e3","mueck"],tipo:"tensión",nota:"Un cuerpo presente en cada detalle que señala una ausencia: el padre muerto.",texto:["Dead Dad es el cuerpo desnudo del padre de Ron Mueck, hecho a escala reducida y con un detalle extremo: piel, vello, uñas. Todo está presente, y sin embargo lo que la obra muestra es que él ya no está.","La relación con el término Ausencia es casi una paradoja. Muchas obras de la lámina de archivo trabajan la falta quitando la imagen. Mueck hace lo contrario: completa la imagen hasta el último pelo, y la ausencia aparece justamente por ese exceso de presencia.","La línea propone leer el hiperrealismo como una forma de duelo. El parecido no consuela; deja más claro lo que se perdió."]},
+ {de:["e1","iconoclasia"],a:["e3","renno"],tipo:"tensión",lit:1,nota:"Quitar la fotografía y dejar solo su descripción: ¿iconoclasia o memoria?",texto:["En Arquivo Universal, Rosângela Rennó reúne textos de prensa que describen fotografías y muestra solo los textos. Las imágenes no están. El lector las reconstruye con lo que lee, o no consigue hacerlo.","Desde la lámina de la iconoclasia, eso parece una supresión: se retira la imagen y se deja el rastro. Pero el gesto de Rennó busca recordar: muchas de esas fotografías nadie las volverá a ver y el texto es lo único que las sostiene.","Es una línea en litigio porque el mismo gesto, quitar la imagen, puede leerse como destrucción o como cuidado. En el atlas sirve para preguntarse qué tipo de memoria queda cuando el archivo guarda la descripción y pierde la fotografía."]},
+ {de:["e1","bellmer"],a:["e4","manos"],tipo:"rima",nota:"Armar un cuerpo por piezas, con noventa años de distancia.",texto:["Bellmer fotografió en los años treinta una muñeca articulada que desarmaba y volvía a montar en posiciones imposibles. En el taller con estudiantes, unas manos arman un cuerpo con objetos encontrados. Entre una imagen y otra hay casi un siglo.","No es una influencia ni una cita. Es una constelación en el sentido de Benjamin: el gesto de los años treinta se vuelve legible desde el taller de hoy, y el taller se entiende mejor a la luz de Bellmer. El cuerpo como algo que se monta, no como algo dado.","La diferencia también cuenta. En Bellmer el montaje es privado, erótico y perturbador; en el taller es colectivo y pedagógico. La línea atraviesa todos los estratos y pregunta qué le pasa a una forma inquietante cuando se vuelve ejercicio de clase."]},
+ {de:["e0","nepomuceno"],a:["e4","caudillo"],tipo:"inversión",nota:"La misma lengua expuesta: allí como virtud del silencio, aquí como silencio impuesto.",texto:["En la escultura colonial de San Juan Nepomuceno, la lengua es un emblema. El santo murió por no revelar un secreto de confesión, y su lengua quedó como signo de la virtud de callar.","Tres siglos después, Rosemberg Sandoval se pone una lengua al cuello en una morgue. La forma es parecida, pero el sentido se invierte: el silencio ya no se elige, lo impone la violencia.","Esta constelación muestra lo que Warburg llamaba Pathosformel: una fórmula de gesto que pervive y cambia de carga. La lengua expuesta atraviesa los estratos y en cada uno dice algo distinto sobre quién puede hablar."]},
+ {de:["e1","corbata"],a:["e4","hannibal"],tipo:"espectáculo",lit:1,nota:"El corte sale de su historia y vuelve como imagen de entretenimiento.",texto:["El corte de corbata nombra una práctica concreta de la Violencia de los años cincuenta. En una serie de televisión estadounidense de 2013 reaparece una figura parecida, sin esa historia detrás.","Es una falla porque las lecturas chocan. Para unos, la circulación banaliza el horror y lo vuelve mercancía. Para otros, que la imagen vuelva prueba que el pathos no se ha cerrado.","Urueña propone no elegir entre lo irrepresentable y lo hiperrepresentable, sino preguntar cómo se muestra. El montaje deja ver esa distancia en lugar de ocultarla."]},
+ {de:["e1","warburgM"],a:["e4","uruena"],tipo:"método",nota:"El atlas de Warburg se vuelve herramienta para pensar imágenes de la violencia en Colombia.",texto:["Warburg armó el Bilderatlas para seguir la pervivencia de formas antiguas en el Renacimiento y en la prensa de su tiempo. No pensaba en Colombia ni en la violencia de mediados del siglo XX.","Urueña toma el método, no el objeto: montar imágenes heterogéneas para que la relación aparezca entre ellas, sin reducirlas a una historia lineal. Lo cruza con la imagen dialéctica de Benjamin, que solo se lee desde un ahora.","Para el atlas, esta línea es el modelo del ejercicio: cada lámina nueva debería poder explicar qué toma de Warburg, qué de Benjamin y desde qué presente se lee."]},
+ {de:["e1","corbata"],a:["e2","sintoma"],tipo:"escritura",nota:"De la lengua silenciada a la lengua que escribe sobre el muro.",texto:["En el corte de corbata la lengua es el blanco de la violencia. En Síntoma (1984), Sandoval la usa para escribir palabras como desaparición y muerte sobre la pared de un museo.","La lengua pasa de ser silenciada a producir texto, aunque sea con un gesto extremo. El artista recuerda que el texto se iba borrando a medida que escribía, una palabra sobre otra.","La constelación conecta dos estratos cercanos y muestra cómo el arte reelabora una imagen de la violencia en vez de repetirla."]}
+];
+const ROM=["I","II","III","IV","V"];
+const ESTRATOS=[
+ {id:"e0",nombre:"siglos XVII–XVIII",nodos:["nepomuceno","lengua"]},
+ {id:"e1",nombre:"1845–1959",nodos:["malevich","mn47","mn79","ominoso","pathos","montaje","iconoclasia","bellmer","fx","warburgM","nachleben","silencio","corbata","lengua"]},
+ {id:"e2",nombre:"1960–1989",nodos:["grotesco","richter","bourgeois","abyecto","atlasgroup","violencia","sintoma","lengua"]},
+ {id:"e3",nombre:"1990–1999",nodos:["espectro","sudario","nonaora","archivo","sherman","kiki","salcedo","renno","kelley","abjectart","munoz","mueck","fx"]},
+ {id:"e4",nombre:"2000–hoy",nodos:["vcontagions","bamiyan","cuerpo","ausencia","iconoclashT","iconoclash","margolles","piccinini","monstruoso","atlasdh","abyecta","manos","kelley","richter","lengua","caudillo","cerca","hannibal","espectaculo","uruena"]}];
+/* piezas de archivo propio: ocultas por ahora */
+const OCULTOS=new Set(Object.keys(P).filter(k=>P[k].propio));
+MAPAS.forEach(m=>{m.nodos=m.nodos.filter(id=>!OCULTOS.has(id));m.enlaces=m.enlaces.filter(l=>!OCULTOS.has(l.source)&&!OCULTOS.has(l.target));});
+ESTRATOS.forEach(e=>{e.nodos=e.nodos.filter(id=>!OCULTOS.has(id));});
+for(let i=CRUCES.length-1;i>=0;i--){if(OCULTOS.has(CRUCES[i].de[1])||OCULTOS.has(CRUCES[i].a[1]))CRUCES.splice(i,1);}
+/* imágenes sin licencia para publicar: se muestran como recuadro gris con su título hasta tener permiso */
+const PENDIENTE_PERMISO=new Set(["mn5", "mn6", "mn7", "mn40", "mn41", "mn41a", "mn42", "mn46", "mn47", "mn57", "mn77", "mn78", "mn79", "cerca"]);
+const TXT_PENDIENTE="Imagen pendiente de permiso";
+Object.values(P).forEach(p=>{if(p.img&&PENDIENTE_PERMISO.has(p.img)){p.pend=p.img;delete p.img;p.cred=TXT_PENDIENTE+".";}});
+/* texto alternativo curatorial (revisión de créditos) */
+const ALT={"nepomuceno": "Retablo blanco y dorado de la capilla de San Juan Nepomuceno en la Catedral Primada de Bogotá, con la talla del santo en la hornacina central entre columnas azules y una fila de reclinatorios rojos delante. Abre el atlas como imagen del secreto guardado.", "nepolengua": "Recorte de la hornacina: la talla de San Juan Nepomuceno, de cuerpo entero y con vestiduras oscuras, bajo una venera dorada. Funciona como fragmento de la pieza madre en la constelación de la lengua.", "c_bamiyan": "Dos fotos lado a lado del nicho del Buda mayor de Bamiyán: a la izquierda la estatua en pie en 1963, a la derecha el nicho vacío en 2008. El hueco entre ambas es el gesto iconoclasta que la lámina pone en discusión.", "c_malevich": "Un cuadrado negro, con la superficie craquelada, sobre fondo blanco agrietado. En la lámina es el caso de quien destruye la pintura para abrir paso a otras imágenes.", "c_abraham": "Grabado en blanco y negro: un muchacho, junto a un hombre mayor, señala una hilera de ídolos de pie, uno con un palo, mientras a sus pies quedan figuras rotas en el suelo. Es el relato con que Latour abre Iconoclash.", "c_sudario": "Fotografía sepia del rostro de la Sábana Santa de Turín según el negativo de Secondo Pia, con una inscripción manuscrita al pie. Sirve como imagen de referencia del Sudario, no del incendio de 1997."};
+const altDe=p=>ALT[p.img]||p.n;
+ESTRATOS.forEach(e=>{const st=new Set(e.nodos),vis=new Set();e.enlaces=MAPAS.flatMap(m=>m.enlaces).filter(l=>{const k=[l.source,l.target].sort().join("|");if(!st.has(l.source)||!st.has(l.target)||vis.has(k))return false;vis.add(k);return true;});});
+const GRADO={};MAPAS.flatMap(m=>m.enlaces).forEach(l=>{GRADO[l.source]=(GRADO[l.source]||0)+1;GRADO[l.target]=(GRADO[l.target]||0)+1;});CRUCES.forEach(c=>{GRADO[c.de[1]]=(GRADO[c.de[1]]||0)+1;GRADO[c.a[1]]=(GRADO[c.a[1]]||0)+1;});
+const AFLORA={};ESTRATOS.forEach((e,i)=>e.nodos.forEach(id=>(AFLORA[id]=AFLORA[id]||[]).push(i)));
+const MAPA_DE={};MAPAS.forEach(m=>m.nodos.forEach(id=>(MAPA_DE[id]=MAPA_DE[id]||[]).push(m)));
+const GESTOS={A:"A · contra todas las imágenes",B:"B · contra congelar, no contra las imágenes",C:"C · contra las imágenes del adversario",D:"D · rompe sin saberlo, por cuidar",E:"E · se burla de unos y otros"};
+const TIPOS={termino:"Concepto",obra:"Obra",proyecto:"Exposición o proyecto"};
+const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- formas de nodo (compartidas) ---------- */
+function forma(sel,escala=1,tieneFrag=new Set()){
+  sel.each(function(d){const s=d3.select(this);s.selectAll("*").remove();
+    if(d.t==="termino"){const r=(d.centro?26:16)*escala;s.append("circle").attr("r",r).style("fill",d.centro?"var(--texto)":"var(--hoja)").style("stroke","var(--texto)").attr("stroke-width",1.2);}
+    else if(d.t==="obra"){const w=(d.frag?26:38)*escala;s.append("rect").attr("x",-w/2).attr("y",-w*.38).attr("width",w).attr("height",w*.76).style("fill",d.img?`url(#p-${d.id}-${escala})`:"var(--panel)").style("stroke","var(--texto)").attr("stroke-width",1);}
+    else{const r=16*escala;s.append("path").attr("d",`M0,${-r}L${r},0L0,${r}L${-r},0Z`).style("fill","var(--hoja)").style("stroke","var(--texto)");}
+    if(tieneFrag.has(d.id)){s.append("circle").attr("r",27*escala).attr("fill","none").style("stroke","var(--tenue)").attr("stroke-dasharray","2 2");}
+    s.append("text").attr("y",(d.centro?42:30)*escala).attr("text-anchor","middle").text(d.n).style("font-size",d.centro?"13px":null);
+  });
+}
+function marcadores(svg,sufijo){
+  const defs=svg.append("defs");
+  [["fin","var(--texto)","M0,-4L8,0L0,4Z"],["ini","var(--texto)","M8,-4L0,0L8,4Z"],["finL","var(--litigio)","M0,-4L8,0L0,4Z"],["iniL","var(--litigio)","M8,-4L0,0L8,4Z"]].forEach(([id,c,p])=>{
+    defs.append("marker").attr("id",id+sufijo).attr("viewBox","0 -5 8 10").attr("refX",id.startsWith("ini")?0:8).attr("refY",0).attr("markerWidth",7).attr("markerHeight",7).attr("orient","auto").append("path").attr("d",p).style("fill",c);});
+  Object.values(P).filter(n=>n.img).forEach(n=>[1,.8].forEach(e=>defs.append("pattern").attr("id",`p-${n.id}-${e}`).attr("patternContentUnits","objectBoundingBox").attr("width",1).attr("height",1).append("image").attr("href",IMG[n.img]).attr("width",1).attr("height",1).attr("preserveAspectRatio","xMidYMid slice")));
+}
+function estiloEnlace(sel,sufijo){
+  sel.style("stroke",l=>l.lit?"var(--litigio)":(l.contiene?"var(--tenue)":"var(--texto)")).attr("stroke-opacity",l=>l.contiene?.7:.75).attr("stroke-width",l=>l.contiene?.8:1.1)
+   .attr("stroke-dasharray",l=>l.lit?"5 4":(l.contiene?"1 3":null))
+   .attr("marker-end",l=>l.contiene?null:(l.lit?`url(#finL${sufijo})`:`url(#fin${sufijo})`)).attr("marker-start",l=>l.dir==="bi"?(l.lit?`url(#iniL${sufijo})`:`url(#ini${sufijo})`):null);
+}
+const radio=n=>n.centro?30:(n.t==="termino"?20:(n.frag?16:24));
+function borde(a,b,f=1){const dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1;return [a.x+dx/d*radio(a)*f,a.y+dy/d*radio(a)*f,b.x-dx/d*radio(b)*f,b.y-dy/d*radio(b)*f];}
+const idDe=v=>v.id||v;
+
+
+const COLOR_T={termino:"#2a9d8f",obra:"#d9744f",proyecto:"#7a6ad8"};
+const rDib=d=>d._R||rPunto(d);const rPunto=d=>d.centro?11:Math.min(9,3.2+Math.sqrt(GRADO[d.id]||1)*1.6)*(d.frag?.75:1);
+function hashGiro(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))|0;return ((Math.abs(h)%9)-4)*.5;}
+function formaFoto(sel,k=1){sel.each(function(d){const s=d3.select(this);s.selectAll("*").remove();const c=COLOR_T[d.t]||"#888";
+  s.classed("centro",!!d.centro).classed("es-termino",d.t==="termino");
+  if(d.t==="termino"){const fs=(d.centro?14:11.5)*k,w=Math.max(40,d.n.length*fs*.56+18*k),h=(d.centro?28:21)*k;
+    const f=s.append("g").attr("class","foto tag");
+    f.append("rect").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",h/2).attr("fill",d.centro?"var(--texto)":"#fffdf8").attr("stroke",c).attr("stroke-width",d.centro?0:1.2);
+    f.append("text").attr("class","tagtxt").attr("y",fs*.36).attr("text-anchor","middle").style("font-size",fs+"px").style("fill",d.centro?"#f4f2ed":"var(--texto)").text(d.n);
+    d._w=w/2;d._h=h/2;return;}
+  const base=(d.frag?46:54+Math.min(30,(GRADO[d.id]||0)*3))*k,w=base,h=base*.8,b=4*k;
+  const giro=s.append("g").attr("transform",`rotate(${hashGiro(d.id)})`);const f=giro.append("g").attr("class","foto");
+  f.append("rect").attr("class","marco").attr("x",-w/2-b).attr("y",-h/2-b).attr("width",w+2*b).attr("height",h+2*b+(d.t==="proyecto"?0:0)).attr("fill","#fffdf8").attr("stroke",d.t==="proyecto"?c:"#d9d3c7").attr("stroke-width",d.t==="proyecto"?1.6:.8);
+  if(d.img&&IMG[d.img])f.append("image").attr("href",IMG[d.img]).attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("preserveAspectRatio","xMidYMid slice");
+  else{f.append("rect").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("fill","#ebe6dc");
+    const t=d.n.length>22?d.n.slice(0,20)+"…":d.n;f.append("text").attr("class","phtxt").attr("y",3).attr("text-anchor","middle").style("font-size",(10*k)+"px").style("fill","#5f5c57").text(t);
+    if(d.pend)f.append("text").attr("class","phtxt").attr("y",3+10*k).attr("text-anchor","middle").style("font-size",(8*k)+"px").style("fill","#5f5c57").text("pendiente de permiso");}
+  if(d.frag)f.select(".marco").attr("stroke-dasharray","3 2");
+  s.append("text").attr("class","cap").attr("y",h/2+b+13*k).attr("text-anchor","middle").text(d.n);
+  d._w=w/2+b;d._h=h/2+b;});}
+function lineaFoto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y;
+  const cut=(n,sg)=>{const hw=(n._w||14)+3,hh=(n._h||14)+3;const t=Math.min(Math.abs(dx)>1e-6?hw/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hh/Math.abs(dy):1e9);return [n.x+sg*dx*t,n.y+sg*dy*t];};
+  const [x1,y1]=cut(a,1),[x2,y2]=cut(b,-1);return `M${x1},${y1}L${x2},${y2}`;}
+function formaPunto(sel){sel.each(function(d){const s=d3.select(this);s.selectAll("*").remove();const c=COLOR_T[d.t]||"#888",r=rPunto(d);
+  s.classed("centro",!!d.centro);
+  s.append("circle").attr("class","brillo").attr("r",r*2).attr("fill",c);
+  if(d.img&&IMG[d.img]&&!d.centro){const R=Math.max(13,r*1.9);s.select(".brillo").attr("r",R*1.5);
+    s.append("image").attr("href",IMG[d.img]).attr("x",-R).attr("y",-R).attr("width",2*R).attr("height",2*R).attr("preserveAspectRatio","xMidYMid slice").attr("clip-path","url(#clip-redondo)");
+    s.append("circle").attr("class","punto").attr("r",R).attr("fill","none").attr("stroke",c).attr("stroke-width",2);d._R=R;}
+  else{s.append("circle").attr("class","punto").attr("r",r).attr("fill",d.centro?"var(--texto)":c).attr("stroke","var(--hoja)").attr("stroke-width",1.2);d._R=r;}
+  s.append("text").attr("y",-d._R-7).attr("text-anchor","middle").text(d.n);});}
+function lineaPunto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,ra=rDib(a)+2,rb=rDib(b)+4;
+  return `M${a.x+dx/d*ra},${a.y+dy/d*ra}L${b.x-dx/d*rb},${b.y-dy/d*rb}`;}
+/* ---------- modo mapa ---------- */
+let mapa=MAPAS[0], abiertos=new Set(), soloLit=false, sel=null, modo="mapa";
+const svg=d3.select("#grafo"), W=()=>svg.node().clientWidth||800, H=()=>svg.node().clientHeight||600;
+marcadores(svg,"");
+const g=svg.append("g"); const zoom=d3.zoom().scaleExtent([.4,3]).on("zoom",e=>g.attr("transform",e.transform)); svg.call(zoom);
+svg.append("defs").html('<clipPath id="clip-redondo" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>');const gS=g.append("g");{const rnd=d3.randomLcg(7);for(let i=0;i<140;i++)gS.append("circle").attr("class","estrella").attr("cx",rnd()*1400-200).attr("cy",rnd()*900-150).attr("r",rnd()*1.1+.2).attr("opacity",rnd()*.35+.08);}
+const gL=g.append("g"), gN=g.append("g");
+const sim=d3.forceSimulation().force("charge",d3.forceManyBody().strength(-520)).force("link",d3.forceLink().id(d=>d.id).distance(l=>l.contiene?60:130).strength(.5)).force("col",d3.forceCollide(d=>Math.hypot(d._w||14,d._h||14)*.85+8)).force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));
+const cache={};
+function datosMapa(m){
+  if(!cache[m.id]){const nodos=m.nodos.map(id=>({...P[id],centro:id===m.centro}));const L=m.enlaces.map(l=>({...l}));
+    nodos.filter(n=>n.frag).forEach(n=>L.push({source:n.frag,target:n.id,dir:"uni",tipo:"contiene",contiene:true,lit:false,nota:"Fragmento"}));
+    cache[m.id]={nodos,L,byId:Object.fromEntries(nodos.map(n=>[n.id,n])),tieneFrag:new Set(nodos.filter(n=>n.frag).map(n=>n.frag))};}
+  return cache[m.id];
+}
+function visibles(){const D=datosMapa(mapa);const nodes=D.nodos.filter(n=>!n.frag||abiertos.has(n.frag));const ids=new Set(nodes.map(n=>n.id));
+  let links=D.L.filter(l=>ids.has(idDe(l.source))&&ids.has(idDe(l.target)));if(soloLit)links=links.filter(l=>l.lit||l.contiene);return {nodes,links,D};}
+let linkSel,nodeSel,nuevoMapa=true;
+function dibujar(){
+  const {nodes,links,D}=visibles(); const c=D.byId[mapa.centro]; if(c.x==null){c.fx=W()/2;c.fy=H()/2;}
+  linkSel=gL.selectAll("path").data(links,l=>idDe(l.source)+">"+idDe(l.target)).join("path").attr("class",l=>"enl"+(l.lit?" lit":"")).attr("marker-end",null);
+  linkSel.selectAll("title").data(l=>[l]).join("title").text(l=>`${l.tipo}${l.nota?" · "+l.nota:""}`);
+  nodeSel=gN.selectAll("g.nodo").data(nodes,d=>d.id).join(en=>{const e=en.append("g").attr("class","nodo").attr("tabindex",0).attr("role","button");
+      e.each(function(d){if(d.frag&&d.x==null){const p=D.byId[d.frag];d.x=(p.x||W()/2)+20;d.y=(p.y||H()/2)+20;}});return e;})
+    .call(formaFoto,1).attr("aria-label",d=>d.n).on("mouseenter",function(){d3.select(this).raise();})
+    .on("click",(e,d)=>elegir(d.id)).on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(d.id);}})
+    .call(d3.drag().on("drag",(e,d)=>{d.x=e.x;d.y=e.y;if(d.centro){d.fx=e.x;d.fy=e.y;}tick();}));
+  sim.nodes(nodes).on("tick",null); sim.force("link").links(links); sim.alpha(nuevoMapa?1:.35); sim.stop(); for(let i=0;i<(nuevoMapa?320:160);i++)sim.tick(); nuevoMapa=false; tick(); resaltar();
+}
+function tick(){const w=W();nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(80,Math.min(H()-50,d.y));});
+  linkSel.attr("d",lineaFoto);
+  nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);}
+function resaltar(){if(!nodeSel)return;const v=new Set([sel]);visibles().links.forEach(l=>{const a=idDe(l.source),b=idDe(l.target);if(a===sel)v.add(b);if(b===sel)v.add(a);});
+  const neutro=!sel||sel===mapa.centro;
+  nodeSel.classed("atenuado",d=>!neutro&&!v.has(d.id)).classed("sel",d=>d.id===sel)
+    .classed("etq",d=>neutro?((GRADO[d.id]||0)>=4):v.has(d.id));
+  linkSel.classed("foco",l=>!neutro&&(idDe(l.source)===sel||idDe(l.target)===sel))
+    .attr("marker-end",l=>(!neutro&&(idDe(l.source)===sel||idDe(l.target)===sel)&&!l.contiene)?(l.lit?"url(#finL)":"url(#fin)"):null)
+    .attr("marker-start",l=>(!neutro&&l.dir==="bi"&&(idDe(l.source)===sel||idDe(l.target)===sel))?(l.lit?"url(#iniL)":"url(#ini)"):null);
+  linkSel.classed("atenuado",l=>!neutro&&idDe(l.source)!==sel&&idDe(l.target)!==sel);}
+function elegir(id){sel=id;
+  if(modo==="mapa"){const D=datosMapa(mapa);if(D.tieneFrag.has(id)&&!abiertos.has(id)){abiertos.add(id);dibujar();}else resaltar();}
+  else marcarPila();
+  ficha(P[id]);}
+function cambiarMapa(id,selId){ponerColorLam(id);document.getElementById("portada-atlas").hidden=true;document.getElementById("area-mapa").hidden=false;iniciado=true;mapa=MAPAS.find(m=>m.id===id);abiertos=new Set();soloLit=false;document.getElementById("b-litigio").setAttribute("aria-pressed",false);document.getElementById("b-frag").setAttribute("aria-pressed",false);
+  gL.selectAll("*").remove();gN.selectAll("*").remove();nuevoMapa=true;svg.call(zoom.transform,d3.zoomIdentity);
+  sel=selId||mapa.centro; ponerModo("mapa"); dibujar(); ficha(P[sel]); botonesMapa();}
+function ficha(d){
+  const rels=[];MAPAS.forEach(m=>m.enlaces.forEach(l=>{if(l.source===d.id||l.target===d.id)rels.push({...l,mapa:m});}));
+  CRUCES.forEach(c=>{if(c.de[1]===d.id||c.a[1]===d.id)rels.push({source:c.de[1],target:c.a[1],dir:"uni",tipo:c.tipo,lit:!!c.lit,nota:c.nota,mapa:{nombre:c.lit?"falla entre estratos":"constelación entre estratos"}});});
+  if(d.frag)rels.push({source:d.frag,target:d.id,dir:"uni",tipo:"contiene",contiene:true,mapa:MAPAS[0]});
+  Object.values(P).filter(x=>x.frag===d.id).forEach(x=>rels.push({source:d.id,target:x.id,dir:"uni",tipo:"contiene",contiene:true,mapa:MAPAS[0]}));
+  const fila=(k,v)=>v?`<dt>${k}</dt><dd>${esc(v)}</dd>`:"";
+  const en=(MAPA_DE[d.id]||[]);
+  document.getElementById("anuncio-ficha").textContent="Ficha: "+d.n;document.getElementById("ficha").innerHTML=`<span class="rot">${d.id===mapa.centro?"Centro · ":""}${d.frag?"Fragmento · ":""}${TIPOS[d.t]}</span>
+   <h2>${esc(d.n)}</h2>
+   ${d.img?`<img loading="lazy" src="${IMG[d.img]}" alt="${esc(altDe(d))}">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
+   <dl>${fila("Referencia",d.ref)}${fila("Autor",d.autor)}${fila("Fecha",d.fecha)}${fila("Fuente",d.fuente)}${fila("Nota",d.nota)}${d.gesto?`<dt>Gesto según Latour</dt><dd>${esc(GESTOS[d.gesto])}${d.gestoNota?`<br><span style="color:var(--tenue)">${esc(d.gestoNota)}</span>`:""}<br><span style="color:var(--tenue);font-size:12px">Propuesta, a revisar.</span></dd>`:""}${fila("Crédito",d.cred)}${(AFLORA[d.id]||[]).length?`<dt>Estrato</dt><dd>${AFLORA[d.id].map(i=>`<span class="chip-est" style="--est:var(--${ESTRATOS[i].id})">${ROM[i]} · ${ESTRATOS[i].nombre}</span>`).join(" ")}</dd>`:""}${(AFLORA[d.id]||[]).length>1?`<dt>Afloramiento</dt><dd>Nachleben: pervive en ${AFLORA[d.id].length} estratos</dd>`:""}${fila("Relaciones",String(GRADO[d.id]||0))}</dl>
+   <div><span class="rot">Aparece en ${en.length} ${en.length===1?"lámina":"láminas"}</span><div class="enmapas">${en.map(m=>`<button data-mapa="${m.id}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("")}</div>${SUBPAG[d.id]?`<a class="btn-sub" href="#${SUBPAG[d.id]}" style="display:inline-block;text-decoration:none">Abrir la subpágina de ${esc(d.n)} →</a>`:""}</div>
+   <div><span class="rot">Relaciones (${rels.length})</span>
+   <ul class="rel">${rels.map(l=>{const a=l.source,b=l.target;const otro=P[a===d.id?b:a];
+     const fl=l.contiene?(a===d.id?"⊃":"⊂"):(l.dir==="bi"?"↔":(a===d.id?"→":"←"));
+     return `<li><span class="fl">${fl}</span><span><button class="ir" data-ir="${otro.id}">${esc(otro.n)}</button> <em>${esc(l.tipo)}${l.lit?" · en litigio":""}${MAPAS.length>1&&!l.contiene?" · "+esc(l.mapa.nombre):""}</em>${l.nota&&!l.contiene?`<br><span style="color:var(--tenue)">${esc(l.nota)}</span>`:""}</span></li>`;}).join("")}</ul></div>`;
+  document.querySelectorAll("#ficha [data-ir]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.ir;if(modo==="mapa"&&!mapa.nodos.includes(id)){const m=(MAPA_DE[id]||[])[0];if(m){cambiarMapa(m.id,id);return;}}elegir(id);}));
+  document.querySelectorAll("#ficha [data-mapa]").forEach(b=>b.addEventListener("click",()=>cambiarMapa(b.dataset.mapa,d.id)));
+}
+document.getElementById("b-litigio").addEventListener("click",e=>{soloLit=!soloLit;e.currentTarget.setAttribute("aria-pressed",soloLit);dibujar();});
+document.getElementById("b-frag").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";abiertos=on?new Set(datosMapa(mapa).tieneFrag):new Set();e.currentTarget.setAttribute("aria-pressed",on);dibujar();});
+document.getElementById("b-reset").addEventListener("click",()=>{sel=mapa.centro;svg.transition().call(zoom.transform,d3.zoomIdentity);ficha(P[sel]);resaltar();});
+function botonesMapa(){const c=document.getElementById("botones-mapas");c.innerHTML=MAPAS.map(m=>`<button data-m="${m.id}" style="--cb:${COLOR_LAM[m.id]}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("");
+  c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>cambiarMapa(b.dataset.m)));
+  document.getElementById("b-palimpsesto").setAttribute("aria-pressed",modo==="pila");}
+function ponerModo(m){modo=m;document.getElementById("lienzo").classList.toggle("en-pila",m==="pila");document.getElementById("modo-mapa").hidden=m!=="mapa";document.getElementById("modo-pila").hidden=m!=="pila";
+  document.getElementById("titulo-mapa").textContent=m==="mapa"?mapa.nombre:"Palimpsesto de estratos";
+  document.getElementById("ayuda-mapa").textContent=m==="mapa"
+   ?(mapa.desc?mapa.desc+" ":"")+"Haz clic en una pieza para ver su ficha y resaltar las piezas con las que se relaciona. Algunas obras tienen fragmentos (detalles recortados de la obra): se abren al elegir la obra o con el botón «Mostrar fragmentos». Todas las obras y exposiciones existen; sus imágenes se cargarán con crédito y permiso."
+   :"Cinco estratos, uno por época, cada uno con su color: el más hondo es el más antiguo. Las obras se depositan según su fecha y los términos según el año en que se formularon. Las líneas verdes son constelaciones: lo antiguo se enciende junto a lo reciente. Las rojas punteadas son fallas, relaciones en disputa. La línea ámbar vertical es un afloramiento (Nachleben): una pieza que pervive en más de un estrato. «Densidad» muestra con halos dónde se aprietan las relaciones y con el tono del estrato cuánto sedimento tiene. Haz clic cerca de una línea para leerla; arrastra para girar.";
+  botonesMapa();}
+
+/* ---------- palimpsesto ---------- */
+const PW=900, PH=600; let fantasmas=false, posGlobal=null, ax=56, az=-28, sep=105, opac=.55, visiblesCapa=new Set(ESTRATOS.map(m=>m.id)), densidad=false, soloLam=false;
+function calcularGlobal(){
+  const ids=[...new Set(MAPAS.flatMap(m=>m.nodos))].filter(id=>!P[id].frag);
+  const nodos=ids.map(id=>({id}));const byId=Object.fromEntries(nodos.map(n=>[n.id,n]));
+  const fijos={cuerpo:[300,330],archivo:[620,220],iconoclashT:[610,450],lengua:[170,140]};
+  Object.entries(fijos).forEach(([id,[x,y]])=>{byId[id].fx=x;byId[id].fy=y;});
+  const links=MAPAS.flatMap(m=>m.enlaces.filter(l=>byId[l.source]&&byId[l.target]).map(l=>({source:l.source,target:l.target})));
+  const s=d3.forceSimulation(nodos).force("charge",d3.forceManyBody().strength(-260)).force("link",d3.forceLink(links).id(d=>d.id).distance(85)).force("col",d3.forceCollide(30)).force("x",d3.forceX(PW/2).strength(.03)).force("y",d3.forceY(PH/2).strength(.05)).stop();
+  for(let i=0;i<400;i++)s.tick();
+  posGlobal={};nodos.forEach(n=>posGlobal[n.id]={x:Math.max(50,Math.min(PW-50,n.x)),y:Math.max(50,Math.min(PH-40,n.y))});
+}
+function construirPila(){
+  if(!posGlobal)calcularGlobal();
+  const esc3=document.getElementById("escena");esc3.innerHTML="";
+  ESTRATOS.forEach((m,i)=>{
+    const capa=document.createElement("div");capa.className="capa";capa.style.setProperty("--est",`var(--${m.id})`);capa.dataset.m=m.id;esc3.appendChild(capa);
+    const s=d3.select(capa).append("svg").attr("viewBox",`0 0 ${PW} ${PH}`);marcadores(s,"-"+m.id);
+    const FL=soloLam?new Set(mapa.nodos):null;const nodos=m.nodos.filter(id=>!P[id].frag&&(!FL||FL.has(id))).map(id=>({...P[id],...posGlobal[id],centro:false}));const by=Object.fromEntries(nodos.map(n=>[n.id,n]));
+    s.append("g").selectAll("circle").data(nodos).join("circle").attr("class","halo").attr("cx",d=>d.x).attr("cy",d=>d.y).attr("r",d=>12+(GRADO[d.id]||0)*5);
+    const links=m.enlaces.filter(l=>by[l.source]&&by[l.target]).map(l=>({...l,source:by[l.source],target:by[l.target]}));
+    s.append("g").selectAll("line").data(links).join("line").call(estiloEnlace,"-"+m.id).each(function(l){const [x1,y1,x2,y2]=borde(l.source,l.target,.8);d3.select(this).attr("x1",x1).attr("y1",y1).attr("x2",x2).attr("y2",y2);});
+    s.append("g").selectAll("g").data(nodos).join("g").attr("class","nodo").attr("data-id",d=>d.id).attr("transform",d=>`translate(${d.x},${d.y})`).call(formaFoto,.72).on("click",(e,d)=>{e.stopPropagation();elegir(d.id);});
+    const fant=Object.keys(AFLORA).filter(id=>!OCULTOS.has(id)&&!P[id].frag&&(!FL||FL.has(id))&&!m.nodos.includes(id)&&Math.min(...AFLORA[id])<i&&Math.max(...AFLORA[id])>i&&posGlobal[id]);
+    const gf=s.append("g").selectAll("g").data(fant).join("g").attr("class","fantasma").attr("transform",id=>`translate(${posGlobal[id].x},${posGlobal[id].y})`);
+    gf.append("circle").attr("r",15);gf.append("text").attr("y",30).attr("text-anchor","middle").text(id=>P[id].n);
+    const etq=document.createElement("div");etq.className="etq";etq.textContent=`Estrato ${ROM[i]} · ${m.nombre} · ${nodos.length} piezas`;capa.appendChild(etq);
+  });
+  const cuenta={};ESTRATOS.forEach((m,i)=>m.nodos.forEach(id=>{if(!P[id].frag&&(!soloLam||mapa.nodos.includes(id)))(cuenta[id]=cuenta[id]||[]).push(i);}));
+  Object.entries(cuenta).filter(([id,ls])=>ls.length>1).forEach(([id,ls])=>{const h=document.createElement("div");h.className="hilo";h.dataset.id=id;h.dataset.capas=ls.join(",");h.style.left=posGlobal[id].x+"px";h.style.top=posGlobal[id].y+"px";esc3.appendChild(h);});
+  CRUCES.forEach((c,i)=>{const el=document.createElement("div");el.className="cruce"+(c.lit?" lit":"");el.dataset.i=i;el.title="Ver la relación";el.innerHTML='<span class="alto"></span>';
+    el.addEventListener("pointerdown",e=>e.stopPropagation());el.addEventListener("click",e=>{e.stopPropagation();mostrarCruce(i);});esc3.appendChild(el);
+    for(const k of [0,1]){const a=document.createElement("div");a.className="ancla";a.dataset.i=i;a.dataset.k=k;esc3.appendChild(a);}});
+  const et=document.createElement("div");et.className="etq-cruce";et.id="etq-cruce";et.hidden=true;esc3.appendChild(et);
+  const tg=document.getElementById("toggles-capas");tg.innerHTML=ESTRATOS.map((m,i)=>`<button data-capa="${m.id}" class="t-est" style="--est:var(--${m.id})" aria-pressed="${visiblesCapa.has(m.id)}">${ROM[i]} · ${m.nombre}</button>`).join("");
+  tg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.capa;visiblesCapa.has(id)?visiblesCapa.delete(id):visiblesCapa.add(id);b.setAttribute("aria-pressed",visiblesCapa.has(id));aplicarPila();}));
+  aplicarPila(); marcarPila();
+}
+function aplicarPila(){
+  const pila=document.getElementById("pila"),esc3=document.getElementById("escena");
+  const k=Math.min(1,(pila.clientWidth-24)/PW)*.84;
+  esc3.style.transform=`translate(-50%,-50%) scale(${k}) rotateX(${ax}deg) rotateZ(${az}deg)`;
+  const vis=ESTRATOS.filter(m=>visiblesCapa.has(m.id)).map(m=>m.id);
+  const z=id=>{const i=vis.indexOf(id);return (i-(vis.length-1)/2)*sep;};
+  document.querySelectorAll(".capa").forEach(c=>{const on=visiblesCapa.has(c.dataset.m);c.style.opacity=on?1:0;c.style.pointerEvents=on?"auto":"none";if(on)c.style.transform=`translateZ(${z(c.dataset.m)}px)`;const est=ESTRATOS.find(x=>x.id===c.dataset.m);const nn=c.querySelectorAll(".nodo").length;const tinte=densidad?Math.round(8+nn/12*30):8;c.querySelector("svg").style.background=`color-mix(in srgb, color-mix(in srgb, var(--est) ${tinte}%, var(--hoja)) ${Math.round(opac*100)}%, transparent)`;});
+  document.querySelectorAll(".hilo").forEach(h=>{const ls=h.dataset.capas.split(",").map(i=>ESTRATOS[+i].id).filter(id=>visiblesCapa.has(id));
+    if(ls.length<2||sep===0){h.style.opacity=0;return;}h.style.opacity=1;const zs=ls.map(z);const z0=Math.min(...zs),z1=Math.max(...zs);
+    h.style.height=(z1-z0)+"px";h.style.transform=`translateZ(${z0}px) rotateX(90deg)`;});
+  colocarCruces();
+}
+let cruceActivo=null;
+function zDe(id){const vis=ESTRATOS.filter(m=>visiblesCapa.has(m.id)).map(m=>m.id);const i=vis.indexOf(id);return (i-(vis.length-1)/2)*sep;}
+function colocarCruces(){
+  document.querySelectorAll(".cruce").forEach(el=>{const c=CRUCES[+el.dataset.i];const on=visiblesCapa.has(c.de[0])&&visiblesCapa.has(c.a[0])&&(!soloLam||(mapa.nodos.includes(c.de[1])&&mapa.nodos.includes(c.a[1])));el.style.opacity=on?1:0;el.style.pointerEvents=on?"auto":"none";if(!on)return;
+    const p1=posGlobal[c.de[1]],p2=posGlobal[c.a[1]],z1=zDe(c.de[0]),z2=zDe(c.a[0]);const dx=p2.x-p1.x,dy=p2.y-p1.y,dz=z2-z1;const h=Math.hypot(dx,dy);const L=Math.hypot(h,dz);
+    const ux=dx/(h||1),uy=dy/(h||1),r0=22,r1=26;const f0=r0/L,f1=r1/L;
+    const sx=p1.x+dx*f0,sy=p1.y+dy*f0,sz=z1+dz*f0;el.style.width=Math.max(0,L*(1-f0-f1))+"px";
+    el.style.transform=`translate3d(${sx}px,${sy}px,${sz}px) rotateZ(${Math.atan2(dy,dx)}rad) rotateY(${-Math.atan2(dz,h)}rad)`;
+    el.classList.toggle("activo",cruceActivo===+el.dataset.i);
+    const fe=1-f1;document.querySelector(`.ancla[data-i="${el.dataset.i}"][data-k="0"]`).style.transform=`translate3d(${sx}px,${sy}px,${sz}px)`;document.querySelector(`.ancla[data-i="${el.dataset.i}"][data-k="1"]`).style.transform=`translate3d(${p1.x+dx*fe}px,${p1.y+dy*fe}px,${z1+dz*fe}px)`;});
+  const et=document.getElementById("etq-cruce");if(!et)return;
+  if(cruceActivo==null){et.hidden=true;return;}const c=CRUCES[cruceActivo];if(!(visiblesCapa.has(c.de[0])&&visiblesCapa.has(c.a[0]))){et.hidden=true;return;}
+  const p1=posGlobal[c.de[1]],p2=posGlobal[c.a[1]],mz=Math.max(...ESTRATOS.filter(m=>visiblesCapa.has(m.id)).map(m=>zDe(m.id)))+30;et.hidden=false;
+  et.style.transform=`translate3d(${(p1.x+p2.x)/2}px,${(p1.y+p2.y)/2}px,${mz}px) rotateZ(${-az}deg) rotateX(${-ax}deg) translate(-50%,-50%)`;
+}
+function imgPieza(id){const p=P[id];const cap=`<figcaption>${esc(p.n)}${p.autor?" · "+esc(p.autor):""}</figcaption>`;
+  if(p.img)return `<figure><img loading="lazy" src="${IMG[p.img]}" alt="${esc(altDe(p))}">${cap}</figure>`;
+  return `<figure><div class="ph"><span>${p.t==="termino"?"término<br><em>"+esc(p.n)+"</em><br>(sin imagen)":esc(p.autor||"")+"<br><em>"+esc(p.n)+"</em><br>"+(p.pend?TXT_PENDIENTE:"(imagen por cargar)")}</span></div>${cap}</figure>`;}
+function mostrarCruce(i){cruceActivo=cruceActivo===i?null:i;const c=CRUCES[i];const et=document.getElementById("etq-cruce");
+  const n1=P[c.de[1]].n,n2=P[c.a[1]].n,ie1=ESTRATOS.findIndex(m=>m.id===c.de[0]),ie2=ESTRATOS.findIndex(m=>m.id===c.a[0]),m1="estrato "+ROM[ie1]+" · "+ESTRATOS[ie1].nombre,m2="estrato "+ROM[ie2]+" · "+ESTRATOS[ie2].nombre;
+  et.style.setProperty("--cruce",c.lit?"var(--falla)":"");et.innerHTML=`<b>${c.lit?"Falla":"Constelación"} · ${esc(c.tipo)}</b>${esc(n1)} → ${esc(n2)}<br><span style="color:var(--tenue)">${esc(c.nota)}</span>`;
+  colocarCruces();
+  if(cruceActivo!=null){const f=document.getElementById("ficha");f.innerHTML=`<span class="rot">${c.lit?"Falla entre estratos":"Constelación entre estratos"}</span><h2>${esc(n1)} → ${esc(n2)}</h2>
+   <dl><dt>Desde</dt><dd>${esc(n1)} · ${esc(m1)}</dd><dt>Hacia</dt><dd>${esc(n2)} · ${esc(m2)}</dd><dt>Tipo</dt><dd>${esc(c.tipo)}${c.lit?" · en litigio":""}</dd><dt>Distancia</dt><dd>${Math.abs(ie2-ie1)} estrato${Math.abs(ie2-ie1)===1?"":"s"}</dd></dl>
+   <div class="par-img">${imgPieza(c.de[1])}${imgPieza(c.a[1])}</div>
+   <div class="rel-texto" tabindex="0" aria-label="Texto de la relación"><span class="rot">La relación</span><p><b>${esc(c.nota)}</b></p>${(c.texto||[]).map(t=>`<p>${esc(t)}</p>`).join("")}</div>
+   <div class="enmapas"><button data-ir="${c.de[1]}">Ver ${esc(n1)}</button><button data-ir="${c.a[1]}">Ver ${esc(n2)}</button></div>`;
+   f.querySelectorAll("[data-ir]").forEach(b=>b.addEventListener("click",()=>elegir(b.dataset.ir)));}
+}
+function marcarPila(){document.querySelectorAll(".capa .nodo").forEach(n=>n.classList.toggle("elegido",n.dataset.id===sel));
+  document.querySelectorAll(".hilo").forEach(h=>{h.style.borderLeftStyle="solid";h.style.borderLeftWidth=h.dataset.id===sel?"4px":"2.5px";});}
+(function(){const pila=document.getElementById("pila");let x0,y0,arr=false;
+  let xi,yi;
+  function cruceCerca(x,y){let mejor=null,dm=16;document.querySelectorAll(".cruce").forEach(el=>{if(el.style.pointerEvents==="none")return;const i=el.dataset.i;
+      const a=document.querySelector(`.ancla[data-i="${i}"][data-k="0"]`).getBoundingClientRect(),b=document.querySelector(`.ancla[data-i="${i}"][data-k="1"]`).getBoundingClientRect();
+      const vx=b.left-a.left,vy=b.top-a.top,l2=vx*vx+vy*vy||1;let t=((x-a.left)*vx+(y-a.top)*vy)/l2;t=Math.max(0,Math.min(1,t));
+      const d=Math.hypot(x-(a.left+t*vx),y-(a.top+t*vy));if(d<dm){dm=d;mejor=+i;}});return mejor;}
+  pila.addEventListener("pointermove",e=>{if(arr)return;const n=e.target.closest(".nodo");pila.style.cursor=(!n&&cruceCerca(e.clientX,e.clientY)!=null)?"pointer":"";});
+  pila.addEventListener("pointerup",e=>{if(xi==null)return;const mov=Math.hypot(e.clientX-xi,e.clientY-yi);xi=null;if(mov<5){const i=cruceCerca(e.clientX,e.clientY);if(i!=null)mostrarCruce(i);}});
+  pila.addEventListener("pointerdown",e=>{if(e.target.closest(".nodo"))return;xi=e.clientX;yi=e.clientY;arr=true;x0=e.clientX;y0=e.clientY;pila.setPointerCapture(e.pointerId);document.getElementById("escena").classList.add("arrastrando");});
+  pila.addEventListener("pointermove",e=>{if(!arr)return;az+=(e.clientX-x0)*.35;ax=Math.max(0,Math.min(80,ax-(e.clientY-y0)*.3));x0=e.clientX;y0=e.clientY;aplicarPila();});
+  const fin=()=>{arr=false;document.getElementById("escena").classList.remove("arrastrando");};pila.addEventListener("pointerup",fin);pila.addEventListener("pointercancel",fin);
+  addEventListener("resize",()=>{if(modo==="pila")aplicarPila();});
+})();
+document.getElementById("b-palimpsesto").addEventListener("click",()=>{document.getElementById("b-sololam").textContent="Solo: "+mapa.nombre;ponerModo("pila");construirPila();sel=sel||"salcedo";ficha(P[sel]);});
+document.getElementById("b-sololam").addEventListener("click",e=>{soloLam=!soloLam;e.currentTarget.setAttribute("aria-pressed",soloLam);construirPila();});
+document.getElementById("b-fantasmas").addEventListener("click",e=>{fantasmas=!fantasmas;e.currentTarget.setAttribute("aria-pressed",fantasmas);document.getElementById("escena").classList.toggle("fantasmas",fantasmas);});
+document.getElementById("b-densidad").addEventListener("click",e=>{densidad=!densidad;e.currentTarget.setAttribute("aria-pressed",densidad);document.getElementById("escena").classList.toggle("densidad",densidad);aplicarPila();});
+document.getElementById("b-calco").addEventListener("click",()=>{ax=0;az=0;sep=0;document.getElementById("r-sep").value=0;aplicarPila();});
+document.getElementById("b-capas").addEventListener("click",()=>{ax=56;az=-28;sep=105;document.getElementById("r-sep").value=105;aplicarPila();});
+document.getElementById("r-sep").addEventListener("input",e=>{sep=+e.target.value;aplicarPila();});
+document.getElementById("r-op").addEventListener("input",e=>{opac=+e.target.value/100;aplicarPila();});
+
+/* ---------- pantalla completa ---------- */
+(function(){const c=document.getElementById("cons"),b=document.getElementById("b-ampliar");
+  function poner(on){c.classList.toggle("ampliado",on);b.setAttribute("aria-pressed",on);b.innerHTML=on?'<span aria-hidden="true">⤡</span> Reducir':'<span aria-hidden="true">⤢</span> Pantalla completa';b.title=on?"Reducir":"Pantalla completa";
+    document.body.style.overflow=on?"hidden":"";setTimeout(()=>{if(modo==="mapa"){sim.force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));sim.alpha(.4).restart();}else aplicarPila();},60);}
+  b.addEventListener("click",()=>{const on=!c.classList.contains("ampliado");
+    if(on){poner(true);if(c.requestFullscreen){c.requestFullscreen().catch(()=>{});}}
+    else{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});poner(false);}});
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&c.classList.contains("ampliado"))poner(false);});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&c.classList.contains("ampliado"))poner(false);});
+})();
+
+/* ---------- imágenes ---------- */
+let fTipo="Todas",fGesto="Todos";
+const piezas=Object.values(P).filter(p=>p.t!=="termino"&&!p.frag&&!p.propio);
+function pintarRejilla(){
+  const xs=piezas.filter(p=>fTipo==="Todas"||(fTipo==="Obras"&&p.t==="obra"&&!p.propio)||(fTipo==="Exposiciones y proyectos"&&p.t==="proyecto"&&!p.propio)||(fTipo==="Archivo propio"&&p.propio)).filter(p=>fGesto==="Todos"||p.gesto===fGesto);
+  document.getElementById("rejilla").innerHTML=xs.map(p=>`<article class="pieza">${p.img?`<img loading="lazy" src="${IMG[p.img]}" alt="${esc(altDe(p))}">`:`<div class="ph"><span>${esc(p.autor)}<br><em>${esc(p.n)}</em><br>${p.pend?TXT_PENDIENTE:"(imagen por cargar)"}</span></div>`}
+    <span class="meta">${esc(TIPOS[p.t])} · ${esc(p.fecha)}${p.gesto?" · gesto "+p.gesto:""}</span><h3>${esc(p.n)}</h3><span class="meta">${esc(p.autor)}</span>
+    <div class="enmapas">${(MAPA_DE[p.id]||[]).map(m=>`<button data-ver="${m.id}" data-p="${p.id}" aria-label="Abrir ${esc(p.n)} en la lámina ${esc(m.nombre)}">${esc(m.nombre)}</button>`).join("")}</div></article>`).join("");
+  document.querySelectorAll("#rejilla [data-ver]").forEach(b=>b.addEventListener("click",()=>{location.hash="#constelacion";setTimeout(()=>cambiarMapa(b.dataset.ver,b.dataset.p),30);}));
+}
+(function(){const c=document.getElementById("f-tipo");["Todas","Obras","Exposiciones y proyectos"].forEach(v=>{const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",v===fTipo);b.addEventListener("click",()=>{fTipo=v;c.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===v));pintarRejilla();});c.appendChild(b);});
+ const g=document.getElementById("f-gesto");["Todos","A","B","C","D","E"].forEach(v=>{const b=document.createElement("button");b.textContent=v;b.title=GESTOS[v]||"Todos los gestos";b.setAttribute("aria-label",v==="Todos"?"Todos los gestos":"Gesto "+GESTOS[v]);b.setAttribute("aria-pressed",v===fGesto);b.addEventListener("click",()=>{fGesto=v;g.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===v));pintarRejilla();});g.appendChild(b);});
+ document.getElementById("ayuda-gestos").textContent="Gestos según Latour: "+Object.values(GESTOS).join(" · ")+".";
+ pintarRejilla();})();
+
+/* ---------- investigaciones ---------- */
+let REG=[];
+let fGen="Todas", fReg="Todas", fLin="Todas";
+const regiones=x=>(x.pais_region||"").split(",").map(t=>t.trim()).filter(Boolean);
+function chips(id,vals,get,set){const c=document.getElementById(id);["Todas",...vals].forEach(v=>{const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",v===get());b.addEventListener("click",()=>{set(v);c.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===v));pintarReg();});c.appendChild(b);});}
+function pintarReg(){
+  const xs=REG.filter(x=>(fLin==="Todas"||x.linea===fLin)&&(fGen==="Todas"||x.genealogia===fGen)&&(fReg==="Todas"||regiones(x).includes(fReg))).sort((a,b)=>(a.año||0)-(b.año||0));
+  document.getElementById("cuenta").textContent=xs.length+" de "+REG.length+" registros";
+  document.getElementById("lista").innerHTML=xs.map(x=>{const link=x.doi?"https://doi.org/"+x.doi:x.url;
+    return `<article class="reg"><span class="meta">${esc(x.año)} · ${esc(x.pais_region)} · ${esc(x.genealogia)}${fLin==="Todas"&&x.linea?" · "+esc(x.linea.replace(" (Rancière)","")):""}</span>
+    <h3>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(x.titulo)}</a>`:esc(x.titulo)}</h3>
+    <span class="aut">${esc((x.autores||[]).join("; "))}${x.publicado_en?" · "+esc(x.publicado_en):""}</span>
+    <p>${esc(x.resumen_propio)}</p><span class="meta">${esc(x.enfoque)}</span></article>`;}).join("");
+}
+const porFrecuencia=a=>{const m={};a.forEach(v=>m[v]=(m[v]||0)+1);return Object.keys(m).sort((x,y)=>m[y]-m[x]);};
+document.getElementById("ir-ranciere").addEventListener("click",e=>{e.preventDefault();const v="Arte, estética y política (Rancière)";fLin=v;document.querySelectorAll("#f-lin button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===v));pintarReg();document.getElementById("f-lin").scrollIntoView({behavior:"smooth",block:"start"});});
+function iniciarInvestigaciones(){
+chips("f-lin",porFrecuencia(REG.map(x=>x.linea).filter(Boolean)),()=>fLin,v=>fLin=v);
+chips("f-gen",porFrecuencia(REG.map(x=>x.genealogia)),()=>fGen,v=>fGen=v);
+chips("f-reg",porFrecuencia(REG.flatMap(regiones)),()=>fReg,v=>fReg=v);
+pintarReg();
+}
+document.getElementById("cuenta").textContent="Cargando registros…";
+fetch("data/registros.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+  .then(d=>{REG=d;iniciarInvestigaciones();})
+  .catch(err=>{console.error("No se pudieron cargar los registros:",err);
+    document.getElementById("cuenta").textContent="";
+    document.getElementById("lista").innerHTML='<p class="aviso-carga">No se pudieron cargar los registros de investigación (data/registros.json). '+
+      (location.protocol==="file:"?'Al abrir el archivo directamente desde el disco el navegador bloquea la carga: sirve la carpeta con un servidor local (por ejemplo <code>python3 -m http.server</code>) y vuelve a abrir la página.':'Recarga la página o inténtalo más tarde.')+'</p>';});
+
+
+
+
+function pintarApariciones(){const el=document.getElementById("apariciones");if(!el)return;
+  const ids=Object.keys(AFLORA).filter(id=>AFLORA[id].length>1&&!OCULTOS.has(id)&&!P[id].frag).sort((a,b)=>AFLORA[b].length-AFLORA[a].length);
+  el.innerHTML=ids.map(id=>`<button data-id="${id}">${esc(P[id].n)}<small>${AFLORA[id].map(i=>ROM[i]).join(" · ")}</small></button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.id;const m=MAPAS.find(m=>m.nodos.includes(id));if(m)abrirLamina(m.id,id);}));}
+const CONCEPTOS=[
+ {id:"espectro",vista:"espectro",color:"var(--azul)",n:"Espectro / hantología",img:"mn79",d:"La imagen que sobrevive a su soporte y regresa a destiempo. Derrida, Didi-Huberman, Visual Contagions."},
+ {id:"pathos",vista:"pathosformel",color:"var(--lima)",n:"Pathosformel",img:"mn46",d:"Gestos de emoción intensa que vuelven de una época a otra. Warburg y el Bilderatlas."},
+ {id:"nachleben",n:"Nachleben",d:"En espera: se abrirá cuando el atlas reúna más piezas."},
+ {id:"iconoclasia",n:"Iconoclasia",d:"En espera: se abrirá cuando el atlas reúna más piezas."},
+ {id:"ominoso",n:"Ominoso",d:"En espera: se abrirá cuando el atlas reúna más piezas."}];
+const SUBPAG=Object.fromEntries(CONCEPTOS.filter(c=>c.vista).map(c=>[c.id,c.vista]));
+document.getElementById("lista-conceptos").innerHTML=CONCEPTOS.map(c=>c.vista?`<a class="concepto" href="#${c.vista}" style="--c:${c.color}"><div class="img">${esc(c.n)}</div><div class="txt"><p>${esc(c.d)}</p><span class="rot">${GRADO[c.id]||0} relaciones en el atlas</span></div></a>`:`<div class="concepto espera"><div class="txt"><b>${esc(c.n)}</b><p>${esc(c.d)}</p></div></div>`).join("");
+(function(){const m5=MAPAS.find(m=>m.id==="m5");const el=document.getElementById("paneles-pathos");
+  el.innerHTML=m5.nodos.filter(id=>(P[id].img||P[id].pend)&&/^mn/.test(id)).map(id=>`<button data-id="${id}">${P[id].img?`<img loading="lazy" src="${IMG[P[id].img]}" alt="${esc(altDe(P[id]))}">`:`<div class="ph"><span><em>${esc(P[id].n)}</em><br>${TXT_PENDIENTE}</span></div>`}<span>${esc(P[id].n)}</span></button>`).join("");
+  el.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>abrirLamina("m5",b.dataset.id)));})();
+
+pintarApariciones();
+
+function miniConst(m){const rnd=d3.randomLcg(m.id.charCodeAt(1)*7);const pos={};m.nodos.filter(id=>P[id]&&!P[id].frag).forEach(id=>pos[id]=id===m.centro?[150,100]:[30+rnd()*240,20+rnd()*160]);
+  const ls=m.enlaces.filter(l=>pos[l.source]&&pos[l.target]).map(l=>`<line x1="${pos[l.source][0]}" y1="${pos[l.source][1]}" x2="${pos[l.target][0]}" y2="${pos[l.target][1]}" stroke="#8f99a3" stroke-opacity=".35" stroke-width=".8"/>`).join("");
+  const ns=Object.entries(pos).map(([id,p])=>`<circle cx="${p[0]}" cy="${p[1]}" r="${id===m.centro?7:2.5+Math.min(4,Math.sqrt(GRADO[id]||1))}" fill="${id===m.centro?"#1c1b19":COLOR_T[P[id].t]}"/>`).join("");
+  return `<svg class="ph0" viewBox="0 0 300 200" style="background:#fbfaf6">${ls}${ns}</svg>`;}
+const COLOR_LAM={m1:"var(--coral)",m2:"var(--menta)",m3:"var(--amarillo)",m4:"var(--magenta)",m5:"var(--verde)"};
+function ponerColorLam(id){document.documentElement.style.setProperty("--lam",COLOR_LAM[id]||"var(--amarillo)");}
+function abrirLamina(id,selId){if(location.hash!=="#constelacion")history.replaceState(null,"","#constelacion");ruta(true);cambiarMapa(id,selId);}
+function verPortada(){ponerColorLam(null);document.getElementById("portada-atlas").hidden=false;document.getElementById("area-mapa").hidden=true;document.getElementById("titulo-mapa").innerHTML='Atlas Icono<i class="clash">clash</i>';document.getElementById("ayuda-mapa").textContent="Elige una lámina para entrar. Cada una reúne obras, conceptos y proyectos relacionados.";}
+document.getElementById("pa-laminas").innerHTML=MAPAS.map(m=>{const im=m.nodos.map(id=>P[id]).find(p=>p&&p.img);const frase=(m.desc||"").split(/(?<=\.)\s/)[0];
+  const np=m.nodos.filter(id=>P[id]&&!P[id].frag).length;return `<button data-m="${m.id}" style="--lam:${COLOR_LAM[m.id]}">${im?`<img loading="lazy" src="${IMG[im.img]}" alt="">`:miniConst(m)}<div class="txt-l"><b>${esc(m.nombre)}</b><span>${esc(frase)}</span><em>${np} piezas · ver lámina <span aria-hidden="true">→</span></em></div></button>`;}).join("");
+document.querySelectorAll("#pa-laminas button").forEach(b=>b.addEventListener("click",()=>abrirLamina(b.dataset.m)));
+document.getElementById("b-empezar").addEventListener("click",()=>document.getElementById("pa-laminas").scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("b-volver").addEventListener("click",verPortada);
+/* change 6: Esc vuelve a la vista completa */
+addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash==="#constelacion"&&modo==="mapa"&&!document.getElementById("area-mapa").hidden){elegir(mapa.centro);}});
+/* ---------- rutas ---------- */
+const VISTAS=["entrada","constelacion","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos"];const PADRE={espectro:"conceptos",pathosformel:"conceptos"};let iniciado=false;
+function ruta(forzar){
+  const h=(location.hash||"#entrada").slice(1), v=VISTAS.includes(h)?h:"entrada";
+  document.querySelectorAll("[data-vista]").forEach(s=>s.hidden=s.dataset.vista!==v);
+  document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+(PADRE[v]||v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  if(v==="constelacion"&&!iniciado&&forzar!==true){verPortada();}
+}
+addEventListener("hashchange",ruta); ruta();
