@@ -338,7 +338,7 @@ function ponerModo(m){modo=m;document.getElementById("lienzo").classList.toggle(
   document.getElementById("titulo-mapa").textContent=m==="mapa"?mapa.nombre:"Palimpsesto de estratos";
   document.getElementById("ayuda-mapa").textContent=m==="mapa"
    ?(mapa.desc?mapa.desc+" ":"")+"Haz clic en una pieza para ver su ficha y resaltar las piezas con las que se relaciona. Algunas obras tienen fragmentos (detalles recortados de la obra): se abren al elegir la obra o con el botón «Mostrar fragmentos». Todas las obras y exposiciones existen; sus imágenes se cargarán con crédito y permiso."
-   :"Cinco estratos, uno por época, cada uno con su color: el más hondo es el más antiguo. Las obras se depositan según su fecha y los términos según el año en que se formularon. Las líneas verdes son constelaciones: lo antiguo se enciende junto a lo reciente. Las rojas punteadas son fallas, relaciones en disputa. La línea ámbar vertical es un afloramiento (Nachleben): una pieza que pervive en más de un estrato. «Densidad» muestra con halos dónde se aprietan las relaciones y con el tono del estrato cuánto sedimento tiene. Haz clic cerca de una línea para leerla; arrastra para girar.";
+   :"Cinco estratos, uno por época. Abajo lo más antiguo, arriba lo más reciente. Las curvas verdes son constelaciones entre épocas, las rojas punteadas son fallas y las líneas ámbar son afloramientos (Nachleben). Haz clic en una pieza o en una curva para leerla. «Ver como corte 3D» muestra los mismos estratos como capas que se pueden girar.";
   botonesMapa();}
 
 /* ---------- palimpsesto ---------- */
@@ -376,7 +376,7 @@ function construirPila(){
     for(const k of [0,1]){const a=document.createElement("div");a.className="ancla";a.dataset.i=i;a.dataset.k=k;esc3.appendChild(a);}});
   const et=document.createElement("div");et.className="etq-cruce";et.id="etq-cruce";et.hidden=true;esc3.appendChild(et);
   const tg=document.getElementById("toggles-capas");tg.innerHTML=ESTRATOS.map((m,i)=>`<button data-capa="${m.id}" class="t-est" style="--est:var(--${m.id})" aria-pressed="${visiblesCapa.has(m.id)}">${ROM[i]} · ${m.nombre}</button>`).join("");
-  tg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.capa;visiblesCapa.has(id)?visiblesCapa.delete(id):visiblesCapa.add(id);b.setAttribute("aria-pressed",visiblesCapa.has(id));aplicarPila();}));
+  tg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.capa;visiblesCapa.has(id)?visiblesCapa.delete(id):visiblesCapa.add(id);b.setAttribute("aria-pressed",visiblesCapa.has(id));aplicarPila();if(!vista3d)construirBandas();}));
   aplicarPila(); marcarPila();
 }
 function aplicarPila(){
@@ -420,7 +420,7 @@ function mostrarCruce(i){cruceActivo=cruceActivo===i?null:i;const c=CRUCES[i];co
    <div class="enmapas"><button data-ir="${c.de[1]}">Ver ${esc(n1)}</button><button data-ir="${c.a[1]}">Ver ${esc(n2)}</button></div>`;
    f.querySelectorAll("[data-ir]").forEach(b=>b.addEventListener("click",()=>elegir(b.dataset.ir)));}
 }
-function marcarPila(){document.querySelectorAll(".capa .nodo").forEach(n=>n.classList.toggle("elegido",n.dataset.id===sel));
+function marcarPila(){marcarBandas();document.querySelectorAll(".capa .nodo").forEach(n=>n.classList.toggle("elegido",n.dataset.id===sel));
   document.querySelectorAll(".hilo").forEach(h=>{h.style.borderLeftStyle="solid";h.style.borderLeftWidth=h.dataset.id===sel?"4px":"2.5px";});}
 (function(){const pila=document.getElementById("pila");let x0,y0,arr=false;
   let xi,yi;
@@ -435,8 +435,94 @@ function marcarPila(){document.querySelectorAll(".capa .nodo").forEach(n=>n.clas
   const fin=()=>{arr=false;document.getElementById("escena").classList.remove("arrastrando");};pila.addEventListener("pointerup",fin);pila.addEventListener("pointercancel",fin);
   addEventListener("resize",()=>{if(modo==="pila")aplicarPila();});
 })();
-document.getElementById("b-palimpsesto").addEventListener("click",()=>{document.getElementById("b-sololam").textContent="Solo: "+mapa.nombre;ponerModo("pila");construirPila();sel=sel||"salcedo";ficha(P[sel]);});
-document.getElementById("b-sololam").addEventListener("click",e=>{soloLam=!soloLam;e.currentTarget.setAttribute("aria-pressed",soloLam);construirPila();});
+
+/* ---------- palimpsesto en bandas (vista por defecto) ---------- */
+let vista3d=false, bandasPos=null, guiaPaso=0;
+const BW=1000, BH=128, BTOP=34, BLEFT=178;
+function vecinosDe(id){const v=new Set();MAPAS.flatMap(m=>m.enlaces).forEach(l=>{if(l.source===id)v.add(l.target);if(l.target===id)v.add(l.source);});CRUCES.forEach(c=>{if(c.de[1]===id)v.add(c.a[1]);if(c.a[1]===id)v.add(c.de[1]);});return v;}
+function filaBanda(i){return ESTRATOS.length-1-i;} /* lo más antiguo abajo */
+function calcularBandas(){
+  if(!posGlobal)calcularGlobal();
+  const FL=soloLam?new Set(mapa.nodos):null;const nodos=[];
+  const xs=Object.values(posGlobal).map(p=>p.x),xmin=Math.min(...xs),xmax=Math.max(...xs);
+  const X=x=>BLEFT+30+(x-xmin)/((xmax-xmin)||1)*(BW-BLEFT-70);
+  ESTRATOS.forEach((m,i)=>{if(!visiblesCapa.has(m.id))return;const fila=filaBanda(i);
+    m.nodos.filter(id=>!P[id].frag&&posGlobal[id]&&(!FL||FL.has(id))).forEach(id=>nodos.push({id,banda:i,tx:X(posGlobal[id].x),ty:BTOP+fila*BH+BH/2,multi:(AFLORA[id]||[]).length>1}));});
+  nodos.forEach(n=>{n.x=n.tx;n.y=n.ty;});
+  const sim=d3.forceSimulation(nodos).force("x",d3.forceX(d=>d.tx).strength(d=>d.multi?1:.25)).force("y",d3.forceY(d=>d.ty).strength(.9)).force("c",d3.forceCollide(19)).stop();
+  for(let k=0;k<220;k++){sim.tick();nodos.forEach(n=>{const top=BTOP+filaBanda(n.banda)*BH+20,bot=top+BH-40;n.y=Math.max(top,Math.min(bot,n.y));n.x=Math.max(BLEFT+18,Math.min(BW-18,n.x));});}
+  /* los afloramientos quedan en la misma x en todos los estratos */
+  const porId={};nodos.forEach(n=>(porId[n.id]=porId[n.id]||[]).push(n));Object.values(porId).forEach(ns=>{if(ns.length>1){const x=ns[0].tx;ns.forEach(n=>n.x=x);}});
+  bandasPos={nodos,porId};
+}
+function construirBandas(){
+  calcularBandas();const {nodos,porId}=bandasPos;
+  const vis=ESTRATOS.filter(m=>visiblesCapa.has(m.id));
+  const H=BTOP+ESTRATOS.length*BH+16;
+  const svgB=d3.select("#svg-bandas").attr("viewBox",`0 0 ${BW} ${H}`);svgB.selectAll("*").remove();
+  const defs=svgB.append("defs");[["fl-c","var(--cruce)"],["fl-f","var(--falla)"]].forEach(([id,c])=>defs.append("marker").attr("id",id).attr("viewBox","0 0 10 10").attr("refX",9).attr("refY",5).attr("markerWidth",7).attr("markerHeight",7).attr("orient","auto").append("path").attr("d","M0,0L10,5L0,10z").style("fill",c));
+  svgB.append("text").attr("class","b-eje").attr("x",14).attr("y",22).text("↑ más reciente");
+  svgB.append("text").attr("class","b-eje").attr("x",14).attr("y",H-4).text("↓ más antiguo");
+  const gb=svgB.append("g").attr("class","b-bandas");
+  ESTRATOS.forEach((m,i)=>{const y=BTOP+filaBanda(i)*BH;const on=visiblesCapa.has(m.id);
+    const g=gb.append("g").attr("class","b-banda"+(on?"":" apagada")).attr("data-m",m.id).style("--est",`var(--${m.id})`);
+    g.append("rect").attr("x",0).attr("y",y).attr("width",BW).attr("height",BH-6);
+    g.append("rect").attr("class","b-filo").attr("x",0).attr("y",y).attr("width",6).attr("height",BH-6);
+    g.append("text").attr("class","b-rom").attr("x",18).attr("y",y+34).text("Estrato "+ROM[i]);
+    g.append("text").attr("class","b-nom").attr("x",18).attr("y",y+58).text(m.nombre);
+    const n=nodos.filter(d=>d.banda===i).length;g.append("text").attr("class","b-cnt").attr("x",18).attr("y",y+78).text(on?n+" piezas":"oculto");});
+  /* afloramientos */
+  const ga=svgB.append("g").attr("class","b-aflora");
+  Object.entries(porId).filter(([id,ns])=>ns.length>1).forEach(([id,ns])=>{const ys=ns.map(n=>n.y);ga.append("line").attr("data-id",id).attr("x1",ns[0].x).attr("x2",ns[0].x).attr("y1",Math.min(...ys)).attr("y2",Math.max(...ys));});
+  /* relaciones de la pieza elegida */
+  svgB.append("g").attr("class","b-rel");
+  /* cruces entre estratos */
+  const gc=svgB.append("g").attr("class","b-cruces");
+  CRUCES.forEach((c,i)=>{const a=(porId[c.de[1]]||[]).find(n=>ESTRATOS[n.banda].id===c.de[0]),b=(porId[c.a[1]]||[]).find(n=>ESTRATOS[n.banda].id===c.a[0]);if(!a||!b)return;
+    const mx=(a.x+b.x)/2+(b.y-a.y)*.18,my=(a.y+b.y)/2;const d=`M${a.x},${a.y} Q${mx},${my} ${b.x},${b.y}`;
+    const g=gc.append("g").attr("class","b-cruce"+(c.lit?" lit":"")).attr("data-i",i).attr("tabindex",0).attr("role","button").attr("aria-label",(c.lit?"Falla: ":"Constelación: ")+P[c.de[1]].n+" → "+P[c.a[1]].n);
+    g.append("path").attr("class","toque").attr("d",d);g.append("path").attr("class","trazo").attr("d",d).attr("marker-end",`url(#${c.lit?"fl-f":"fl-c"})`);
+    g.on("click",()=>{mostrarCruce(i);marcarBandas();}).on("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();mostrarCruce(i);marcarBandas();}});});
+  /* piezas */
+  const gn=svgB.append("g").attr("class","b-nodos").selectAll("g").data(nodos).join("g").attr("class",d=>"b-nodo t-"+P[d.id].t).attr("data-id",d=>d.id).attr("transform",d=>`translate(${d.x},${d.y})`).attr("tabindex",0).attr("role","button").attr("aria-label",d=>P[d.id].n);
+  gn.each(function(d){const g=d3.select(this),p=P[d.id];
+    if(p.t==="termino"){g.append("rect").attr("class","b-term").attr("x",-7).attr("y",-7).attr("width",14).attr("height",14).attr("rx",7);}
+    else if(p.img){g.append("rect").attr("class","b-marco").attr("x",-15).attr("y",-11).attr("width",30).attr("height",22);g.append("image").attr("href",IMG[p.img]).attr("x",-14).attr("y",-10).attr("width",28).attr("height",20).attr("preserveAspectRatio","xMidYMid slice");}
+    else{g.append("rect").attr("class","b-marco vacio"+(p.t==="proyecto"?" proy":"")).attr("x",-15).attr("y",-11).attr("width",30).attr("height",22);}
+    g.append("text").attr("class","b-et").attr("y",24).attr("text-anchor","middle").text(p.n.length>30?p.n.slice(0,29)+"…":p.n);});
+  gn.on("click",(e,d)=>elegir(d.id)).on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(d.id);}})
+    .on("mouseenter",function(e,d){d3.select(this).classed("hover",true);}).on("mouseleave",function(){d3.select(this).classed("hover",false);});
+  marcarBandas();ponerGuia();
+}
+function marcarBandas(){const svgB=d3.select("#svg-bandas");if(svgB.empty()||!bandasPos)return;
+  const v=sel?vecinosDe(sel):new Set();
+  svgB.classed("con-sel",!!sel);
+  svgB.selectAll(".b-nodo").classed("elegido",d=>d.id===sel).classed("vecino",d=>v.has(d.id));
+  svgB.selectAll(".b-aflora line").classed("elegido",function(){return this.dataset.id===sel;});
+  svgB.selectAll(".b-cruce").classed("activo",function(){return cruceActivo===+this.dataset.i;}).classed("vecino",function(){const c=CRUCES[+this.dataset.i];return c.de[1]===sel||c.a[1]===sel;});
+  const gr=svgB.select(".b-rel");gr.selectAll("*").remove();
+  if(sel&&bandasPos.porId[sel]){const origen=bandasPos.porId[sel];
+    MAPAS.flatMap(m=>m.enlaces).filter(l=>l.source===sel||l.target===sel).forEach(l=>{const otro=l.source===sel?l.target:l.source;const ds=bandasPos.porId[otro];if(!ds)return;
+      let best=null;origen.forEach(a=>ds.forEach(b=>{const dd=Math.hypot(a.x-b.x,a.y-b.y);if(!best||dd<best[2])best=[a,b,dd];}));const [a,b]=best;gr.append("line").attr("x1",a.x).attr("y1",a.y).attr("x2",b.x).attr("y2",b.y).classed("lit",!!l.lit);});}
+}
+const GUIA=[
+ {t:"Cada banda es una época. Abajo está lo más antiguo (siglos XVII–XVIII) y arriba lo más reciente. Las piezas se depositan en la banda de su fecha; los conceptos, en la del año en que se formularon.",foco:"bandas"},
+ {t:"Las curvas cruzan épocas. Verde es una constelación: algo antiguo se vuelve legible junto a algo reciente. Rojo punteado es una falla: una relación en disputa. Haz clic en una curva para leerla.",foco:"cruces"},
+ {t:"La línea ámbar vertical es un afloramiento (Nachleben): una pieza o un concepto que pervive en varias épocas. Haz clic en cualquier pieza para ver con qué se relaciona.",foco:"aflora"}];
+function ponerGuia(){const g=document.getElementById("guia");if(!g)return;let oculta=false;try{oculta=localStorage.getItem("atlas-guia-bandas")==="no";}catch(e){}
+  g.hidden=oculta;document.getElementById("guia-n").textContent=guiaPaso+1;document.getElementById("guia-txt").textContent=GUIA[guiaPaso].t;
+  document.getElementById("guia-ant").disabled=guiaPaso===0;document.getElementById("guia-sig").textContent=guiaPaso===GUIA.length-1?"Empezar":"Siguiente →";
+  const svgB=document.getElementById("svg-bandas");["bandas","cruces","aflora"].forEach(f=>svgB.classList.toggle("foco-"+f,!oculta&&GUIA[guiaPaso].foco===f));}
+document.getElementById("guia-sig").addEventListener("click",()=>{if(guiaPaso<GUIA.length-1){guiaPaso++;ponerGuia();}else{try{localStorage.setItem("atlas-guia-bandas","no");}catch(e){}ponerGuia();}});
+document.getElementById("guia-ant").addEventListener("click",()=>{if(guiaPaso>0){guiaPaso--;ponerGuia();}});
+document.getElementById("guia-cerrar").addEventListener("click",()=>{try{localStorage.setItem("atlas-guia-bandas","no");}catch(e){}document.getElementById("guia").hidden=true;ponerGuia();});
+document.getElementById("b-guia").addEventListener("click",()=>{try{localStorage.removeItem("atlas-guia-bandas");}catch(e){}guiaPaso=0;ponerGuia();document.getElementById("guia").scrollIntoView({block:"nearest"});});
+function ponerVista3d(on){vista3d=on;document.getElementById("b-vista3d").setAttribute("aria-pressed",on);document.getElementById("b-vista3d").textContent=on?"Volver a las bandas":"Ver como corte 3D";
+  document.getElementById("pila").hidden=!on;document.getElementById("bandas").hidden=on;document.getElementById("modo-pila").classList.toggle("es-3d",on);
+  if(on){aplicarPila();marcarPila();}else{construirBandas();}}
+document.getElementById("b-vista3d").addEventListener("click",()=>ponerVista3d(!vista3d));
+document.getElementById("b-palimpsesto").addEventListener("click",()=>{document.getElementById("b-sololam").textContent="Solo: "+mapa.nombre;ponerModo("pila");construirPila();sel=sel||"salcedo";ficha(P[sel]);ponerVista3d(vista3d);});
+document.getElementById("b-sololam").addEventListener("click",e=>{soloLam=!soloLam;e.currentTarget.setAttribute("aria-pressed",soloLam);construirPila();if(!vista3d)construirBandas();});
 document.getElementById("b-fantasmas").addEventListener("click",e=>{fantasmas=!fantasmas;e.currentTarget.setAttribute("aria-pressed",fantasmas);document.getElementById("escena").classList.toggle("fantasmas",fantasmas);});
 document.getElementById("b-densidad").addEventListener("click",e=>{densidad=!densidad;e.currentTarget.setAttribute("aria-pressed",densidad);document.getElementById("escena").classList.toggle("densidad",densidad);aplicarPila();});
 document.getElementById("b-calco").addEventListener("click",()=>{ax=0;az=0;sep=0;document.getElementById("r-sep").value=0;aplicarPila();});

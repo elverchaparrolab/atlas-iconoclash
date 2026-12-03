@@ -474,3 +474,51 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .refs{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:78ch}
 .refs li{font-size:14px!important;line-height:1.5;padding-left:2em;text-indent:-2em}
 @media (min-width:761px){.refs{columns:2;column-gap:48px;display:block;max-width:1040px}.refs li{break-inside:avoid;margin-bottom:8px}}
+
+/* ===== palimpsesto en bandas 2D ===== */
+#modo-pila .ctrl.ajustes{position:static;max-width:none;padding:12px 12px 0}
+#modo-pila:not(.es-3d) .solo3d{display:none!important}
+.bandas{padding:10px 12px 4px}
+.bandas-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+#svg-bandas{display:block;width:100%;min-width:720px;height:auto}
+.b-banda rect{fill:color-mix(in srgb,var(--est) 7%,var(--hoja))}
+.b-banda:nth-child(odd) rect{fill:color-mix(in srgb,var(--est) 11%,var(--hoja))}
+.b-banda .b-filo{fill:var(--est)!important}
+.b-banda.apagada rect{fill:var(--panel)}
+.b-banda.apagada text{opacity:.45}
+.b-rom{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;fill:var(--tenue)}
+.b-nom{font-family:var(--display);font-size:21px;fill:var(--texto)}
+.b-cnt{font-family:var(--mono);font-size:10.5px;fill:var(--tenue)}
+.b-eje{font-family:var(--mono);font-size:10.5px;fill:var(--tenue)}
+.b-aflora line{stroke:var(--aflora);stroke-width:3;opacity:.85}
+.b-aflora line.elegido{stroke-width:5;opacity:1}
+.b-cruce .toque{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+.b-cruce .trazo{fill:none;stroke:var(--cruce);stroke-width:1.8;opacity:.75;pointer-events:none}
+.b-cruce.lit .trazo{stroke:var(--falla);stroke-dasharray:6 4}
+.b-cruce:hover .trazo,.b-cruce:focus .trazo,.b-cruce.activo .trazo,.b-cruce.vecino .trazo{stroke-width:3;opacity:1}
+.b-cruce:focus{outline:none}
+.b-nodo{cursor:pointer}
+.b-nodo .b-marco{fill:var(--hoja);stroke:#bdb7aa;stroke-width:1}
+.b-nodo .b-marco.vacio{fill:var(--panel)}
+.b-nodo .b-marco.proy{stroke:#7a6ad8;stroke-width:1.5}
+.b-nodo .b-term{fill:var(--hoja);stroke:#2a9d8f;stroke-width:1.6}
+.b-et{font-family:var(--cuerpo);font-size:11px;fill:var(--texto);paint-order:stroke;stroke:var(--hoja);stroke-width:3px;stroke-linejoin:round;opacity:0;pointer-events:none;transition:opacity .15s}
+.b-nodo.hover .b-et,.b-nodo:focus .b-et,.b-nodo.elegido .b-et,.b-nodo.vecino .b-et{opacity:1}
+.b-nodo.elegido .b-marco,.b-nodo.elegido .b-term{stroke:var(--texto);stroke-width:2.5}
+.b-nodo:focus{outline:none}.b-nodo:focus .b-marco,.b-nodo:focus .b-term{stroke:var(--texto);stroke-width:2}
+#svg-bandas.con-sel .b-nodo:not(.elegido):not(.vecino):not(.hover){opacity:.35}
+#svg-bandas.con-sel .b-cruce:not(.vecino):not(.activo) .trazo{opacity:.25}
+.b-rel line{stroke:var(--texto);stroke-width:1;opacity:.5}
+.b-rel line.lit{stroke:var(--litigio);stroke-dasharray:4 3}
+/* foco de la guía */
+#svg-bandas.foco-bandas .b-nom{fill:var(--bermellon)}
+#svg-bandas.foco-cruces .b-cruce .trazo{stroke-width:3;opacity:1}
+#svg-bandas.foco-cruces .b-nodo{opacity:.4}
+#svg-bandas.foco-aflora .b-aflora line{stroke-width:6}
+#svg-bandas.foco-aflora .b-nodo,#svg-bandas.foco-aflora .b-cruce{opacity:.3}
+.guia{border:1px solid var(--texto);background:var(--hoja);padding:12px 14px;margin:0 0 10px;display:grid;gap:6px;max-width:720px}
+.guia p{margin:0;font-size:14px;line-height:1.5}
+.guia-bot{display:flex;gap:6px;flex-wrap:wrap}
+.guia[hidden]{display:none}
+@media (max-width:760px){.bandas{padding:8px 0 4px}}
+#modo-pila .ctrl.ajustes{padding-right:210px}@media (max-width:760px){#modo-pila .ctrl.ajustes{padding-right:12px;padding-top:52px}}

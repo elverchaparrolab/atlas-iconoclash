@@ -43,7 +43,7 @@
       <div class="intro-cols">
       <p>El atlas reúne imágenes, ideas y conceptos que se expanden con el tiempo. Junta lo material y lo inmaterial de la imagen: la obra en sala y la copia gastada que viaja por la red, eso que Hito Steyerl llamó la imagen pobre. Detrás están Aby Warburg y su Atlas Mnemosyne, Walter Benjamin y el montaje, y otros autores que pensaron el archivo como una forma de conocer.</p>
       <p>Aquí nada se ordena por fechas. Obras, fotogramas, prensa, mapas y registros se juntan por procesos, en estructuras que son a la vez algorítmicas y fantasmales. Recorrerlas es hacer arqueología de la imagen: las relaciones que aparecen son ambiguas, a veces ilógicas, y no siempre se dejan resolver. En el centro queda un gesto sobre la imagen que puede destruirla o volver a crearla, sin que se sepa de antemano cuál de las dos cosas ocurre.</p>
-      <p>Esa indecisión tiene nombre. Bruno Latour la llamó <em>iconoclash</em>: el momento en que no sabemos si quien rompe una imagen la está aniquilando o la está haciendo nacer de nuevo.</p>
+      <p>Bruno Latour llamó <em>iconoclash</em> a esa indecisión.</p>
       </div>
       <div class="bloques">
       <div class="bloque">
@@ -55,7 +55,7 @@
         <h2>Un macroproyecto</h2>
         <p>Atlas Iconoclash es un macroproyecto de investigación-creación. De Latour toma la duda sobre el poder y la violencia de las imágenes, y también una salida: el daño no está en las imágenes sino en congelarlas, en sacar una del flujo y fascinarse con ella. Lo que permite ver es la cascada, el paso de una imagen a otra. Latour llamó a su exposición una arqueología del odio y del fanatismo; este atlas hace esa arqueología por estratos.</p>
         <p>Para eso se apoya en otros autores: Aby Warburg y su Atlas Mnemosyne, con el intervalo entre imágenes y la supervivencia de las formas (<em>Nachleben</em>); Walter Benjamin, con el montaje y la constelación; Michel Foucault y Gilles Deleuze, con la arqueología y los estratos; y Ana María Guasch, que estudió el giro archivístico del arte entre 1920 y 2010.</p>
-        <p>No es una sola obra. Es un marco que irá reuniendo proyectos, ejercicios e investigaciones, y más adelante el atlas de la tesis doctoral.</p>
+        <p>Es un marco que irá reuniendo proyectos, ejercicios e investigaciones, y más adelante el atlas de la tesis doctoral.</p>
       </div>
       <div class="bloque bloque-recorrido">
         <h2>Recorrido</h2>
@@ -150,16 +150,26 @@
       </div>
       <div id="modo-pila" hidden>
         <div class="ctrl ajustes">
-          <button id="b-calco" title="Vista plana, capas superpuestas">Superficie</button>
-          <button id="b-capas" title="Vista en capas separadas">Corte estratigráfico</button>
-          <button id="b-densidad" aria-pressed="false">Densidad</button>
-          <button id="b-fantasmas" aria-pressed="false" title="Muestra, en los estratos intermedios, la huella de las imágenes que vuelven">Fantasmas</button>
+          <button id="b-vista3d" aria-pressed="false" title="Ver los estratos como capas en tres dimensiones">Ver como corte 3D</button>
+          <button id="b-guia" title="Cómo leer este corte">?  Cómo leer</button>
+          <button id="b-calco" class="solo3d" title="Vista plana, capas superpuestas">Superficie</button>
+          <button class="solo3d" id="b-capas" title="Vista en capas separadas">Corte estratigráfico</button>
+          <button class="solo3d" id="b-densidad" aria-pressed="false">Densidad</button>
+          <button class="solo3d" id="b-fantasmas" aria-pressed="false" title="Muestra, en los estratos intermedios, la huella de las imágenes que vuelven">Fantasmas</button>
           <button id="b-sololam" aria-pressed="false">Solo esta lámina</button>
-          <label>Separación <input type="range" id="r-sep" min="0" max="200" value="105"></label>
-          <label>Opacidad <input type="range" id="r-op" min="20" max="95" value="55"></label>
+          <label class="solo3d">Separación <input type="range" id="r-sep" min="0" max="200" value="105"></label>
+          <label class="solo3d">Opacidad <input type="range" id="r-op" min="20" max="95" value="55"></label>
           <span id="toggles-capas" style="display:contents"></span>
         </div>
-        <div class="pila" id="pila"><div class="escena" id="escena"></div></div>
+        <div class="bandas" id="bandas">
+          <div class="guia" id="guia" role="region" aria-label="Cómo leer este corte">
+            <span class="rot">Cómo leer este corte · <span id="guia-n">1</span> de 3</span>
+            <p id="guia-txt"></p>
+            <div class="guia-bot"><button id="guia-ant">← Anterior</button><button id="guia-sig">Siguiente →</button><button id="guia-cerrar">Cerrar</button></div>
+          </div>
+          <div class="bandas-scroll"><svg id="svg-bandas" role="group" aria-label="Estratos de tiempo en bandas"></svg></div>
+        </div>
+        <div class="pila" id="pila" hidden><div class="escena" id="escena"></div></div>
       </div>
       <div class="ley" role="group" aria-label="Leyenda">
         <div class="solo-mapa"><svg viewBox="0 0 46 10"><line x1="2" y1="5" x2="38" y2="5" style="stroke:var(--texto)" stroke-width="1.2"/><path d="M36,1 L44,5 L36,9 Z" style="fill:var(--texto)"/></svg>unidireccional</div>
