@@ -531,3 +531,38 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 #svg-sitio .k-n:hover circle,#svg-sitio .k-n:focus-visible circle{stroke-width:1.5}
 #svg-sitio.foco .k-l:not(.on){opacity:.15}
 #svg-sitio.foco .k-n:not(.on) circle{opacity:.4}
+/* Palimpsesto como app: barra agrupada, panel de ficha, tiempo, selección */
+#modo-pila .ctrl.ajustes{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end}
+#modo-pila .grupo{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:16px;position:relative}
+#modo-pila .g-rot{position:absolute;top:0;left:0;font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue)}
+#modo-pila .b-tiempo{background:var(--texto);color:var(--hoja);border-color:var(--texto)}
+#modo-pila .ctrl.foco-guia{outline:2px solid var(--bermellon);outline-offset:4px;animation:pulso 1.4s ease-in-out 3}
+@keyframes pulso{50%{outline-color:transparent}}
+#b-ampliar{background:var(--texto);color:var(--hoja);border-color:var(--texto);font-size:13.5px;padding:7px 12px}
+.cons{position:relative}
+.cons.modo-pila,.cons.modo-pila.ampliado{grid-template-columns:minmax(0,1fr)}
+.cons.modo-pila .ficha{position:absolute;top:0;right:0;width:min(360px,92%);max-height:100%;overflow:auto;z-index:6;box-shadow:-8px 0 24px rgba(40,30,20,.12);transform:translateX(calc(100% + 32px));opacity:0;pointer-events:none;transition:transform .3s ease,opacity .3s}
+.cons.modo-pila.con-ficha .ficha{transform:none;opacity:1;pointer-events:auto}
+.b-cerrar-ficha{position:absolute;z-index:7;top:8px;right:12px;font-size:12.5px;padding:4px 9px;background:var(--hoja)}
+.cons.ampliado .b-cerrar-ficha{position:fixed;top:calc(env(safe-area-inset-top,0px) + 58px);right:max(28px,env(safe-area-inset-right,0px))}
+.b-eje-t{stroke:var(--texto);stroke-width:1.2}
+.b-tick{stroke:var(--texto);stroke-width:1.2}
+.b-anio{font-family:var(--mono);font-size:10.5px;fill:var(--texto)}
+.b-barrido line{stroke:var(--bermellon);stroke-width:1.6}
+.b-barrido text{font-family:var(--mono);font-size:13px;fill:var(--bermellon);font-weight:600}
+#svg-bandas.recorriendo .b-nodo{opacity:.08;transition:opacity .5s}
+#svg-bandas.recorriendo .b-nodo.depositado{opacity:1}
+#svg-bandas.recorriendo .b-cruce,#svg-bandas.recorriendo .b-aflora{opacity:.12}
+.b-halo{fill:var(--bermellon);opacity:0;pointer-events:none;transition:opacity .2s}
+.b-nodo.elegido .b-halo{opacity:.22}
+.b-nodo.elegido .b-marco,.b-nodo.elegido .b-term{stroke:var(--bermellon);stroke-width:3}
+.b-nodo.vecino .b-marco,.b-nodo.vecino .b-term{stroke:var(--cruce);stroke-width:2.2}
+.b-nodo.elegido .b-et{font-weight:600;fill:var(--bermellon)}
+.b-rel line{stroke:var(--bermellon);stroke-width:1.6;opacity:.75}
+/* 3D: sin borde de color, capas más tenues, textos legibles */
+.capa svg{border:none!important;outline:none}
+.capa .etq{font-size:13.5px;background:color-mix(in srgb,var(--hoja) 80%,transparent);padding:2px 6px}
+.capa .nodo text{font-size:13px!important;fill:var(--texto)!important}
+#modo-pila.es-3d .pila{margin-top:0}
+#svg-bandas.recorriendo .b-rel,#svg-bandas.recorriendo .b-halo{opacity:0}
+.capa .nodo text.phtxt{display:none}
