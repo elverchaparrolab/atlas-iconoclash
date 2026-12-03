@@ -622,7 +622,7 @@ chips("f-reg",porFrecuencia(REG.flatMap(regiones)),()=>fReg,v=>fReg=v);
 pintarReg();
 }
 document.getElementById("cuenta").textContent="Cargando registros…";
-fetch("data/registros.json").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
+fetch("data/registros.json?v=20261203s").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();})
   .then(d=>{REG=d;iniciarInvestigaciones();})
   .catch(err=>{console.error("No se pudieron cargar los registros:",err);
     document.getElementById("cuenta").textContent="";
