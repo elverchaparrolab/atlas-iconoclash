@@ -1,4 +1,5 @@
 const IMG={orbis_inv:"assets/img/orbis_01_invitatio.jpg",orbis_sen:"assets/img/orbis_42_sensus.jpg",orbis_ani:"assets/img/orbis_43_anima.jpg",orbis_spe:"assets/img/orbis_79_specularia.jpg",orbis_lib:"assets/img/orbis_96_liber.jpg",orbis_lun:"assets/img/orbis_105_phases_lunae.jpg",c_bamiyan:"assets/img/c_bamiyan.jpg",c_malevich:"assets/img/c_malevich.jpg",c_abraham:"assets/img/c_abraham.jpg",c_sudario:"assets/img/c_sudario.jpg",nepomuceno:"assets/img/nepomuceno.jpg",nepolengua:"assets/img/nepolengua.jpg"};
+const IMG_G={};if(typeof ORBIS!=="undefined"){for(const k in ORBIS.img){IMG[k]=HF_BANCO+ORBIS.img[k];IMG_G[k]=HF_BANCO+ORBIS.grande[k];}}
 const P={
  cuerpo:{t:"termino",n:"Cuerpo",ref:"Centro del mapa 1",nota:"El cuerpo como lugar donde se cruzan el saber, el miedo y la imagen."},
  ominoso:{t:"termino",n:"Ominoso",ref:"Sigmund Freud, Das Unheimliche, 1919",nota:"Lo familiar que se vuelve extraño. Es la traducción de Unheimliche en la edición de Amorrortu (José L. Etcheverry); otras traducciones dicen “lo siniestro”."},
@@ -79,6 +80,7 @@ const P={
  abyecta:{t:"proyecto",n:"Anatomía abyecta",autor:"Curaduría de Elver Chaparro",fecha:"por completar",fuente:"Archivo propio",nota:"Curaduría y exposición.",propio:true},
  manos:{t:"obra",n:"Ensamblaje",autor:"Proceso con estudiantes",fecha:"por completar",fuente:"Archivo propio",nota:"Manos que arman un cuerpo con objetos encontrados.",propio:true}
 };
+if(typeof ORBIS!=="undefined")Object.assign(P,ORBIS.p);
 Object.keys(P).forEach(k=>P[k].id=k);
 const E=(arr)=>arr.map(([s,t,d,tipo,lit,nota])=>({source:s,target:t,dir:d,tipo,lit:!!lit,nota:nota||""}));
 const MAPAS=[
@@ -162,6 +164,7 @@ const MAPAS=[
    ["mn79","nepomuceno","uni","reliquia","","La hostia sangrante y la lengua incorrupta: el cuerpo sagrado conservado como prueba."],
    ["mn41","lengua","uni","expresión",1,"Warburg ve en el sacrificio la liberación de la expresión; el corte de corbata busca lo contrario, callarla."]])}
 ];
+if(typeof ORBIS!=="undefined")MAPAS.push({...ORBIS.lamina,radial:true,enlaces:E(ORBIS.lamina.enlaces)});
 const CRUCES=[
  {de:["e0","nepomuceno"],a:["e1","mn79"],tipo:"reliquia",nota:"El cuerpo sagrado conservado como prueba: la lengua del santo y la hostia que sangra.",texto:["La lengua de San Juan Nepomuceno se guardó como reliquia: según la tradición, apareció incorrupta al abrir su tumba, y eso se tomó como prueba de su santidad. En la escultura colonial esa lengua es el centro del culto.","En el Panel 79, el último del atlas, Warburg reúne la misa, el milagro de Bolsena y la hostia sangrante. Lo llama comer a Dios. Allí el cuerpo sagrado también se vuelve prueba visible.","La constelación une dos formas de creer en la materia: un órgano que no se corrompe y un pan que sangra. Las dos ponen el cuerpo como evidencia, y las dos alimentan la lectura de la lengua en La lengua cercenada."]},
  {de:["e1","mn47"],a:["e4","caudillo"],tipo:"cabeza",lit:1,nota:"La parte del cuerpo exhibida como trofeo: Judit con la cabeza de Holofernes y el caudillo con la lengua al cuello.",texto:["En el Panel 47 Warburg muestra a la ninfa como cazadora de cabezas: Judit y Salomé llevan la cabeza cortada como trofeo. Es el transporte de la cabeza, un gesto que viene de la ménade antigua.","Rosemberg Sandoval se pone una lengua al cuello en una morgue. El órgano cortado vuelve a exhibirse, ahora sobre el cuerpo del artista.","Es una falla porque la relación está en disputa. La forma se parece, pero la violencia de la que habla Sandoval es real y cercana. Habría que preguntar si leerla con Warburg la ilumina o la estetiza."]},
@@ -266,7 +269,7 @@ function lineaPunto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y,d=Math.
 let mapa=MAPAS[0], abiertos=new Set(), soloLit=false, sel=null, modo="mapa";
 const svg=d3.select("#grafo"), W=()=>svg.node().clientWidth||800, H=()=>svg.node().clientHeight||600;
 marcadores(svg,"");
-const g=svg.append("g"); const zoom=d3.zoom().scaleExtent([.4,3]).on("zoom",e=>g.attr("transform",e.transform)); svg.call(zoom);
+const g=svg.append("g"); const zoom=d3.zoom().scaleExtent([.25,4]).on("zoom",e=>g.attr("transform",e.transform)); svg.call(zoom);
 svg.append("defs").html('<clipPath id="clip-redondo" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>');const gS=g.append("g");{const rnd=d3.randomLcg(7);for(let i=0;i<140;i++)gS.append("circle").attr("class","estrella").attr("cx",rnd()*1400-200).attr("cy",rnd()*900-150).attr("r",rnd()*1.1+.2).attr("opacity",rnd()*.35+.08);}
 const gL=g.append("g"), gN=g.append("g");
 const sim=d3.forceSimulation().force("charge",d3.forceManyBody().strength(-520)).force("link",d3.forceLink().id(d=>d.id).distance(l=>l.contiene?60:130).strength(.5)).force("col",d3.forceCollide(d=>Math.hypot(d._w||14,d._h||14)*.85+8)).force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));
@@ -289,9 +292,24 @@ function dibujar(){
     .call(formaFoto,1).attr("aria-label",d=>d.n).on("mouseenter",function(){d3.select(this).raise();})
     .on("click",(e,d)=>elegir(d.id)).on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(d.id);}})
     .call(d3.drag().on("drag",(e,d)=>{d.x=e.x;d.y=e.y;if(d.centro){d.fx=e.x;d.fy=e.y;}tick();}));
+  if(mapa.radial){layoutRadial(nodes,links);return;}
   sim.nodes(nodes).on("tick",null); sim.force("link").links(links); sim.alpha(nuevoMapa?1:.35); sim.stop(); for(let i=0;i<(nuevoMapa?320:160);i++)sim.tick(); nuevoMapa=false; tick(); resaltar();
 }
-function tick(){const w=W();nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(80,Math.min(H()-50,d.y));});
+/* lámina grande: los conceptos en un óvalo alrededor del centro y sus piezas en anillos alrededor de cada concepto */
+function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+  const hubs=nodes.filter(n=>n.t==="termino"&&!n.centro);const RX=780,RY=540;
+  const c=nodes.find(n=>n.centro);c.x=c.fx=cx;c.y=c.fy=cy;
+  hubs.forEach((h,i)=>{const a=-Math.PI/2+i*2*Math.PI/hubs.length;h.x=h.fx=cx+RX*Math.cos(a);h.y=h.fy=cy+RY*Math.sin(a);h._a=a;
+    const hijos=links.filter(l=>idDe(l.source)===h.id).map(l=>by[idDe(l.target)]).filter(Boolean);
+    let k=0,ring=0;while(k<hijos.length){const r=88+ring*74,cap=Math.floor(2*Math.PI*r/66);
+      const n=Math.min(cap,hijos.length-k);for(let j=0;j<n;j++){const b=a+Math.PI/2+j*2*Math.PI/n+(ring%2?Math.PI/n:0);const d=hijos[k+j];d.x=d.fx=h.x+r*Math.cos(b);d.y=d.fy=h.y+r*Math.sin(b);}
+      k+=n;ring++;}});
+  nodes.filter(n=>n.x==null||isNaN(n.x)).forEach((n,i)=>{n.x=n.fx=cx+(i-.5)*140;n.y=n.fy=cy+120;});
+  nuevoMapa=false;tick();resaltar();
+  const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-60,y1=Math.max(...ys)+60;
+  const k=Math.max(.25,Math.min(1,Math.min(W()/(x1-x0),H()/(y1-y0))));
+  svg.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,H()/2-k*(y0+y1)/2).scale(k));}
+function tick(){const w=W();if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(80,Math.min(H()-50,d.y));});
   linkSel.attr("d",lineaFoto);
   nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);}
 function resaltar(){if(!nodeSel)return;const v=new Set([sel]);visibles().links.forEach(l=>{const a=idDe(l.source),b=idDe(l.target);if(a===sel)v.add(b);if(b===sel)v.add(a);});
@@ -322,7 +340,7 @@ function ficha(d){
   const en=(MAPA_DE[d.id]||[]);
   document.getElementById("anuncio-ficha").textContent="Ficha: "+d.n;document.getElementById("ficha").innerHTML=`<span class="rot">${d.id===mapa.centro?"Centro · ":""}${d.frag?"Fragmento · ":""}${TIPOS[d.t]}</span>
    <h2>${esc(d.n)}</h2>
-   ${d.img?`<img loading="lazy" src="${IMG[d.img]}" alt="${esc(altDe(d))}">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
+   ${d.img?`<img loading="lazy" src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
    <dl>${fila("Referencia",d.ref)}${fila("Autor",d.autor)}${fila("Fecha",d.fecha)}${fila("Fuente",d.fuente)}${fila("Nota",d.nota)}${d.gesto?`<dt>Gesto según Latour</dt><dd>${esc(GESTOS[d.gesto])}${d.gestoNota?`<br><span style="color:var(--tenue)">${esc(d.gestoNota)}</span>`:""}<br><span style="color:var(--tenue);font-size:12px">Propuesta, a revisar.</span></dd>`:""}${fila("Crédito",d.cred)}${(AFLORA[d.id]||[]).length?`<dt>Estrato</dt><dd>${AFLORA[d.id].map(i=>`<span class="chip-est" style="--est:var(--${ESTRATOS[i].id})">${ROM[i]} · ${ESTRATOS[i].nombre}</span>`).join(" ")}</dd>`:""}${(AFLORA[d.id]||[]).length>1?`<dt>Afloramiento</dt><dd>Nachleben: pervive en ${AFLORA[d.id].length} estratos</dd>`:""}${fila("Relaciones",String(GRADO[d.id]||0))}</dl>
    <div><span class="rot">Aparece en ${en.length} ${en.length===1?"montaje":"montajes"}</span><div class="enmapas">${en.map(m=>`<button data-mapa="${m.id}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("")}</div>${SUBPAG[d.id]?`<a class="btn-sub" href="#${SUBPAG[d.id]}" style="display:inline-block;text-decoration:none">Abrir la subpágina de ${esc(d.n)} →</a>`:""}</div>
    <div><span class="rot">Relaciones (${rels.length})</span>
@@ -423,7 +441,7 @@ function colocarCruces(){
   et.style.transform=`translate3d(${(p1.x+p2.x)/2}px,${(p1.y+p2.y)/2}px,${mz}px) rotateZ(${-az}deg) rotateX(${-ax}deg) translate(-50%,-50%)`;
 }
 function imgPieza(id){const p=P[id];const cap=`<figcaption>${esc(p.n)}${p.autor?" · "+esc(p.autor):""}</figcaption>`;
-  if(p.img)return `<figure><img loading="lazy" src="${IMG[p.img]}" alt="${esc(altDe(p))}">${cap}</figure>`;
+  if(p.img)return `<figure><img loading="lazy" src="${IMG_G[p.img]||IMG[p.img]}" alt="${esc(altDe(p))}">${cap}</figure>`;
   return `<figure><div class="ph"><span>${p.t==="termino"?"término<br><em>"+esc(p.n)+"</em><br>(sin imagen)":esc(p.autor||"")+"<br><em>"+esc(p.n)+"</em><br>"+(p.pend?TXT_PENDIENTE:"(imagen por cargar)")}</span></div>${cap}</figure>`;}
 function mostrarCruce(i){cruceActivo=cruceActivo===i?null:i;const c=CRUCES[i];const et=document.getElementById("etq-cruce");
   const n1=P[c.de[1]].n,n2=P[c.a[1]].n,ie1=ESTRATOS.findIndex(m=>m.id===c.de[0]),ie2=ESTRATOS.findIndex(m=>m.id===c.a[0]),m1="estrato "+ROM[ie1]+" · "+ESTRATOS[ie1].nombre,m2="estrato "+ROM[ie2]+" · "+ESTRATOS[ie2].nombre;
@@ -674,7 +692,7 @@ function miniConst(m){const rnd=d3.randomLcg(m.id.charCodeAt(1)*7);const pos={};
   const ls=m.enlaces.filter(l=>pos[l.source]&&pos[l.target]).map(l=>`<line x1="${pos[l.source][0]}" y1="${pos[l.source][1]}" x2="${pos[l.target][0]}" y2="${pos[l.target][1]}" stroke="#8f99a3" stroke-opacity=".35" stroke-width=".8"/>`).join("");
   const ns=Object.entries(pos).map(([id,p])=>`<circle cx="${p[0]}" cy="${p[1]}" r="${id===m.centro?7:2.5+Math.min(4,Math.sqrt(GRADO[id]||1))}" fill="${id===m.centro?"#1c1b19":COLOR_T[P[id].t]}"/>`).join("");
   return `<svg class="ph0" viewBox="0 0 300 200" style="background:#fbfaf6">${ls}${ns}</svg>`;}
-const COLOR_LAM={m1:"var(--coral)",m2:"var(--menta)",m3:"var(--amarillo)",m4:"var(--magenta)",m5:"var(--verde)",m6:"var(--azul)"};
+const COLOR_LAM={m1:"var(--coral)",m2:"var(--menta)",m3:"var(--amarillo)",m4:"var(--magenta)",m5:"var(--verde)",m6:"var(--azul)",m7:"var(--lima)"};
 function ponerColorLam(id){document.documentElement.style.setProperty("--lam",COLOR_LAM[id]||"var(--amarillo)");}
 function abrirLamina(id,selId){if(location.hash!=="#constelacion")history.replaceState(null,"","#constelacion");ruta(true);cambiarMapa(id,selId);}
 function verPortada(){ponerColorLam(null);document.getElementById("portada-atlas").hidden=false;document.getElementById("area-mapa").hidden=true;document.getElementById("titulo-mapa").innerHTML='Atlas Icono<i class="clash">clash</i>';document.getElementById("ayuda-mapa").textContent="Elige un montaje para entrar. Cada una reúne obras, conceptos y proyectos relacionados.";}
