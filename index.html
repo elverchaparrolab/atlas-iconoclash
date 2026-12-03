@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/css/atlas.css?v=20261203al">
+<link rel="stylesheet" href="assets/css/atlas.css?v=20261203ao">
 </head>
 <body>
 <header class="barra"><div class="wrap">
@@ -139,7 +139,7 @@
   <div id="portada-atlas" class="portada-atlas">
     <div class="pa-hero"><img src="assets/img/nepomuceno.jpg" width="315" height="420" loading="lazy" alt="Retablo blanco y dorado de la capilla de San Juan Nepomuceno en la Catedral Primada de Bogotá, con la talla del santo en la hornacina central entre columnas azules y una fila de reclinatorios rojos delante. Abre el atlas como imagen del secreto guardado."><div class="pa-txt">
       <p class="pa-frase">Un atlas de imágenes que se destruyen, se veneran y regresan.</p>
-      <div class="pa-acc"><button id="b-empezar" class="btn-sub">Empezar por un montaje ↓</button><a href="#imagenes">Ver todas las imágenes</a></div></div></div>
+      <div class="pa-acc"><button id="b-empezar" class="btn-sub">Empezar por un montaje ↓</button><a href="#imagenes">Ver todas las imágenes</a><a href="#mesa">Mesa de montaje</a></div></div></div>
     <div class="rot" style="margin:26px 0 10px">Montajes</div>
     <div class="pa-laminas" id="pa-laminas"></div>
   </div>
@@ -150,6 +150,7 @@
     <span id="botones-mapas" style="display:contents"></span>
     <span class="sep" aria-hidden="true"></span>
     <button id="b-palimpsesto" aria-pressed="false">Palimpsesto</button>
+    <a class="btn-mesa" href="#mesa">Mesa de montaje</a>
   </div>
   <div class="cons" id="cons"><button id="b-cerrar-ficha" class="b-cerrar-ficha" hidden aria-label="Cerrar la ficha">× Cerrar ficha</button>
     <div class="lienzo" id="lienzo">
@@ -160,6 +161,7 @@
           <button id="b-litigio" aria-pressed="false">Solo relaciones en tensión</button>
           <button id="b-frag" aria-pressed="false">Mostrar fragmentos</button>
           <button id="b-reset">Volver al centro</button>
+          <button id="b-lamina" title="Descargar este montaje como imagen fija">Descargar lámina</button>
         </div>
       </div>
       <div id="modo-pila" hidden>
@@ -210,6 +212,40 @@
 </div>
 </section>
 
+<section class="vista" data-vista="mesa" hidden>
+  <div class="cab-vista">
+    <div class="rot">Atlas · mesa de montaje</div>
+    <h1>Mesa de montaje</h1>
+    <p>Arrastra piezas del archivo a la mesa, únelas y escribe por qué se relacionan. El montaje se guarda en este navegador; puedes descargarlo como imagen o como archivo para seguir trabajándolo después.</p>
+  </div>
+  <div class="mesa" id="mesa-app">
+    <aside class="mesa-archivo" aria-label="Piezas del archivo">
+      <label class="rot" for="mesa-busca">Buscar en el archivo</label>
+      <input id="mesa-busca" type="search" placeholder="Título, autor o año">
+      <select id="mesa-lam" aria-label="Filtrar por montaje"></select>
+      <span class="rot" id="mesa-cuenta"></span>
+      <ul id="mesa-lista"></ul>
+    </aside>
+    <div class="mesa-trabajo">
+      <div class="mesa-barra">
+        <input id="mesa-titulo" type="text" placeholder="Nombre del montaje" aria-label="Nombre del montaje">
+        <button type="button" id="mesa-png">Descargar lámina</button>
+        <button type="button" id="mesa-json">Guardar archivo</button>
+        <button type="button" id="mesa-abrir">Abrir archivo</button>
+        <input type="file" id="mesa-archivo" accept="application/json,.json" hidden>
+        <button type="button" id="mesa-vaciar">Vaciar mesa</button>
+        <span class="rot" id="mesa-estado" aria-live="polite"></span>
+      </div>
+      <div class="mesa-tablero" id="mesa-tablero">
+        <svg id="mesa-lineas" aria-hidden="true"></svg>
+        <div id="mesa-cartas"></div>
+        <p class="mesa-vacio" id="mesa-vacio">Arrastra aquí piezas de la columna izquierda, o haz clic en ellas. Para unir dos piezas, arrastra desde el <b>+</b> de una hasta la otra (o haz clic en el <b>+</b> y luego en la otra pieza).</p>
+      </div>
+      <div class="mesa-ley"><span><i class="m-mues" style="--c:var(--cruce)"></i>constelación</span><span><i class="m-mues punt" style="--c:var(--litigio)"></i>tensión</span><span><i class="m-mues punt" style="--c:var(--falla)"></i>falla</span><span><i class="m-mues punt" style="--c:var(--aflora)"></i>afloramiento</span></div>
+      <div class="mesa-rel" id="mesa-rel" hidden></div>
+    </div>
+  </div>
+</section>
 <section class="vista" data-vista="imagenes" hidden>
   <div class="cab-vista">
     <div class="rot">Archivo</div>
@@ -395,6 +431,7 @@
     <div class="ms-col"><h2><a href="#constelacion">Atlas</a></h2><ul>
       <li><a href="#constelacion">Todos los montajes</a><ul id="ms-montajes"></ul></li>
       <li><span>Palimpsesto</span>: bandas de tiempo, corte 3D, estratos I-V</li>
+      <li><a href="#mesa">Mesa de montaje</a>: arrastrar piezas, unirlas y descargar la lámina</li>
       <li><span>Ejercicios</span>: <em>La lengua cercenada</em>, con el método de Warburg</li></ul></div>
     <div class="ms-col"><h2><a href="#imagenes">Imágenes</a></h2><ul>
       <li><a href="#imagenes">Índice de piezas y fichas</a></li><li><a href="#imagenes">Filtro por gesto (A-E)</a></li>
@@ -535,7 +572,8 @@
 </div></footer>
 
 <script src="assets/js/vendor/d3.min.js"></script>
-<script src="assets/js/orbis-datos.js?v=20261203ak"></script>
-<script src="assets/js/atlas.js?v=20261203al"></script>
+<script src="assets/js/orbis-datos.js?v=20261203ao"></script>
+<script src="assets/js/atlas.js?v=20261203ao"></script>
+<script src="assets/js/mesa.js?v=20261203ao"></script>
 </body>
 </html>

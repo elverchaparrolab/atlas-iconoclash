@@ -596,6 +596,53 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 #svg-bandas.con-foco .b-aflora,#svg-bandas.con-foco .b-fantasmas{opacity:.2}
 .ctrl .t-par:not(.oculto) button.t-est{text-decoration:none!important;opacity:1!important}
 #svg-bandas.con-foco .b-rel{opacity:.15}
+/* mesa de montaje */
+.mesa{display:grid;grid-template-columns:270px minmax(0,1fr);gap:16px;align-items:start}
+.mesa-archivo{display:grid;gap:8px;position:sticky;top:70px;max-height:calc(100vh - 90px);grid-template-rows:auto auto auto auto minmax(0,1fr)}
+.mesa-archivo input,.mesa-archivo select,.mesa-barra input[type=text]{font:inherit;font-size:14px;padding:7px 9px;border:1px solid var(--linea);background:var(--hoja);color:var(--texto);min-width:0}
+#mesa-lista{list-style:none;margin:0;padding:0;overflow:auto;border:1px solid var(--linea);background:var(--hoja)}
+#mesa-lista li+li{border-top:1px solid var(--linea)}
+.m-pieza{display:flex;gap:10px;align-items:center;width:100%;text-align:left;border:0;background:transparent;padding:7px 9px;text-transform:none;letter-spacing:0;font-family:var(--cuerpo);font-size:13px;cursor:grab;touch-action:none}
+.m-pieza:hover{background:var(--panel)}
+.m-pieza img,.m-pieza .m-ph{width:44px;height:34px;object-fit:cover;flex:none;background:var(--panel);border:1px solid var(--linea)}
+.m-pieza .m-ph.term{border-radius:17px;width:34px;margin-inline:5px}
+.m-txt{display:grid;min-width:0}.m-txt b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.m-txt em{font-style:normal;color:var(--tenue);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-mas{padding:8px;color:var(--tenue);font-size:12px}
+.mesa-trabajo{display:grid;gap:10px;min-width:0;position:relative}
+.mesa-barra{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.mesa-barra input[type=text]{flex:1 1 220px;font-family:var(--display);font-size:20px;padding:4px 10px}
+.mesa-tablero{position:relative;height:640px;overflow:auto;border:1px solid var(--linea);background:var(--hoja) radial-gradient(circle,var(--linea) 1px,transparent 1.2px) 0 0/24px 24px;touch-action:none}
+.mesa-tablero.recibe{outline:2px dashed var(--texto);outline-offset:-6px}
+#mesa-lineas{position:absolute;left:0;top:0;pointer-events:none}
+#mesa-lineas .m-rel{pointer-events:auto;cursor:pointer}
+#mesa-lineas line{stroke-width:2}
+#mesa-lineas line.toque{stroke:transparent;stroke-width:16}
+#mesa-lineas .m-rel.activa line:not(.toque){stroke-width:4}
+#mesa-lineas .m-guia{stroke:var(--texto);stroke-width:1.5;stroke-dasharray:4 4}
+#mesa-cartas{position:relative}
+.m-carta{position:absolute;width:140px;background:var(--hoja);border:1px solid var(--linea);box-shadow:0 1px 3px rgba(0,0,0,.08);padding:6px 6px 8px;cursor:move;touch-action:none;user-select:none}
+.m-carta img,.m-carta .m-ph{display:block;width:100%;height:84px;object-fit:cover;background:var(--panel)}
+.m-carta.term .m-ph{height:40px;border-radius:20px;background:color-mix(in srgb,var(--coral) 35%,var(--hoja))}
+.m-nom{display:block;font-size:12px;line-height:1.3;margin-top:5px}
+.m-carta:focus-visible{outline:2px solid var(--texto)}
+.m-carta.uniendo{outline:2px solid var(--cruce);outline-offset:2px}
+.m-unir,.m-quitar{position:absolute;width:24px;height:24px;padding:0;border-radius:12px;font-size:15px;line-height:1;display:grid;place-items:center;letter-spacing:0}
+.m-unir{right:-12px;top:36px;background:var(--texto);color:var(--tela);border-color:var(--texto);cursor:crosshair}
+.m-quitar{right:-8px;top:-8px;opacity:0;transition:opacity .15s}
+.m-carta:hover .m-quitar,.m-carta:focus-within .m-quitar{opacity:1}
+.mesa-vacio{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:44ch;text-align:center;color:var(--tenue);pointer-events:none}
+.mesa-ley{display:flex;flex-wrap:wrap;gap:6px 18px;font-family:var(--mono);font-size:11.5px;color:var(--tenue)}
+.mesa-ley span{display:inline-flex;align-items:center;gap:6px}
+.m-mues{display:inline-block;width:28px;height:0;border-top:2px solid var(--c)}.m-mues.punt{border-top-style:dashed}
+.mesa-rel{position:relative;background:var(--hoja);border:1px solid var(--texto);padding:14px;display:grid;gap:9px;box-shadow:0 6px 20px rgba(0,0,0,.12);z-index:3}
+.mesa-rel h3{font-size:22px}
+.mesa-rel fieldset{border:0;padding:0;margin:0;display:flex;flex-wrap:wrap;gap:4px 16px}
+.mesa-rel label{display:flex;align-items:center;gap:8px;font-size:14px}
+.mesa-rel textarea{font:inherit;font-size:14px;padding:8px;border:1px solid var(--linea);background:var(--tela);color:var(--texto);resize:vertical}
+.m-acc{display:flex;flex-wrap:wrap;gap:6px}
+.m-fantasma{position:fixed;z-index:50;transform:translate(-50%,-50%);background:var(--texto);color:var(--tela);font-size:12px;padding:5px 9px;pointer-events:none;max-width:200px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btn-mesa{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;border:1px solid var(--linea);padding:7px 10px;background:var(--hoja)}
+@media (max-width:760px){.mesa{grid-template-columns:1fr}.mesa-archivo{position:static;max-height:none}#mesa-lista{max-height:240px}.mesa-tablero{height:480px}}
 /* pieza elegida en el corte 3D: ella, sus vecinas y sus relaciones al frente */
 .capa.inerte .nodo{pointer-events:none}
 #escena.con-sel .capa .nodo:not(.elegido):not(.vecino){opacity:.12}
