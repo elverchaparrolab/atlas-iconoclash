@@ -12,8 +12,9 @@ function img(id){const p=P[id];return p&&p.img?(typeof IMG_G!=="undefined"&&IMG_
 function laminasDe(id){return MAPAS.filter(m=>m.nodos&&m.nodos.includes(id));}
 /* ---------- lista del archivo ---------- */
 fLam.innerHTML='<option value="">Todos los montajes</option>'+MAPAS.filter(m=>m.nodos).map(m=>`<option value="${m.id}">${esc(m.nombre)}</option>`).join("");
-function pintarLista(){const q=busca.value.trim().toLowerCase(),lm=fLam.value;
-  const ids=piezas().filter(id=>{const p=P[id];if(lm&&!laminasDe(id).some(m=>m.id===lm))return false;return !q||(p.n+" "+(p.autor||"")+" "+(p.fecha||"")).toLowerCase().includes(q);})
+const sinTilde=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function pintarLista(){const q=sinTilde(busca.value.trim()),lm=fLam.value;
+  const ids=piezas().filter(id=>{const p=P[id];if(lm&&!laminasDe(id).some(m=>m.id===lm))return false;return !q||sinTilde(p.n+" "+(p.autor||"")+" "+(p.fecha||"")).includes(q);})
     .sort((a,b)=>P[a].n.localeCompare(P[b].n,"es"));
   lista.innerHTML=ids.slice(0,400).map(id=>{const p=P[id],u=img(id);return `<li><button class="m-pieza" data-id="${id}" title="Arrastra a la mesa o haz clic para añadir">${u?`<img src="${u}" alt="" loading="lazy">`:`<span class="m-ph${p.t==="termino"?" term":""}"></span>`}<span class="m-txt"><b>${esc(p.n)}</b><em>${esc([p.autor,p.fecha].filter(Boolean).join(" · ")||TIPOS[p.t]||"")}</em></span></button></li>`;}).join("")
     +(ids.length>400?`<li class="m-mas">${ids.length-400} más: afina la búsqueda</li>`:"");
@@ -23,10 +24,12 @@ busca.addEventListener("input",pintarLista);fLam.addEventListener("change",pinta
 lista.addEventListener("pointerdown",e=>{const b=e.target.closest(".m-pieza");if(!b||e.button>0)return;const id=b.dataset.id;let fantasma=null;const x0=e.clientX,y0=e.clientY;
   const mover=ev=>{if(!fantasma&&Math.hypot(ev.clientX-x0,ev.clientY-y0)>6){fantasma=document.createElement("div");fantasma.className="m-fantasma";fantasma.textContent=P[id].n;document.body.appendChild(fantasma);}
     if(fantasma){fantasma.style.left=ev.clientX+"px";fantasma.style.top=ev.clientY+"px";tablero.classList.toggle("recibe",dentro(ev));}};
-  const soltar=ev=>{removeEventListener("pointermove",mover);removeEventListener("pointerup",soltar);tablero.classList.remove("recibe");
+  const soltar=ev=>{removeEventListener("pointermove",mover);removeEventListener("pointerup",soltar);removeEventListener("pointercancel",cancelar);tablero.classList.remove("recibe");
     if(fantasma){fantasma.remove();if(dentro(ev)){const r=tablero.getBoundingClientRect();añadir(id,ev.clientX-r.left+tablero.scrollLeft-70,ev.clientY-r.top+tablero.scrollTop-50);}}
     else añadir(id);};
-  addEventListener("pointermove",mover);addEventListener("pointerup",soltar);e.preventDefault();});
+  const cancelar=()=>{removeEventListener("pointermove",mover);removeEventListener("pointerup",soltar);removeEventListener("pointercancel",cancelar);tablero.classList.remove("recibe");if(fantasma)fantasma.remove();};
+  addEventListener("pointermove",mover);addEventListener("pointerup",soltar);addEventListener("pointercancel",cancelar);if(e.pointerType!=="touch")e.preventDefault();});
+lista.addEventListener("click",e=>{if(e.detail!==0)return;const b=e.target.closest(".m-pieza");if(b)añadir(b.dataset.id);});
 function dentro(ev){const r=tablero.getBoundingClientRect();return ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom;}
 /* ---------- mesa ---------- */
 function añadir(id,x,y){if(x==null){const k=M.cartas.length;x=40+(k%5)*170+tablero.scrollLeft;y=40+Math.floor(k/5)*150%600+tablero.scrollTop;}
@@ -77,14 +80,20 @@ function abrirRel(i){relSel=i;const l=M.rels[i];if(!l){edit.hidden=true;return;}
   lineas();edit.scrollIntoView({block:"nearest",behavior:"smooth"});}
 /* ---------- guardar, exportar, importar ---------- */
 titulo.addEventListener("input",()=>{M.titulo=titulo.value;guardar();});
-function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(M));}catch(e){}}
-function cargar(d){if(!d||!Array.isArray(d.cartas))return false;M={titulo:d.titulo||"",cartas:d.cartas.filter(c=>P[c.id]),rels:(d.rels||[]).filter(l=>REL[l.tipo])};
-  nId=1+Math.max(0,...M.cartas.map(c=>+String(c.k).slice(1)||0));titulo.value=M.titulo;relSel=null;edit.hidden=true;pintar();return true;}
+let avisoGuardar=false;function guardar(){try{localStorage.setItem(CLAVE,JSON.stringify(M));}catch(e){if(!avisoGuardar){avisoGuardar=true;aviso("Este navegador no deja guardar la mesa: descárgala como archivo para no perderla.");}}}
+function cargar(d){if(!d||typeof d!=="object"||!Array.isArray(d.cartas))return false;
+  const num=v=>{v=Number(v);return Number.isFinite(v)?Math.max(0,Math.min(20000,Math.round(v))):0;};
+  const mapa={};let n=1;const cartas=[];
+  d.cartas.forEach(c=>{if(!c||typeof c.id!=="string"||!P[c.id])return;const k="c"+(n++);if(c.k!=null)mapa[String(c.k)]=k;cartas.push({k,id:c.id,x:num(c.x),y:num(c.y)});});
+  const rels=(Array.isArray(d.rels)?d.rels:[]).map(l=>l&&({de:mapa[String(l.de)],a:mapa[String(l.a)],tipo:String(l.tipo),nota:typeof l.nota==="string"?l.nota.slice(0,2000):""}))
+    .filter(l=>l&&l.de&&l.a&&l.de!==l.a&&REL[l.tipo]);
+  M={titulo:typeof d.titulo==="string"?d.titulo.slice(0,200):"",cartas,rels};
+  nId=n;titulo.value=M.titulo;relSel=null;edit.hidden=true;pintar();return true;}
 try{const g=JSON.parse(localStorage.getItem(CLAVE)||"null");if(g)cargar(g);}catch(e){}
 const slug=()=>(M.titulo||"montaje").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"montaje";
 function bajar(nombre,blob){const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nombre;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 document.getElementById("mesa-json").addEventListener("click",()=>{const out={formato:"atlas-iconoclash/mesa",version:1,fecha:new Date().toISOString().slice(0,10),titulo:M.titulo,
-  cartas:M.cartas.map(c=>({k:c.k,id:c.id,nombre:P[c.id].n,x:c.x,y:c.y})),rels:M.rels.map(l=>({de:l.de,a:l.a,desde:P[carta(l.de).id].n,hacia:P[carta(l.a).id].n,tipo:l.tipo,nota:l.nota}))};
+  cartas:M.cartas.map(c=>({k:c.k,id:c.id,nombre:P[c.id].n,x:c.x,y:c.y})),rels:M.rels.filter(l=>carta(l.de)&&carta(l.a)).map(l=>({de:l.de,a:l.a,desde:P[carta(l.de).id].n,hacia:P[carta(l.a).id].n,tipo:l.tipo,nota:l.nota}))};
   bajar(slug()+".json",new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));});
 const fi=document.getElementById("mesa-archivo");document.getElementById("mesa-abrir").addEventListener("click",()=>fi.click());
 fi.addEventListener("change",()=>{const f=fi.files[0];if(!f)return;f.text().then(t=>{let ok=false;try{ok=cargar(JSON.parse(t));}catch(e){}if(ok)guardar();aviso(ok?"Montaje abierto.":"Ese archivo no es un montaje de la mesa.");fi.value="";});});

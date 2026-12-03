@@ -220,7 +220,6 @@ function marcadores(svg,sufijo){
   const defs=svg.append("defs");
   [["fin","var(--texto)","M0,-4L8,0L0,4Z"],["ini","var(--texto)","M8,-4L0,0L8,4Z"],["finL","var(--litigio)","M0,-4L8,0L0,4Z"],["iniL","var(--litigio)","M8,-4L0,0L8,4Z"]].forEach(([id,c,p])=>{
     defs.append("marker").attr("id",id+sufijo).attr("viewBox","0 -5 8 10").attr("refX",id.startsWith("ini")?0:8).attr("refY",0).attr("markerWidth",7).attr("markerHeight",7).attr("orient","auto").append("path").attr("d",p).style("fill",c);});
-  Object.values(P).filter(n=>n.img).forEach(n=>[1,.8].forEach(e=>defs.append("pattern").attr("id",`p-${n.id}-${e}`).attr("patternContentUnits","objectBoundingBox").attr("width",1).attr("height",1).append("image").attr("href",IMG[n.img]).attr("width",1).attr("height",1).attr("preserveAspectRatio","xMidYMid slice")));
 }
 function estiloEnlace(sel,sufijo){
   sel.style("stroke",l=>l.lit?"var(--litigio)":(l.contiene?"var(--tenue)":"var(--texto)")).attr("stroke-opacity",l=>l.contiene?.7:.75).attr("stroke-width",l=>l.contiene?.8:1.1)
@@ -297,6 +296,7 @@ function dibujar(){
 }
 /* lámina grande: los conceptos en un óvalo alrededor del centro y sus piezas en anillos alrededor de cada concepto */
 function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries(nodes.map(n=>[n.id,n]));
+  links.forEach(l=>{if(typeof l.source!=="object")l.source=by[l.source]||l.source;if(typeof l.target!=="object")l.target=by[l.target]||l.target;});
   const hubs=nodes.filter(n=>n.t==="termino"&&!n.centro);const RX=780,RY=540;
   const c=nodes.find(n=>n.centro);c.x=c.fx=cx;c.y=c.fy=cy;
   hubs.forEach((h,i)=>{const a=-Math.PI/2+i*2*Math.PI/hubs.length;h.x=h.fx=cx+RX*Math.cos(a);h.y=h.fy=cy+RY*Math.sin(a);h._a=a;
@@ -328,7 +328,7 @@ function elegir(id){sel=id;abrirFicha();
   if(modo==="mapa"){const D=datosMapa(mapa);if(D.tieneFrag.has(id)&&!abiertos.has(id)){abiertos.add(id);dibujar();}else resaltar();}
   else marcarPila();
   ficha(P[id]);}
-function cambiarMapa(id,selId){ponerColorLam(id);document.getElementById("portada-atlas").hidden=true;document.getElementById("area-mapa").hidden=false;iniciado=true;mapa=MAPAS.find(m=>m.id===id);abiertos=new Set();soloLit=false;document.getElementById("b-litigio").setAttribute("aria-pressed",false);document.getElementById("b-frag").setAttribute("aria-pressed",false);
+function cambiarMapa(id,selId){{const h="#constelacion/"+id;if(location.hash!==h)history.pushState(null,"",h);}ponerColorLam(id);document.getElementById("portada-atlas").hidden=true;document.getElementById("area-mapa").hidden=false;iniciado=true;mapa=MAPAS.find(m=>m.id===id);abiertos=new Set();soloLit=false;document.getElementById("b-litigio").setAttribute("aria-pressed",false);document.getElementById("b-frag").setAttribute("aria-pressed",false);
   gL.selectAll("*").remove();gN.selectAll("*").remove();nuevoMapa=true;svg.call(zoom.transform,d3.zoomIdentity);
   sel=selId||mapa.centro; ponerModo("mapa"); dibujar(); ficha(P[sel]); botonesMapa();}
 function ficha(d){
@@ -694,7 +694,7 @@ function miniConst(m){const rnd=d3.randomLcg(m.id.charCodeAt(1)*7);const pos={};
   return `<svg class="ph0" viewBox="0 0 300 200" style="background:#fbfaf6">${ls}${ns}</svg>`;}
 const COLOR_LAM={m1:"var(--coral)",m2:"var(--menta)",m3:"var(--amarillo)",m4:"var(--magenta)",m5:"var(--verde)",m6:"var(--azul)",m7:"var(--lima)"};
 function ponerColorLam(id){document.documentElement.style.setProperty("--lam",COLOR_LAM[id]||"var(--amarillo)");}
-function abrirLamina(id,selId){if(location.hash!=="#constelacion")history.replaceState(null,"","#constelacion");ruta(true);cambiarMapa(id,selId);}
+function abrirLamina(id,selId){if(!location.hash.startsWith("#constelacion"))history.pushState(null,"","#constelacion/"+id);ruta(true);cambiarMapa(id,selId);}
 function verPortada(){ponerColorLam(null);document.getElementById("portada-atlas").hidden=false;document.getElementById("area-mapa").hidden=true;document.getElementById("titulo-mapa").innerHTML='Atlas Icono<i class="clash">clash</i>';document.getElementById("ayuda-mapa").textContent="Elige un montaje para entrar. Cada una reúne obras, conceptos y proyectos relacionados.";}
 document.getElementById("pa-laminas").innerHTML=MAPAS.map(m=>{const im=m.nodos.map(id=>P[id]).find(p=>p&&p.img);const frase=(m.desc||"").split(/(?<=\.)\s/)[0];
   const np=m.nodos.filter(id=>P[id]&&!P[id].frag).length;return `<button data-m="${m.id}" style="--lam:${COLOR_LAM[m.id]}">${im?`<img loading="lazy" src="${IMG[im.img]}" alt="">`:miniConst(m)}<div class="txt-l"><b>${esc(m.nombre)}</b><span>${esc(frase)}</span><em>${np} piezas · ver montaje <span aria-hidden="true">→</span></em></div></button>`;}).join("");
@@ -706,12 +706,18 @@ addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash==="#constelaci
 /* ---------- rutas ---------- */
 const VISTAS=["entrada","constelacion","mesa","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos","mapa-sitio"];const PADRE={espectro:"conceptos",pathosformel:"conceptos",mesa:"constelacion"};let iniciado=false;
 function ruta(forzar){
-  const h=(location.hash||"#entrada").slice(1), v=VISTAS.includes(h)?h:"entrada";
+  let h=(location.hash||"#entrada").slice(1),mid=null;if(h.startsWith("constelacion/")){mid=h.slice(13);h="constelacion";}
+  const v=VISTAS.includes(h)?h:"entrada";
   document.querySelectorAll("[data-vista]").forEach(s=>s.hidden=s.dataset.vista!==v);
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+(PADRE[v]||v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
-  if(v==="constelacion"&&forzar!==true&&(vistaPrev!=="constelacion"||!iniciado)){verPortada();}
+  if(v==="constelacion"&&forzar!==true){const m=mid&&MAPAS.find(x=>x.id===mid);
+    if(m){if(mapa.id!==m.id||document.getElementById("area-mapa").hidden)cambiarMapa(m.id);}else verPortada();}
+  if(v!==vistaPrev&&vistaPrev!==null)scrollTo(0,0);
+  const t=v==="constelacion"&&mid&&MAPAS.find(x=>x.id===mid)?MAPAS.find(x=>x.id===mid).nombre:(TITULOS[v]||"");
+  document.title=t?t+" · Atlas Iconoclash":"Atlas Iconoclash · atlas de investigación-creación de Elver Chaparro";
   vistaPrev=v;
 }
+const TITULOS={constelacion:"Atlas",mesa:"Mesa de montaje",imagenes:"Imágenes",investigaciones:"Investigaciones y proyectos afines",conceptos:"Conceptos",espectro:"Espectro",pathosformel:"Pathosformel",arquitectura:"Cómo está hecho",creditos:"Créditos","mapa-sitio":"Mapa del sitio"};
 let vistaPrev=null;
 (function(){const ul=document.getElementById("ms-montajes");if(!ul)return;ul.innerHTML=MAPAS.map(m=>`<li><button type="button" class="ms-lam" data-m="${m.id}"><i style="background:${COLOR_LAM[m.id]||"var(--linea)"}"></i>${esc(m.nombre)}</button></li>`).join("");ul.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>abrirLamina(b.dataset.m)));})();
 addEventListener("hashchange",ruta); ruta();
