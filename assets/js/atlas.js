@@ -51,6 +51,7 @@ const P={
  atlasgroup:{t:"proyecto",n:"The Atlas Group",autor:"Walid Raad",fecha:"1989–2004",fuente:"Proyecto de archivo",nota:"Un archivo sobre las guerras del Líbano que mezcla documento y ficción."},
  renno:{gesto:"A",gestoNota:"Quita la fotografía y deja su descripción. ¿O es B, porque obliga a imaginarla?",t:"obra",n:"Arquivo Universal",autor:"Rosângela Rennó",fecha:"1992–",fuente:"Textos de prensa",nota:"Descripciones de fotografías tomadas de la prensa, sin las fotografías."},
  fx:{t:"proyecto",n:"Archivo F.X.",autor:"Pedro G. Romero",fecha:"1999–",fuente:"Archivo en línea · fxysudoble.org",nota:"Imágenes de la iconoclasia política anticlerical en España (1845–1945), ordenadas por un tesauro."},
+ orbis:{libre:1,t:"obra",n:"Orbis Sensualium Pictus",autor:"Jan Amos Comenius",fecha:"1658",fuente:"Libro ilustrado, Núremberg (Michael Endter), 1658. Ejemplar digitalizado: edición latín-inglés de 1810, Internet Archive. Dominio público",nota:"El primer libro de imágenes para enseñar: cada grabado numera las cosas y el texto las nombra. Un atlas del mundo sensible, ordenado para que la mirada aprenda.",ver:"https://archive.org/details/johamoscomeniior00come",museo:"Internet Archive"},
  warburgM:{img:"mn5",cred:"Imagen de referencia: Panel 5 del Bilderatlas, ed. Akal 2010",gesto:"B",gestoNota:"Ninguna imagen se queda sola: el atlas mueve de una a otra.",t:"proyecto",n:"Bilderatlas Mnemosyne",autor:"Aby Warburg",fecha:"1924–1929",fuente:"Paneles de tela negra con fotografías; inconcluso a su muerte",nota:"Warburg fotografiaba cada montaje de imágenes sobre tela negra; cada foto era una lámina, y el montaje podía rehacerse sin fin. «Dios anida en el detalle»."},
  ninfa:{t:"obra",frag:"warburgM",img:"mn46",n:"Fragmento: panel 46, la Ninfa",autor:"Aby Warburg",fecha:"1928–1929",fuente:"Panel del Bilderatlas (27 imágenes)",nota:"La figura femenina en movimiento. Para Agamben, ninguna de sus imágenes es el original ni una simple copia."},
  espectro:{t:"termino",n:"Espectro",ref:"Jacques Derrida, Espectros de Marx, 1993; Didi-Huberman, La imagen superviviente, 2002",nota:"La imagen vuelve como un fantasma: sobrevive a su soporte y regresa a destiempo. Derrida llama hantología al estudio de lo que asedia; en francés suena casi igual que ontologie."},
@@ -121,8 +122,8 @@ const MAPAS=[
    ["munoz","silencio","uni","rima","","El rostro que aparece y se calla."],["salcedo","silencio","uni","rima","","Los zapatos hablan por quien no está."]])},
  {id:"m5",nombre:"Mnemosyne: fórmulas del pathos",centro:"pathos",ejercicio:true,
   desc:"Ejercicio 2, hecho con el propio atlas de Warburg. Reúne trece de los 63 paneles de la última versión del Bilderatlas Mnemosyne (1929), según la edición de Akal. Sigue una sola línea: el sacrificio, el lamento y la cabeza cortada en la Antigüedad; la ninfa que la transporta en el Renacimiento; y los paneles finales, donde la fórmula antigua reaparece en la prensa, la publicidad y la política de 1929. Las flechas entre paneles siguen las remisiones que el mismo Warburg anotó («cfr. Panel 5»). Tres relaciones llevan a La lengua cercenada; dos de ellas están en litigio (línea punteada).",
-  nodos:["pathos","nachleben","espectro","vcontagions","warburgM","mn5","mn6","mn7","mn40","mn41","mn41a","mn42","mn46","mn47","mn57","mn77","mn78","mn79","lengua","corbata","nepomuceno"],
-  enlaces:E([["warburgM","pathos","uni","nombra"],["warburgM","nachleben","uni","nombra"],
+  nodos:["pathos","nachleben","espectro","vcontagions","warburgM","mn5","mn6","mn7","mn40","mn41","mn41a","mn42","mn46","mn47","mn57","mn77","mn78","mn79","lengua","corbata","nepomuceno","orbis"],
+  enlaces:E([["orbis","warburgM","uni","antecedente","","Antes del Bilderatlas, el libro que enseña el mundo con imágenes numeradas."],["warburgM","pathos","uni","nombra"],["warburgM","nachleben","uni","nombra"],
    ["nachleben","espectro","bi","regreso","","Lo que pervive no vuelve igual: vuelve como aparición."],
    ["vcontagions","espectro","uni","nombra","","Cada grupo de imágenes parecidas es el regreso de un fantasma."],
    ["vcontagions","warburgM","uni","asedia","","El Bilderatlas reaparece como fantasma en todo atlas de imágenes, incluido este."],
@@ -161,7 +162,7 @@ const CRUCES=[
 ];
 const ROM=["I","II","III","IV","V"];
 const ESTRATOS=[
- {id:"e0",nombre:"siglos XVII–XVIII",nodos:["nepomuceno","lengua"]},
+ {id:"e0",nombre:"siglos XVII–XVIII",nodos:["nepomuceno","lengua","orbis"]},
  {id:"e1",nombre:"1845–1959",nodos:["malevich","mn47","mn79","ominoso","pathos","montaje","iconoclasia","bellmer","fx","warburgM","nachleben","silencio","corbata","lengua"]},
  {id:"e2",nombre:"1960–1989",nodos:["grotesco","richter","bourgeois","abyecto","atlasgroup","violencia","sintoma","lengua"]},
  {id:"e3",nombre:"1990–1999",nodos:["espectro","sudario","nonaora","archivo","sherman","kiki","salcedo","renno","kelley","abjectart","munoz","mueck","fx"]},

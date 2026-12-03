@@ -469,3 +469,4 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .ley .estr-ley i{display:inline-block;width:10px;height:10px;margin-right:2px;vertical-align:middle}
 #lienzo.en-pila .ley .solo-pila{display:flex;align-items:center}
 @media (max-width:760px){.ley>div{white-space:normal}}
+.pila{isolation:isolate;z-index:0}
