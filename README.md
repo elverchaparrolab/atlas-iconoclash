@@ -24,7 +24,7 @@ Está pensado para publicarse con GitHub Pages en `https://atlasiconoclash.org/`
 ```
 index.html              la aplicación (una sola página con rutas por hash)
 404.html                página de error con la marca
-favicon.svg             ícono «Ic» en bloques
+favicon.svg             ícono “Ic” en bloques
 apple-touch-icon.png    ícono para iOS (180 × 180)
 robots.txt              permite indexar todo
 .nojekyll               le dice a GitHub Pages que no procese el sitio con Jekyll
@@ -58,20 +58,20 @@ y abrir `http://localhost:8000/`. La página `404.html` usa rutas absolutas (`/f
 4. Añadir el texto alternativo en el objeto `ALT` (misma clave).
 5. Registrar autor, fuente y licencia en la sección de créditos.
 
-Solo se publican imágenes en dominio público, con licencia libre o con permiso escrito. Las que no tienen permiso se listan en `PENDIENTE_PERMISO` (en `atlas.js`): el sitio las muestra como recuadro gris con el título y el texto «Imagen pendiente de permiso». Hoy están ahí los 13 paneles del Bilderatlas Mnemosyne (escaneos de la edición de Akal) y el fotograma de *La cerca*. Sus archivos no están en este repositorio; cuando llegue el permiso, se copian a `assets/img/`, se añaden a `IMG` y se quitan de `PENDIENTE_PERMISO`.
+Solo se publican imágenes en dominio público, con licencia libre o con permiso escrito. Las que no tienen permiso se listan en `PENDIENTE_PERMISO` (en `atlas.js`): el sitio las muestra como recuadro gris con el título y el texto “Imagen pendiente de permiso”. Hoy están ahí los 13 paneles del Bilderatlas Mnemosyne (escaneos de la edición de Akal) y el fotograma de *La cerca*. Sus archivos no están en este repositorio; cuando llegue el permiso, se copian a `assets/img/`, se añaden a `IMG` y se quitan de `PENDIENTE_PERMISO`.
 
 Las piezas de archivo propio (*Anatomía abyecta*, *Ensamblaje*) siguen ocultas por el filtro `OCULTOS` y no tienen imagen en el sitio.
 
 ## Añadir o cambiar registros de investigación
 
-`data/registros.json` es una lista de objetos con estos campos: `linea`, `titulo`, `autores` (lista), `año`, `publicado_en`, `doi`, `url`, `pais_region`, `enfoque`, `genealogia` y `resumen_propio`. Se genera a partir de la base de la revisión sistemática, tomando solo los registros con decisión «incluido». Para añadir uno, se agrega un objeto con los mismos campos (los que no se sepan van como `null`). Los filtros de línea, genealogía y región se arman solos a partir de los datos.
+`data/registros.json` es una lista de objetos con estos campos: `linea`, `titulo`, `autores` (lista), `año`, `publicado_en`, `doi`, `url`, `pais_region`, `enfoque`, `genealogia` y `resumen_propio`. Se genera a partir de la base de la revisión sistemática, tomando solo los registros con decisión “incluido”. Para añadir uno, se agrega un objeto con los mismos campos (los que no se sepan van como `null`). Los filtros de línea, genealogía y región se arman solos a partir de los datos.
 
 ## Licencias
 
 - **Textos, conceptos, fichas, láminas y estructura del atlas**: © 2026 Elver Chaparro, licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) (Atribución-NoComercial-CompartirIgual 4.0 Internacional).
 - **Código** (HTML, CSS, JS): licencia MIT, ver `LICENSE`.
 - **Imágenes de terceros**: no están cubiertas por las licencias anteriores; cada una tiene la suya (dominio público o Creative Commons BY-SA). Las CC BY-SA exigen citar autor, fuente y licencia; eso está en la sección de créditos.
-- **Fuentes tipográficas**: Cormorant Garamond, IBM Plex Sans e IBM Plex Mono se distribuyen con licencia SIL Open Font License. El favicon usa los contornos de la «I» y la «c» de Cormorant Garamond.
+- **Fuentes tipográficas**: Cormorant Garamond, IBM Plex Sans e IBM Plex Mono se distribuyen con licencia SIL Open Font License. El favicon usa los contornos de la “I” y la “c” de Cormorant Garamond.
 
 ## Dominio propio (instrucciones, sin ejecutar)
 
@@ -87,7 +87,7 @@ El DNS todavía no está listo, por eso este repositorio **no** incluye el archi
 5. Conviene verificar el dominio en la cuenta de GitHub (*Settings → Pages → Verified domains*) para que nadie más pueda usarlo.
 6. Cuando GitHub confirme el DNS (puede tardar hasta 24 horas), activar *Enforce HTTPS*.
 
-Antes de seguir estos pasos, comprobar las direcciones IP en la documentación vigente de GitHub Pages («Managing a custom domain for your GitHub Pages site»), porque pueden cambiar.
+Antes de seguir estos pasos, comprobar las direcciones IP en la documentación vigente de GitHub Pages (“Managing a custom domain for your GitHub Pages site”), porque pueden cambiar.
 
 ## Antes de publicar
 
