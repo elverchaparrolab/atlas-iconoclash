@@ -54,12 +54,12 @@ const P={
  fx:{t:"proyecto",n:"Archivo F.X.",autor:"Pedro G. Romero",fecha:"1999-",fuente:"Archivo en línea · fxysudoble.org",nota:"Imágenes de la iconoclasia política anticlerical en España (1845-1945), ordenadas por un tesauro."},
  orbis:{libre:1,img:"orbis_inv",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público.",t:"obra",n:"Orbis Sensualium Pictus",autor:"Jan Amos Comenio",fecha:"1658",fuente:"Libro ilustrado, Núremberg, 1658; edición latín-inglés de Charles Hoole, Londres, 1659. Dominio público",nota:"El primer libro de imágenes para enseñar: cada grabado numera las cosas y el texto las nombra. Un atlas del mundo sensible, ordenado para que la mirada aprenda.",ver:"https://archive.org/details/johamoscomeniior00come",museo:"Internet Archive"},
  mirada:{t:"termino",n:"Mirada",ref:"Comenio; Warburg; Didi-Huberman",nota:"Aprender a ver. La imagen como puerta del conocimiento y como dispositivo que ordena lo que se mira."},
- "orbis-invitatio":{t:"obra",frag:"orbis",n:"I. Invitatio: el maestro y el niño",autor:"Comenio (grabado)",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"“Ven, niño, aprende a ser sabio”. El libro empieza con dos figuras que miran el mundo juntas.",img:"orbis_inv",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
- "orbis-sensus":{t:"obra",frag:"orbis",n:"XLII. Los sentidos externos e internos",autor:"Comenio (grabado)",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"Ojo, oído, nariz, lengua y mano numerados alrededor de una cabeza con el cerebro a la vista.",img:"orbis_sen",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
- "orbis-anima":{t:"obra",frag:"orbis",n:"XLIII. El alma del hombre",autor:"Comenio (grabado)",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"El alma dibujada como un cuerpo de puntos sobre una tela: lo invisible enseñado con una imagen.",img:"orbis_ani",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
- "orbis-specularia":{t:"obra",frag:"orbis",n:"LXXIX. Espejos y lentes",autor:"Comenio (grabado)",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"Lentes, espejos y una cámara: la mirada se fabrica con instrumentos.",img:"orbis_spe",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
- "orbis-liber":{t:"obra",frag:"orbis",n:"XCVI. El libro",autor:"Comenio (grabado)",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"El libro abierto sobre un atril, con sus partes numeradas como una lámina.",img:"orbis_lib",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
- "orbis-luna":{t:"obra",frag:"orbis",n:"CV. Las fases de la luna",autor:"Comenio (grabado)",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"Ocho lunas en un círculo: el tiempo convertido en diagrama.",img:"orbis_lun",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
+ "orbis-invitatio":{t:"obra",frag:"orbis",n:"I. Invitatio: el maestro y el niño",autor:"Comenio (texto) · grabado anónimo",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"“Ven, niño, aprende a ser sabio”. El libro empieza con dos figuras que miran el mundo juntas.",img:"orbis_inv",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
+ "orbis-sensus":{t:"obra",frag:"orbis",n:"XLII. Los sentidos externos e internos",autor:"Comenio (texto) · grabado anónimo",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"Ojo, oído, nariz, lengua y mano numerados alrededor de una cabeza con el cerebro a la vista.",img:"orbis_sen",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
+ "orbis-anima":{t:"obra",frag:"orbis",n:"XLIII. El alma del hombre",autor:"Comenio (texto) · grabado anónimo",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"El alma dibujada como un cuerpo de puntos sobre una tela: lo invisible enseñado con una imagen.",img:"orbis_ani",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
+ "orbis-specularia":{t:"obra",frag:"orbis",n:"LXXIX. Espejos y lentes",autor:"Comenio (texto) · grabado anónimo",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"Lentes, espejos y una cámara: la mirada se fabrica con instrumentos.",img:"orbis_spe",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
+ "orbis-liber":{t:"obra",frag:"orbis",n:"XCVI. El libro",autor:"Comenio (texto) · grabado anónimo",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"El libro abierto sobre un atril, con sus partes numeradas como un grabado.",img:"orbis_lib",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
+ "orbis-luna":{t:"obra",frag:"orbis",n:"CV. Las fases de la luna",autor:"Comenio (texto) · grabado anónimo",fecha:"1658",fuente:"Orbis Sensualium Pictus",nota:"Ocho lunas en un círculo: el tiempo convertido en diagrama.",img:"orbis_lun",cred:"Comenio, Orbis Sensualium Pictus, trad. de Charles Hoole, Londres, 1659. Facsímil de Scolar Press (1970), digitalizado por Internet Archive. Dominio público."},
  warburgM:{img:"mn5",cred:"Imagen de referencia: Panel 5 del Bilderatlas, ed. Akal 2010",gesto:"B",gestoNota:"Ninguna imagen se queda sola: el atlas mueve de una a otra.",t:"proyecto",n:"Bilderatlas Mnemosyne",autor:"Aby Warburg",fecha:"1924-1929",fuente:"Paneles de tela negra con fotografías; inconcluso a su muerte",nota:"Warburg fotografiaba cada montaje de imágenes sobre tela negra; cada foto era una lámina, y el montaje podía rehacerse sin fin. “Dios anida en el detalle”."},
  ninfa:{t:"obra",frag:"warburgM",img:"mn46",n:"Fragmento: panel 46, la Ninfa",autor:"Aby Warburg",fecha:"1928-1929",fuente:"Panel del Bilderatlas (27 imágenes)",nota:"La figura femenina en movimiento. Para Agamben, ninguna de sus imágenes es el original ni una simple copia."},
  espectro:{t:"termino",n:"Espectro",ref:"Jacques Derrida, Espectros de Marx, 1993; Didi-Huberman, La imagen superviviente, 2002",nota:"La imagen vuelve como un fantasma: sobrevive a su soporte y regresa a destiempo. Derrida llama hantología al estudio de lo que asedia; en francés suena casi igual que ontologie."},
@@ -84,7 +84,7 @@ if(typeof ORBIS!=="undefined")Object.assign(P,ORBIS.p);
 Object.keys(P).forEach(k=>P[k].id=k);
 const E=(arr)=>arr.map(([s,t,d,tipo,lit,nota])=>({source:s,target:t,dir:d,tipo,lit:!!lit,nota:nota||""}));
 const MAPAS=[
- {id:"m1",nombre:"Cuerpo / ominoso",centro:"cuerpo",desc:"Descripción en preparación.",
+ {id:"m1",nombre:"Cuerpo / ominoso",centro:"cuerpo",desc:"",
   nodos:["cuerpo","ominoso","monstruoso","abyecto","grotesco","pathos","kelley","bellmer","bellmer-art","sherman","mueck","salcedo","munoz","munoz-rostro","abjectart","kiki","margolles","piccinini","bourgeois","atlasdh","iconoclash","abyecta","manos"],
   enlaces:E([["cuerpo","ominoso","bi","tensión"],["cuerpo","monstruoso","bi","tensión"],["cuerpo","abyecto","bi","tensión"],["cuerpo","grotesco","bi","tensión"],["pathos","cuerpo","uni","forma"],
    ["kelley","ominoso","uni","nombra","","La exposición toma su título y su método del ensayo de Freud."],["bellmer","ominoso","uni","ejemplo"],["bellmer","sherman","uni","retorno","","Muñecos y prótesis: el cuerpo armado por piezas."],
@@ -95,7 +95,7 @@ const MAPAS=[
    ["piccinini","monstruoso","uni","ejemplo"],["bourgeois","monstruoso","uni","ejemplo"],["bourgeois","grotesco","uni","ejemplo"],
    ["atlasdh","pathos","uni","nombra"],["iconoclash","atlasdh","bi","montaje","","Dos exposiciones que son, a la vez, teoría."],["iconoclash","margolles","uni","duda",1,"¿Mostrar el rastro del cuerpo lo honra o lo profana?"],
    ["abyecta","abyecto","uni","nombra"],["abyecta","abjectart","bi","cita",1,"Una curaduría local frente a una canónica."],["bellmer-art","manos","bi","rima",1,"Armar un cuerpo por piezas, con noventa años de distancia."]])},
- {id:"m2",nombre:"Archivo / ausencia",centro:"archivo",desc:"Descripción en preparación.",
+ {id:"m2",nombre:"Archivo / ausencia",centro:"archivo",desc:"",
   nodos:["archivo","ausencia","montaje","pathos","richter","atlasgroup","renno","salcedo","munoz","margolles","atlasdh","abyecta"],
   enlaces:E([["archivo","ausencia","bi","tensión"],["archivo","montaje","bi","tensión"],["montaje","pathos","bi","forma"],["atlasdh","montaje","uni","ejemplo"],["atlasdh","pathos","uni","nombra"],
    ["richter","archivo","uni","ejemplo"],["atlasdh","richter","uni","expone","","Didi-Huberman expone paneles del Atlas de Richter junto a los de Warburg: el archivo de un pintor como forma de conocimiento."],
@@ -134,7 +134,7 @@ const MAPAS=[
   nodos:["mirada","orbis","orbis-invitatio","orbis-sensus","orbis-anima","orbis-specularia","orbis-liber","orbis-luna","warburgM","montaje","archivo"],
   enlaces:E([["orbis","mirada","uni","enseña","","El libro enseña a mirar antes que a leer."],["orbis-invitatio","mirada","uni","invita","","La primera imagen es una escena de mirar juntos."],
    ["orbis-sensus","mirada","uni","funda","","El ojo es el primero de los cinco sentidos."],["orbis-anima","orbis-sensus","bi","tensión",1,"¿Se puede enseñar lo invisible con una imagen? Comenio lo hace con puntos."],
-   ["orbis-specularia","mirada","uni","fabrica","","Lentes y espejos: la mirada también es técnica."],["orbis-liber","montaje","bi","rima","","Las partes numeradas del libro, como piezas de una lámina."],
+   ["orbis-specularia","mirada","uni","fabrica","","Lentes y espejos: la mirada también es técnica."],["orbis-liber","montaje","bi","rima","","Las partes numeradas del libro, como piezas de un montaje."],
    ["orbis-luna","mirada","uni","diagrama","","El tiempo hecho figura."],["orbis","archivo","uni","ordena","","Un archivo del mundo: cada cosa numerada en su lugar."],
    ["orbis","warburgM","uni","antecedente","","Antes del Bilderatlas, el libro que enseña el mundo con imágenes."],
    ["warburgM","mirada","bi","tensión",1,"Comenio ordena para enseñar; Warburg monta para que la imagen desordene lo aprendido."],["montaje","orbis","uni","método"]])},
@@ -341,7 +341,7 @@ function ficha(d){
   document.getElementById("anuncio-ficha").textContent="Ficha: "+d.n;document.getElementById("ficha").innerHTML=`<span class="rot">${d.id===mapa.centro?"Centro · ":""}${d.frag?"Fragmento · ":""}${TIPOS[d.t]}</span>
    <h2>${esc(d.n)}</h2>
    ${d.img?`<img loading="lazy" src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
-   <dl>${fila("Referencia",d.ref)}${fila("Autor",d.autor)}${fila("Fecha",d.fecha)}${fila("Fuente",d.fuente)}${fila("Nota",d.nota)}${d.gesto?`<dt>Gesto según Latour</dt><dd>${esc(GESTOS[d.gesto])}${d.gestoNota?`<br><span style="color:var(--tenue)">${esc(d.gestoNota)}</span>`:""}<br><span style="color:var(--tenue);font-size:12px">Propuesta, a revisar.</span></dd>`:""}${fila("Crédito",d.cred)}${(AFLORA[d.id]||[]).length?`<dt>Estrato</dt><dd>${AFLORA[d.id].map(i=>`<span class="chip-est" style="--est:var(--${ESTRATOS[i].id})">${ROM[i]} · ${ESTRATOS[i].nombre}</span>`).join(" ")}</dd>`:""}${(AFLORA[d.id]||[]).length>1?`<dt>Afloramiento</dt><dd>Nachleben: pervive en ${AFLORA[d.id].length} estratos</dd>`:""}${fila("Relaciones",String(GRADO[d.id]||0))}</dl>
+   <dl>${fila("Referencia",d.ref)}${fila("Autor",d.autor)}${fila("Fecha",d.fecha)}${fila("Fuente",d.fuente)}${fila("Nota",d.nota)}${d.gesto?`<dt>Gesto según Latour</dt><dd>${esc(GESTOS[d.gesto])}${d.gestoNota?`<br><span style="color:var(--tenue)">${esc(d.gestoNota)}</span>`:""}<br><span style="color:var(--tenue);font-size:12px">Lectura provisional.</span></dd>`:""}${fila("Crédito",d.cred)}${(AFLORA[d.id]||[]).length?`<dt>Estrato</dt><dd>${AFLORA[d.id].map(i=>`<span class="chip-est" style="--est:var(--${ESTRATOS[i].id})">${ROM[i]} · ${ESTRATOS[i].nombre}</span>`).join(" ")}</dd>`:""}${(AFLORA[d.id]||[]).length>1?`<dt>Afloramiento</dt><dd>Nachleben: pervive en ${AFLORA[d.id].length} estratos</dd>`:""}${fila("Relaciones",String(GRADO[d.id]||0))}</dl>
    <div><span class="rot">Aparece en ${en.length} ${en.length===1?"montaje":"montajes"}</span><div class="enmapas">${en.map(m=>`<button data-mapa="${m.id}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("")}</div>${SUBPAG[d.id]?`<a class="btn-sub" href="#${SUBPAG[d.id]}" style="display:inline-block;text-decoration:none">Abrir la subpágina de ${esc(d.n)} →</a>`:""}</div>
    <div><span class="rot">Relaciones (${rels.length})</span>
    <ul class="rel">${rels.map(l=>{const a=l.source,b=l.target;const otro=P[a===d.id?b:a];
@@ -359,7 +359,7 @@ function botonesMapa(){const c=document.getElementById("botones-mapas");c.innerH
 function ponerModo(m){if(m==="pila"&&modo!=="pila")sel=null;modo=m;document.getElementById("cons").classList.toggle("modo-pila",m==="pila");if(m!=="pila")cerrarFicha();if(m!=="pila"&&typeof terminarBarrido==="function")terminarBarrido();document.getElementById("lienzo").classList.toggle("en-pila",m==="pila");document.getElementById("modo-mapa").hidden=m!=="mapa";document.getElementById("modo-pila").hidden=m!=="pila";
   document.getElementById("titulo-mapa").textContent=m==="mapa"?mapa.nombre:"Palimpsesto de estratos";
   document.getElementById("ayuda-mapa").textContent=m==="mapa"
-   ?(mapa.desc?mapa.desc+" ":"")+"Haz clic en una pieza para ver su ficha y resaltar las piezas con las que se relaciona. Algunas obras tienen fragmentos (detalles recortados de la obra): se abren al elegir la obra o con el botón “Mostrar fragmentos”. Todas las obras y exposiciones existen; sus imágenes se cargarán con crédito y permiso."
+   ?(mapa.desc?mapa.desc+" ":"")+"Haz clic en una pieza para ver su ficha y resaltar las piezas con las que se relaciona. "+(mapa.nodos.some(id=>P[id]&&P[id].frag)?"Algunas obras tienen fragmentos (detalles recortados de la obra): se abren al elegir la obra o con el botón “Mostrar fragmentos”. ":"")+(mapa.nodos.some(id=>P[id]&&P[id].t==="obra"&&!P[id].img)?"Las obras sin imagen aparecen con su ficha; la imagen se cargará cuando haya permiso.":"")
    :"Cinco estratos, uno por época. Abajo lo más antiguo, arriba lo más reciente. Las curvas verdes son constelaciones entre épocas, las rojas punteadas son fallas y las líneas ámbar son afloramientos (Nachleben). Haz clic en una pieza o en una curva para leerla. “Ver como corte 3D” muestra los mismos estratos como capas que se pueden girar.";
   botonesMapa();}
 
@@ -405,7 +405,7 @@ function pintarToggles(){const tg=document.getElementById("toggles-capas");
   tg.querySelectorAll(".t-est").forEach(b=>b.addEventListener("click",()=>enfocar(b.dataset.capa)));
   tg.querySelectorAll(".t-ojo").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.ojo;if(visiblesCapa.has(id)){visiblesCapa.delete(id);if(foco===id)foco=null;}else visiblesCapa.add(id);pintarToggles();notaFoco();aplicarPila();if(!vista3d)construirBandas();}));}
 function enfocar(id){foco=foco===id?null:id;if(foco)visiblesCapa.add(foco);pintarToggles();notaFoco();aplicarPila();if(!vista3d)construirBandas();
-  if(foco&&!vista3d){const sc=document.querySelector(".bandas-scroll"),b=document.querySelector(`#svg-bandas .b-banda[data-m="${foco}"] rect`);if(sc&&b){const r=b.getBoundingClientRect(),rs=sc.getBoundingClientRect();sc.scrollBy({top:r.top-rs.top-20,behavior:"smooth"});}}}
+  if(foco&&!vista3d){const sc=document.querySelector(".bandas-scroll"),b=document.querySelector(`#svg-bandas .b-banda[data-m="${foco}"] rect`);if(sc&&b){const r=b.getBoundingClientRect(),rs=sc.getBoundingClientRect();sc.scrollBy({top:r.top-rs.top-20,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});}}}
 function notaFoco(){const n=document.getElementById("nota-foco");if(!n)return;if(!foco){n.hidden=true;return;}
   const i=ESTRATOS.findIndex(m=>m.id===foco);const cs=CRUCES.filter(c=>c.de[0]===foco||c.a[0]===foco);const por={};cs.forEach(c=>{const o=c.de[0]===foco?c.a[0]:c.de[0];por[o]=(por[o]||0)+1;});
   const lista=Object.entries(por).sort((a,b)=>ESTRATOS.findIndex(m=>m.id===b[0])-ESTRATOS.findIndex(m=>m.id===a[0])).map(([o,k])=>{const j=ESTRATOS.findIndex(m=>m.id===o);return `${k} con el estrato ${ROM[j]} (${ESTRATOS[j].nombre})`;});
@@ -486,7 +486,7 @@ function recorrerTiempo(){const svgB=d3.select("#svg-bandas");if(svgB.empty()||!
   const b=document.getElementById("b-tiempo");b.textContent="■ Detener";b.setAttribute("aria-pressed","true");
   svgB.classed("recorriendo",true);svgB.selectAll(".b-nodo").classed("depositado",false);svgB.select(".b-barrido").remove();
   const gB=svgB.append("g").attr("class","b-barrido");gB.append("line").attr("x1",EJE_X-6).attr("x2",BW).attr("y1",0).attr("y2",0);const tx=gB.append("text").attr("x",EJE_X-10).attr("y",-6).attr("text-anchor","end");
-  const vis=ESTRATOS.map((m,i)=>({m,i})).filter(o=>visiblesCapa.has(o.m.id));const POR=1900,tot=vis.length*POR;const t0=performance.now();
+  const vis=ESTRATOS.map((m,i)=>({m,i})).filter(o=>visiblesCapa.has(o.m.id));if(!vis.length){terminarBarrido();return;}const POR=matchMedia("(prefers-reduced-motion: reduce)").matches?250:1900,tot=vis.length*POR;const t0=performance.now();
   const paso=now=>{const t=Math.min(now-t0,tot);const k=Math.min(Math.floor(t/POR),vis.length-1);const f=(t-k*POR)/POR;const {m,i}=vis[k];const [a0,a1]=RANGO[m.id];const anio=Math.round(a0+(a1-a0)*f);
     const yTop=BTOP+filaBanda(i)*BH+4,yBot=yTop+BH-14;const y=yBot-(yBot-yTop)*f;gB.attr("transform",`translate(0,${y})`);tx.text(m.id==="e4"&&anio>=2026?"hoy":anio);
     svgB.selectAll(".b-nodo").each(function(d){const ix=vis.findIndex(o=>o.i===d.banda);let ok=ix<k;if(ix===k){const an=anioDe(d.id);ok=an===null||an<=anio||an<a0;}if(ok&&!this.classList.contains("depositado"))this.classList.add("depositado");});
@@ -581,10 +581,10 @@ function marcarBandas(){const svgB=d3.select("#svg-bandas");if(svgB.empty()||!ba
       let best=null;origen.forEach(a=>ds.forEach(b=>{const dd=Math.hypot(a.x-b.x,a.y-b.y);if(!best||dd<best[2])best=[a,b,dd];}));const [a,b]=best;gr.append("line").attr("x1",a.x).attr("y1",a.y).attr("x2",b.x).attr("y2",b.y).classed("lit",!!l.lit);});}
 }
 const GUIA=[
- {t:"Cada banda es una época, como las capas de una excavación: abajo lo más antiguo, arriba lo de hoy. A la izquierda corre la línea del tiempo. Mire cómo se depositan las piezas, cada una en la banda de su fecha.",foco:"bandas",accion:"barrido"},
- {t:"Las curvas cruzan épocas. Verde es una constelación: algo antiguo se vuelve legible junto a algo reciente. Rojo punteado es una falla, una relación en disputa. Aquí tiene una abierta; su lectura aparece en la ficha.",foco:"cruces",accion:"cruce"},
+ {t:"Cada banda es una época, como las capas de una excavación: abajo lo más antiguo, arriba lo de hoy. A la izquierda corre la línea del tiempo. Mira cómo se depositan las piezas, cada una en la banda de su fecha.",foco:"bandas",accion:"barrido"},
+ {t:"Las curvas cruzan épocas. Verde es una constelación: algo antiguo se vuelve legible junto a algo reciente. Rojo punteado es una falla, una relación en disputa. Aquí tienes una abierta; su lectura aparece en la ficha.",foco:"cruces",accion:"cruce"},
  {t:"La línea ámbar vertical es un afloramiento (Nachleben): una pieza que pervive en varias épocas. Aquí está elegida “Lengua cercenada”, que aflora en cuatro estratos. Sus relaciones se marcan en color.",foco:"aflora",accion:"aflora"},
- {t:"Ahora usted. Haga clic en cualquier pieza o curva. Arriba tiene las herramientas: “Recorrer el tiempo”, “Densidad” y “Ver como corte 3D”, donde puede girar los estratos.",foco:"controles",accion:null}];
+ {t:"Ahora tú. Haz clic en cualquier pieza o curva. Arriba tienes las herramientas: “Recorrer el tiempo”, “Densidad” y “Ver como corte 3D”, donde puedes girar los estratos.",foco:"controles",accion:null}];
 function accionGuia(a){if(a==="barrido"){recorrerTiempo();}
   else if(a==="cruce"){terminarBarrido();const i=CRUCES.findIndex(c=>!c.lit);if(i>=0){cruceActivo=null;mostrarCruce(i);abrirFicha();marcarBandas();}}
   else if(a==="aflora"){terminarBarrido();elegir("lengua");}}
@@ -624,11 +624,13 @@ document.getElementById("r-op").addEventListener("input",e=>{opac=+e.target.valu
 
 /* ---------- imágenes ---------- */
 let fTipo="Todas",fGesto="Todos";
+setTimeout(()=>{const bi=document.getElementById("b-img");if(bi)bi.addEventListener("input",()=>pintarRejilla());},0);
 const piezas=Object.values(P).filter(p=>p.t!=="termino"&&!p.frag&&!p.propio);
 function pintarRejilla(){
-  const xs=piezas.filter(p=>fTipo==="Todas"||(fTipo==="Obras"&&p.t==="obra"&&!p.propio)||(fTipo==="Exposiciones y proyectos"&&p.t==="proyecto"&&!p.propio)||(fTipo==="Archivo propio"&&p.propio)).filter(p=>fGesto==="Todos"||p.gesto===fGesto);
+  let xs=piezas.filter(p=>fTipo==="Todas"||(fTipo==="Obras"&&p.t==="obra"&&!p.propio)||(fTipo==="Exposiciones y proyectos"&&p.t==="proyecto"&&!p.propio)||(fTipo==="Archivo propio"&&p.propio)).filter(p=>fGesto==="Todos"||p.gesto===fGesto);
+  {const st=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const bi=document.getElementById("b-img");const q=bi?st(bi.value.trim()):"";if(q)xs=xs.filter(p=>st(p.n+" "+p.autor+" "+p.fecha).includes(q));xs=xs.map((p,i)=>[p,i]).sort((a,b)=>(!!b[0].img-!!a[0].img)||a[1]-b[1]).map(x=>x[0]);}
   document.getElementById("rejilla").innerHTML=xs.map(p=>`<article class="pieza">${p.img?`<img loading="lazy" src="${IMG[p.img]}" alt="${esc(altDe(p))}">`:`<div class="ph ficha-der"><span class="fd-aut">${esc(p.autor)}</span><em class="fd-tit">${esc(p.n)}</em><span class="fd-der">${p.pend?TXT_PENDIENTE:(p.libre?"imagen libre por cargar":"© "+esc(p.der||p.autor.replace(/ \(.*\)$/,""))+" · imagen con derechos")}</span>${p.ver?`<a class="fd-ver" href="${p.ver}" target="_blank" rel="noopener">ver en ${esc(p.museo||"el museo")} ↗</a>`:""}</div>`}
-    <span class="meta">${esc(TIPOS[p.t])} · ${esc(p.fecha)}${p.gesto?" · gesto "+p.gesto:""}</span><h3>${esc(p.n)}</h3><span class="meta">${esc(p.autor)}</span>
+    <span class="meta">${esc(TIPOS[p.t])} · ${esc(p.fecha)}${p.gesto?" · gesto "+p.gesto:""}</span><h2>${esc(p.n)}</h2><span class="meta">${esc(p.autor)}</span>
     <div class="enmapas">${(MAPA_DE[p.id]||[]).map(m=>`<button data-ver="${m.id}" data-p="${p.id}" aria-label="Abrir ${esc(p.n)} en el montaje ${esc(m.nombre)}">${esc(m.nombre)}</button>`).join("")}</div></article>`).join("");
   document.querySelectorAll("#rejilla [data-ver]").forEach(b=>b.addEventListener("click",()=>{location.hash="#constelacion";setTimeout(()=>cambiarMapa(b.dataset.ver,b.dataset.p),30);}));
 }
@@ -652,7 +654,7 @@ function pintarReg(){
     <p>${esc(x.resumen_propio)}</p><span class="meta">${esc(x.enfoque)}</span></article>`;}).join("");
 }
 const porFrecuencia=a=>{const m={};a.forEach(v=>m[v]=(m[v]||0)+1);return Object.keys(m).sort((x,y)=>m[y]-m[x]);};
-document.getElementById("ir-ranciere").addEventListener("click",e=>{e.preventDefault();const v="Arte, estética y política (Rancière)";fLin=v;document.querySelectorAll("#f-lin button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===v));pintarReg();document.getElementById("f-lin").scrollIntoView({behavior:"smooth",block:"start"});});
+document.getElementById("ir-ranciere").addEventListener("click",e=>{e.preventDefault();const v="Arte, estética y política (Rancière)";fLin=v;document.querySelectorAll("#f-lin button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===v));pintarReg();document.getElementById("f-lin").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"});});
 function iniciarInvestigaciones(){
 chips("f-lin",porFrecuencia(REG.map(x=>x.linea).filter(Boolean)),()=>fLin,v=>fLin=v);
 chips("f-gen",porFrecuencia(REG.map(x=>x.genealogia)),()=>fGen,v=>fGen=v);
@@ -695,18 +697,19 @@ function miniConst(m){const rnd=d3.randomLcg(m.id.charCodeAt(1)*7);const pos={};
 const COLOR_LAM={m1:"var(--coral)",m2:"var(--menta)",m3:"var(--amarillo)",m4:"var(--magenta)",m5:"var(--verde)",m6:"var(--azul)",m7:"var(--lima)"};
 function ponerColorLam(id){document.documentElement.style.setProperty("--lam",COLOR_LAM[id]||"var(--amarillo)");}
 function abrirLamina(id,selId){if(!location.hash.startsWith("#constelacion"))history.pushState(null,"","#constelacion/"+id);ruta(true);cambiarMapa(id,selId);}
-function verPortada(){ponerColorLam(null);document.getElementById("portada-atlas").hidden=false;document.getElementById("area-mapa").hidden=true;document.getElementById("titulo-mapa").innerHTML='Atlas Icono<i class="clash">clash</i>';document.getElementById("ayuda-mapa").textContent="Elige un montaje para entrar. Cada una reúne obras, conceptos y proyectos relacionados.";}
-document.getElementById("pa-laminas").innerHTML=MAPAS.map(m=>{const im=m.nodos.map(id=>P[id]).find(p=>p&&p.img);const frase=(m.desc||"").split(/(?<=\.)\s/)[0];
-  const np=m.nodos.filter(id=>P[id]&&!P[id].frag).length;return `<button data-m="${m.id}" style="--lam:${COLOR_LAM[m.id]}">${im?`<img loading="lazy" src="${IMG[im.img]}" alt="">`:miniConst(m)}<div class="txt-l"><b>${esc(m.nombre)}</b><span>${esc(frase)}</span><em>${np} piezas · ver montaje <span aria-hidden="true">→</span></em></div></button>`;}).join("");
+function verPortada(){ponerColorLam(null);document.getElementById("portada-atlas").hidden=false;document.getElementById("area-mapa").hidden=true;document.getElementById("titulo-mapa").innerHTML='Atlas Icono<i class="clash">clash</i>';document.getElementById("ayuda-mapa").textContent="Elige un montaje para entrar. Cada uno reúne obras, conceptos y proyectos relacionados.";}
+const imgUsadas=new Set();document.getElementById("pa-laminas").innerHTML=MAPAS.map(m=>{const im=m.nodos.map(id=>P[id]).find(p=>p&&p.img&&!imgUsadas.has(p.img));if(im)imgUsadas.add(im.img);const frase=(m.desc||"").split(/(?<=\.)\s/)[0];
+  const np=m.nodos.filter(id=>P[id]).length;return `<button data-m="${m.id}" style="--lam:${COLOR_LAM[m.id]}">${im?`<img loading="lazy" src="${IMG[im.img]}" alt="">`:miniConst(m)}<div class="txt-l"><b>${esc(m.nombre)}</b><span>${esc(frase)}</span><em>${np} piezas · ver montaje <span aria-hidden="true">→</span></em></div></button>`;}).join("");
 document.querySelectorAll("#pa-laminas button").forEach(b=>b.addEventListener("click",()=>abrirLamina(b.dataset.m)));
-document.getElementById("b-empezar").addEventListener("click",()=>document.getElementById("pa-laminas").scrollIntoView({behavior:"smooth",block:"start"}));
+document.getElementById("b-empezar").addEventListener("click",()=>document.getElementById("pa-laminas").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}));
 document.getElementById("b-volver").addEventListener("click",verPortada);
 /* change 6: Esc vuelve a la vista completa */
 addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash==="#constelacion"&&modo==="mapa"&&!document.getElementById("area-mapa").hidden){elegir(mapa.centro);}});
 /* ---------- rutas ---------- */
 const VISTAS=["entrada","constelacion","mesa","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos","mapa-sitio"];const PADRE={espectro:"conceptos",pathosformel:"conceptos",mesa:"constelacion"};let iniciado=false;
 function ruta(forzar){
-  let h=(location.hash||"#entrada").slice(1),mid=null;if(h.startsWith("constelacion/")){mid=h.slice(13);h="constelacion";}
+  let h=(location.hash||"#entrada").slice(1),mid=null;
+  if(h==="palimpsesto"){const id=document.getElementById("area-mapa").hidden?"m3":mapa.id;history.replaceState(null,"","#constelacion/"+id);ruta();if(modo!=="pila")document.getElementById("b-palimpsesto").click();return;}if(h.startsWith("constelacion/")){mid=h.slice(13);h="constelacion";}
   const v=VISTAS.includes(h)?h:"entrada";
   document.querySelectorAll("[data-vista]").forEach(s=>s.hidden=s.dataset.vista!==v);
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+(PADRE[v]||v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});

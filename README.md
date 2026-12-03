@@ -29,13 +29,17 @@ apple-touch-icon.png    ícono para iOS (180 × 180)
 robots.txt              permite indexar todo
 .nojekyll               le dice a GitHub Pages que no procese el sitio con Jekyll
 assets/css/atlas.css    estilos
-assets/js/atlas.js      datos de los montajes, fichas y toda la lógica
+assets/js/atlas.js      datos de los montajes, fichas y la lógica del atlas
+assets/js/orbis-datos.js  fichas de los 154 grabados del Orbis Sensualium Pictus
+assets/js/mesa.js       mesa de montaje y descarga de láminas (PNG)
 assets/js/vendor/       d3 7.8.5 (licencia ISC, en d3-LICENSE.txt)
 assets/img/             imágenes publicables (JPEG)
 data/registros.json     registros incluidos de la revisión de literatura
 ```
 
-Rutas de la página: `#entrada`, `#constelacion`, `#imagenes`, `#investigaciones`, `#conceptos`, `#espectro`, `#pathosformel`, `#arquitectura` y `#creditos`.
+Rutas de la página: `#entrada`, `#constelacion` (y `#constelacion/m1` a `#constelacion/m7` para cada montaje), `#palimpsesto`, `#mesa`, `#imagenes`, `#investigaciones`, `#conceptos`, `#espectro`, `#pathosformel`, `#arquitectura`, `#mapa-sitio` y `#creditos`.
+
+Las imágenes del Orbis Sensualium Pictus y de Wikimedia Commons se sirven desde el banco público de Hugging Face (`Elvervisual/atlas-iconoclash-imagenes`).
 
 La biblioteca d3 (7.8.5) va incluida en `assets/js/vendor/`, así que el sitio no depende de un CDN para funcionar. La única dependencia externa son las fuentes Cormorant Garamond, IBM Plex Sans e IBM Plex Mono, que se cargan desde Google Fonts; si no cargan, el navegador usa Georgia y Helvetica.
 
@@ -73,24 +77,11 @@ Las piezas de archivo propio (*Anatomía abyecta*, *Ensamblaje*) siguen ocultas 
 - **Imágenes de terceros**: no están cubiertas por las licencias anteriores; cada una tiene la suya (dominio público o Creative Commons BY-SA). Las CC BY-SA exigen citar autor, fuente y licencia; eso está en la sección de créditos.
 - **Fuentes tipográficas**: Cormorant Garamond, IBM Plex Sans e IBM Plex Mono se distribuyen con licencia SIL Open Font License. El favicon usa los contornos de la “I” y la “c” de Cormorant Garamond.
 
-## Dominio propio (instrucciones, sin ejecutar)
+## Dominio
 
-El DNS todavía no está listo, por eso este repositorio **no** incluye el archivo `CNAME`. Cuando lo esté:
+El sitio se publica con GitHub Pages en https://atlasiconoclash.org (archivo `CNAME`, HTTPS activo). atlasiconoclash.com redirige a la dirección .org. Los registros DNS se administran en WordPress.com.
 
-1. Subir el contenido de esta carpeta a la raíz de un repositorio de GitHub (rama `main`).
-2. En el repositorio: *Settings → Pages → Build and deployment*, elegir *Deploy from a branch*, rama `main`, carpeta `/ (root)`.
-3. En *Settings → Pages → Custom domain*, escribir `atlasiconoclash.org` y guardar. GitHub crea el archivo `CNAME` con ese contenido (también se puede crear a mano: un archivo llamado `CNAME` con la línea `atlasiconoclash.org`).
-4. En el proveedor del dominio, crear estos registros DNS:
-   - Cuatro registros `A` para `atlasiconoclash.org` (raíz, `@`): `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`.
-   - Opcional, para IPv6, cuatro registros `AAAA`: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`.
-   - Un registro `CNAME` para `www` que apunte a `USUARIO.github.io` (el usuario u organización dueño del repositorio).
-5. Conviene verificar el dominio en la cuenta de GitHub (*Settings → Pages → Verified domains*) para que nadie más pueda usarlo.
-6. Cuando GitHub confirme el DNS (puede tardar hasta 24 horas), activar *Enforce HTTPS*.
-
-Antes de seguir estos pasos, comprobar las direcciones IP en la documentación vigente de GitHub Pages (“Managing a custom domain for your GitHub Pages site”), porque pueden cambiar.
-
-## Antes de publicar
+## Pendientes
 
 - Llenar la sección `#creditos` con los créditos de imágenes y textos.
 - Resolver los permisos de las imágenes listadas en `PENDIENTE_PERMISO`.
-- Decidir las licencias de código y contenidos.

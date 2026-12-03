@@ -6,7 +6,7 @@
   --linea:#cfcbc1;
   --tenue:#5f5c57;
   --texto:#1c1c1b;
-  --litigio:#857e70;
+  --litigio:#6f695d;
   --cruce:#2e7a4c; --falla:#b23a2e; --aflora:#9a6500; --e0:#7a3b5c; --e1:#8a5a2b; --e2:#b4553a; --e3:#3f6e8c; --e4:#6b5a9e;
   --calco:rgba(251,250,247,.55);
   --warburg:#1b1b1a; --warburg-linea:#3a3a38; --warburg-tenue:#8d8b86; --warburg-texto:#e6e3dc;
@@ -668,3 +668,19 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 /* revisión 2026-12-03 (informe): móvil */
 .arq{grid-template-columns:minmax(0,1fr)}
 @media (max-width:760px){#b-ampliar{position:static;display:block;margin:0 0 8px auto}.cons:not(.ampliado) #b-ampliar{position:static}}
+/* revisión 2026-12-03 (informe): sobriedad y accesibilidad */
+.saltar{position:absolute;left:-9999px;top:8px;z-index:100;background:var(--hoja);color:var(--texto);border:1px solid var(--texto);padding:8px 12px;font-family:var(--mono);font-size:12px}
+.saltar:focus{left:16px}
+main:focus{outline:none}
+#b-ampliar{background:var(--hoja)!important;color:var(--texto)!important;border:1px solid var(--linea)!important}
+#b-ampliar:hover{border-color:var(--texto)!important}
+.pa-acc .btn-sub{background:transparent;color:var(--texto);border-color:var(--texto)}
+.pa-acc .btn-sub:hover{background:var(--texto);color:var(--hoja)}
+a.puerta{display:block;color:inherit;text-decoration:none}
+a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
+.esp h2.h-voces,h2.h-voces{font-size:24px;font-weight:600;margin-bottom:6px}
+@media (max-width:640px){.barra .wrap{position:relative}.tabs{mask-image:linear-gradient(90deg,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent)}}
+.pieza h2{font-size:20px;line-height:1.15}
+.busca-img{display:flex;gap:10px;align-items:center;margin:0 0 12px}
+.busca-img input{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--linea);background:var(--hoja);color:var(--texto);width:min(340px,100%)}
+.busca-img input:focus{outline:2px solid var(--texto);outline-offset:1px}

@@ -117,7 +117,7 @@ function dibujarLamina(D,nombre){
   const por=Object.fromEntries(D.cartas.map(c=>[c.k,c]));
   const cargar=u=>new Promise(r=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u;});
   Promise.all(D.cartas.map(c=>{const u=urlDe(c.id);return u?cargar(u):Promise.resolve(null);})).then(ims=>{
-    const k=2,cv=document.createElement("canvas");cv.width=W*k;cv.height=H*k;const x=cv.getContext("2d");x.scale(k,k);
+    const k=Math.max(.25,Math.min(2,Math.sqrt(16e6/(W*H)))),cv=document.createElement("canvas");cv.width=W*k;cv.height=H*k;const x=cv.getContext("2d");x.scale(k,k);
     x.fillStyle=v("--tela");x.fillRect(0,0,W,H);
     x.fillStyle=v("--texto");x.font="30px "+v("--display");x.fillText(D.titulo,pad,52);
     x.font="11px "+v("--mono");x.fillStyle=v("--tenue");x.fillText(("Atlas Iconoclash · "+(D.sub||"montaje")+" · "+new Date().toISOString().slice(0,10)).toUpperCase(),pad,74);
