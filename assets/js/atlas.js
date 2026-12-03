@@ -127,7 +127,7 @@ const MAPAS=[
    ["sintoma","lengua","uni","reconfigura","","La lengua deja de ser víctima y se vuelve instrumento de escritura."],["caudillo","corbata","uni","alude",1,"¿Denuncia o reproduce la escena?"],
    ["cerca","lengua","uni","ejemplo"],["hannibal","lengua","uni","duda",1,"¿Banaliza o recuerda?"],["espectaculo","corbata","uni","copia",1,"El corte como disfraz: la imagen sin su historia."],
    ["munoz","silencio","uni","rima","","El rostro que aparece y se calla."],["salcedo","silencio","uni","rima","","Los zapatos hablan por quien no está."]])},
- {id:"m6",nombre:"Orbis Pictus: percepción, imagen y mirada",centro:"mirada",
+ {id:"m6",nombre:"Orbis Sensualium Pictus: percepción, imagen y mirada",centro:"mirada",
   desc:"Lámina armada con seis grabados del Orbis Sensualium Pictus de Comenius (1658), el primer libro que enseñó el mundo con imágenes numeradas. Pregunta qué quiere decir aprender a mirar: los sentidos, el alma dibujada, los espejos, el libro y el tiempo puestos en imagen. Al lado, Warburg y el montaje, que usan el mismo gesto de reunir imágenes para pensar, pero no para fijar un orden sino para desordenarlo.",
   nodos:["mirada","orbis","orbis-invitatio","orbis-sensus","orbis-anima","orbis-specularia","orbis-liber","orbis-luna","warburgM","montaje","archivo"],
   enlaces:E([["orbis","mirada","uni","enseña","","El libro enseña a mirar antes que a leer."],["orbis-invitatio","mirada","uni","invita","","La primera imagen es una escena de mirar juntos."],
