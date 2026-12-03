@@ -596,3 +596,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 #svg-bandas.con-foco .b-aflora,#svg-bandas.con-foco .b-fantasmas{opacity:.2}
 .ctrl .t-par:not(.oculto) button.t-est{text-decoration:none!important;opacity:1!important}
 #svg-bandas.con-foco .b-rel{opacity:.15}
+/* pieza elegida en el corte 3D: ella, sus vecinas y sus relaciones al frente */
+.capa.inerte .nodo{pointer-events:none}
+#escena.con-sel .capa .nodo:not(.elegido):not(.vecino){opacity:.12}
+#escena.con-sel .capa svg line{opacity:.12}
+#escena.con-sel .capa .halo,#escena.con-sel .capa .fantasma{opacity:.1}
+#escena.con-sel .cruce:not(.del-sel){opacity:.06!important}
+#escena.con-sel .hilo:not(.del-sel){opacity:.06!important}
+#escena.con-sel .hilo.del-sel{border-left-color:var(--aflora)!important;border-left-style:solid!important}
+.capa .nodo.vecino .marco{stroke:var(--cruce)!important;stroke-width:2.4px}
+.capa .nodo.elegido .marco{stroke:var(--falla)!important;stroke-width:3px}
+.capa .nodo.elegido text,.capa .nodo.vecino text{font-weight:600}
