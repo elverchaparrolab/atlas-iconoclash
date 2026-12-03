@@ -631,3 +631,13 @@ function ruta(forzar){
   if(v==="constelacion"&&!iniciado&&forzar!==true){verPortada();}
 }
 addEventListener("hashchange",ruta); ruta();
+
+// Cómo está hecho: al pasar por una sección se encienden sus cruces
+(()=>{const sv=document.getElementById("svg-sitio");if(!sv)return;
+ const ls=[...sv.querySelectorAll(".k-l")],sats=[...sv.querySelectorAll(".k-sat")];
+ const on=k=>{sv.classList.add("foco");const vec=new Set([k]);
+  ls.forEach(l=>{const t=l.dataset.a===k||l.dataset.b===k;l.classList.toggle("on",t);if(t){vec.add(l.dataset.a);vec.add(l.dataset.b);}});
+  sv.querySelectorAll(".k-n").forEach(n=>n.classList.toggle("on",vec.has(n.dataset.n)));
+  sats.forEach(s=>s.classList.toggle("on",s.dataset.a===k));};
+ const off=()=>sv.classList.remove("foco");
+ sv.querySelectorAll(".k-n").forEach(n=>{n.addEventListener("mouseenter",()=>on(n.dataset.n));n.addEventListener("focus",()=>on(n.dataset.n));n.addEventListener("mouseleave",off);n.addEventListener("blur",off);});})();
