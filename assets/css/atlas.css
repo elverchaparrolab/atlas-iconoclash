@@ -566,3 +566,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 #modo-pila.es-3d .pila{margin-top:0}
 #svg-bandas.recorriendo .b-rel,#svg-bandas.recorriendo .b-halo{opacity:0}
 .capa .nodo text.phtxt{display:none}
+/* fantasmas en las bandas */
+.b-fantasmas{display:none}
+#svg-bandas.fantasmas .b-fantasmas{display:inline}
+.b-fantasma{cursor:pointer}
+.b-fantasma rect{fill:color-mix(in srgb,var(--aflora) 8%,transparent);stroke:var(--aflora);stroke-width:1.4;stroke-dasharray:3 3}
+.b-fantasma text{font-family:var(--cuerpo);font-size:11px;font-style:italic;fill:var(--aflora);paint-order:stroke;stroke:var(--hoja);stroke-width:3px}
+#svg-bandas.fantasmas .b-aflora line{stroke-dasharray:2 4}
+.nota-fantasmas{margin:10px 12px 0;padding:10px 12px;border-left:3px solid var(--aflora);background:var(--hoja);font-size:14px;line-height:1.5;max-width:72ch}

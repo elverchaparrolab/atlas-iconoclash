@@ -28,7 +28,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/css/atlas.css?v=20261203d">
+<link rel="stylesheet" href="assets/css/atlas.css?v=20261203e">
 </head>
 <body>
 <header class="barra"><div class="wrap">
@@ -170,7 +170,7 @@
           <div class="grupo"><span class="g-rot">Leer</span>
             <button id="b-guia" title="Guía paso a paso">? Cómo leer</button>
             <button id="b-densidad" aria-pressed="false" title="Colorea cada estrato según cuántas piezas tiene">Densidad</button>
-            <button class="solo3d" id="b-fantasmas" aria-pressed="false" title="Muestra, en los estratos intermedios, la huella de las imágenes que vuelven">Fantasmas</button>
+            <button id="b-fantasmas" aria-pressed="false" title="Muestra, en los estratos intermedios, la huella de las imágenes que vuelven">Fantasmas</button>
             <button id="b-sololam" aria-pressed="false">Solo esta lámina</button></div>
           <div class="grupo solo3d"><span class="g-rot">Ajustes</span>
             <label>Separación <input type="range" id="r-sep" min="0" max="200" value="105"></label>
@@ -183,6 +183,7 @@
             <p id="guia-txt"></p>
             <div class="guia-bot"><button id="guia-ant">← Anterior</button><button id="guia-sig">Siguiente →</button><button id="guia-cerrar">Cerrar</button></div>
           </div>
+          <p class="nota-fantasmas" id="nota-fantasmas" hidden><b>Fantasmas.</b> Algunas imágenes aparecen en una época, desaparecen en la siguiente y vuelven más tarde. En el estrato donde faltan queda su silueta punteada: la imagen no está, pero su huella sigue. Haga clic en una silueta para ver la pieza.</p>
           <div class="bandas-scroll"><svg id="svg-bandas" role="group" aria-label="Estratos de tiempo en bandas"></svg></div>
         </div>
         <div class="pila" id="pila" hidden><div class="escena" id="escena"></div></div>
@@ -501,6 +502,6 @@
 </div></footer>
 
 <script src="assets/js/vendor/d3.min.js"></script>
-<script src="assets/js/atlas.js?v=20261203d"></script>
+<script src="assets/js/atlas.js?v=20261203e"></script>
 </body>
 </html>

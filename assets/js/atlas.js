@@ -501,6 +501,15 @@ function construirBandas(){
   /* afloramientos */
   const ga=svgB.append("g").attr("class","b-aflora");
   Object.entries(porId).filter(([id,ns])=>ns.length>1).forEach(([id,ns])=>{const ys=ns.map(n=>n.y);ga.append("line").attr("data-id",id).attr("x1",ns[0].x).attr("x2",ns[0].x).attr("y1",Math.min(...ys)).attr("y2",Math.max(...ys));});
+  /* fantasmas: silueta en los estratos donde la pieza falta entre dos apariciones */
+  const gf=svgB.append("g").attr("class","b-fantasmas");
+  Object.entries(porId).forEach(([id,ns])=>{const bs=ns.map(n=>n.banda).sort((a,b)=>a-b);if(bs.length<2)return;const x=ns[0].x;
+    for(let i=bs[0]+1;i<bs[bs.length-1];i++){if(bs.includes(i)||!visiblesCapa.has(ESTRATOS[i].id))continue;const y=BTOP+filaBanda(i)*BH+BH/2-4;
+      const g=gf.append("g").attr("class","b-fantasma").attr("transform",`translate(${x},${y})`).attr("tabindex",0).attr("role","button").attr("aria-label","Fantasma de "+P[id].n);
+      g.append("rect").attr("x",-16).attr("y",-12).attr("width",32).attr("height",24);
+      g.append("text").attr("y",26).attr("text-anchor","middle").text("huella de "+(P[id].n.length>22?P[id].n.slice(0,21)+"…":P[id].n));
+      g.on("click",()=>elegir(id)).on("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(id);}});}});
+  svgB.classed("fantasmas",fantasmas);
   /* relaciones de la pieza elegida */
   svgB.append("g").attr("class","b-rel");
   /* cruces entre estratos */
@@ -557,7 +566,7 @@ function ponerVista3d(on){vista3d=on;document.getElementById("b-vista3d").setAtt
 document.getElementById("b-vista3d").addEventListener("click",()=>ponerVista3d(!vista3d));
 document.getElementById("b-palimpsesto").addEventListener("click",()=>{document.getElementById("b-sololam").textContent="Solo: "+mapa.nombre;ponerModo("pila");construirPila();sel=sel||"salcedo";ficha(P[sel]);ponerVista3d(vista3d);});
 document.getElementById("b-sololam").addEventListener("click",e=>{soloLam=!soloLam;e.currentTarget.setAttribute("aria-pressed",soloLam);construirPila();if(!vista3d)construirBandas();});
-document.getElementById("b-fantasmas").addEventListener("click",e=>{fantasmas=!fantasmas;e.currentTarget.setAttribute("aria-pressed",fantasmas);document.getElementById("escena").classList.toggle("fantasmas",fantasmas);});
+document.getElementById("b-fantasmas").addEventListener("click",e=>{fantasmas=!fantasmas;e.currentTarget.setAttribute("aria-pressed",fantasmas);document.getElementById("escena").classList.toggle("fantasmas",fantasmas);document.getElementById("svg-bandas").classList.toggle("fantasmas",fantasmas);document.getElementById("nota-fantasmas").hidden=!fantasmas;});
 document.getElementById("b-densidad").addEventListener("click",e=>{densidad=!densidad;e.currentTarget.setAttribute("aria-pressed",densidad);document.getElementById("escena").classList.toggle("densidad",densidad);aplicarPila();if(!vista3d)construirBandas();});
 document.getElementById("b-calco").addEventListener("click",()=>{ax=0;az=0;sep=0;document.getElementById("r-sep").value=0;aplicarPila();});
 document.getElementById("b-capas").addEventListener("click",()=>{ax=56;az=-28;sep=105;document.getElementById("r-sep").value=105;aplicarPila();});
