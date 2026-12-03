@@ -15,7 +15,7 @@
 
 # Atlas Iconoclash
 
-Sitio web estático del macroproyecto de investigación-creación Atlas Iconoclash, de Elver Chaparro. Reúne láminas de imágenes relacionadas (mapa de constelación y palimpsesto por estratos de tiempo), un archivo de imágenes con fichas, conceptos con subpáginas, la revisión de literatura que sostiene el proyecto y un esquema de la arquitectura del sitio.
+Sitio web estático del macroproyecto de investigación-creación Atlas Iconoclash, de Elver Chaparro. Reúne montajes de imágenes relacionadas (mapa de constelación y palimpsesto por estratos de tiempo), un archivo de imágenes con fichas, conceptos con subpáginas, la revisión de literatura que sostiene el proyecto y un esquema de la arquitectura del sitio.
 
 Está pensado para publicarse con GitHub Pages en `https://atlasiconoclash.org/`. Es HTML, CSS y JavaScript sin paso de compilación.
 
@@ -29,7 +29,7 @@ apple-touch-icon.png    ícono para iOS (180 × 180)
 robots.txt              permite indexar todo
 .nojekyll               le dice a GitHub Pages que no procese el sitio con Jekyll
 assets/css/atlas.css    estilos
-assets/js/atlas.js      datos de las láminas, fichas y toda la lógica
+assets/js/atlas.js      datos de los montajes, fichas y toda la lógica
 assets/js/vendor/       d3 7.8.5 (licencia ISC, en d3-LICENSE.txt)
 assets/img/             imágenes publicables (JPEG)
 data/registros.json     registros incluidos de la revisión de literatura
@@ -68,7 +68,7 @@ Las piezas de archivo propio (*Anatomía abyecta*, *Ensamblaje*) siguen ocultas 
 
 ## Licencias
 
-- **Textos, conceptos, fichas, láminas y estructura del atlas**: © 2026 Elver Chaparro, licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) (Atribución-NoComercial-CompartirIgual 4.0 Internacional).
+- **Textos, conceptos, fichas, montajes y estructura del atlas**: © 2026 Elver Chaparro, licencia [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es) (Atribución-NoComercial-CompartirIgual 4.0 Internacional).
 - **Código** (HTML, CSS, JS): licencia MIT, ver `LICENSE`.
 - **Imágenes de terceros**: no están cubiertas por las licencias anteriores; cada una tiene la suya (dominio público o Creative Commons BY-SA). Las CC BY-SA exigen citar autor, fuente y licencia; eso está en la sección de créditos.
 - **Fuentes tipográficas**: Cormorant Garamond, IBM Plex Sans e IBM Plex Mono se distribuyen con licencia SIL Open Font License. El favicon usa los contornos de la “I” y la “c” de Cormorant Garamond.
