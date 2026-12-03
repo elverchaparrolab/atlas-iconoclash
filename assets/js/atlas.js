@@ -346,7 +346,7 @@ function ponerModo(m){modo=m;document.getElementById("cons").classList.toggle("m
   botonesMapa();}
 
 /* ---------- palimpsesto ---------- */
-const PW=900, PH=600; let fantasmas=false, posGlobal=null, ax=56, az=-28, sep=105, opac=.35, visiblesCapa=new Set(ESTRATOS.map(m=>m.id)), densidad=false, soloLam=false;
+const PW=900, PH=600; let fantasmas=false, posGlobal=null, ax=56, az=-28, sep=105, opac=.35, visiblesCapa=new Set(ESTRATOS.map(m=>m.id)), densidad=false, soloLam=false, foco=null;
 function calcularGlobal(){
   const ids=[...new Set(MAPAS.flatMap(m=>m.nodos))].filter(id=>!P[id].frag);
   const nodos=ids.map(id=>({id}));const byId=Object.fromEntries(nodos.map(n=>[n.id,n]));
@@ -379,26 +379,36 @@ function construirPila(){
     el.addEventListener("pointerdown",e=>e.stopPropagation());el.addEventListener("click",e=>{e.stopPropagation();mostrarCruce(i);});esc3.appendChild(el);
     for(const k of [0,1]){const a=document.createElement("div");a.className="ancla";a.dataset.i=i;a.dataset.k=k;esc3.appendChild(a);}});
   const et=document.createElement("div");et.className="etq-cruce";et.id="etq-cruce";et.hidden=true;esc3.appendChild(et);
-  const tg=document.getElementById("toggles-capas");tg.innerHTML=ESTRATOS.map((m,i)=>`<button data-capa="${m.id}" class="t-est" style="--est:var(--${m.id})" aria-pressed="${visiblesCapa.has(m.id)}">${ROM[i]} · ${m.nombre}</button>`).join("");
-  tg.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.capa;visiblesCapa.has(id)?visiblesCapa.delete(id):visiblesCapa.add(id);b.setAttribute("aria-pressed",visiblesCapa.has(id));aplicarPila();if(!vista3d)construirBandas();}));
+  pintarToggles();
   aplicarPila(); marcarPila();
 }
+function pintarToggles(){const tg=document.getElementById("toggles-capas");
+  tg.innerHTML=ESTRATOS.map((m,i)=>{const vis=visiblesCapa.has(m.id);return `<span class="t-par${vis?"":" oculto"}" style="--est:var(--${m.id})"><button data-capa="${m.id}" class="t-est" aria-pressed="${foco===m.id}" title="Ir a este estrato: lo deja al frente y resalta sus relaciones con otras épocas">${ROM[i]} · ${m.nombre}</button><button class="t-ojo" data-ojo="${m.id}" aria-pressed="${vis}" title="${vis?"Ocultar":"Mostrar"} el estrato ${ROM[i]}" aria-label="${vis?"Ocultar":"Mostrar"} el estrato ${ROM[i]}">${vis?"◉":"○"}</button></span>`;}).join("");
+  tg.querySelectorAll(".t-est").forEach(b=>b.addEventListener("click",()=>enfocar(b.dataset.capa)));
+  tg.querySelectorAll(".t-ojo").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.ojo;if(visiblesCapa.has(id)){visiblesCapa.delete(id);if(foco===id)foco=null;}else visiblesCapa.add(id);pintarToggles();notaFoco();aplicarPila();if(!vista3d)construirBandas();}));}
+function enfocar(id){foco=foco===id?null:id;if(foco)visiblesCapa.add(foco);pintarToggles();notaFoco();aplicarPila();if(!vista3d)construirBandas();
+  if(foco&&!vista3d){const sc=document.querySelector(".bandas-scroll"),b=document.querySelector(`#svg-bandas .b-banda[data-m="${foco}"] rect`);if(sc&&b){const r=b.getBoundingClientRect(),rs=sc.getBoundingClientRect();sc.scrollBy({top:r.top-rs.top-20,behavior:"smooth"});}}}
+function notaFoco(){const n=document.getElementById("nota-foco");if(!n)return;if(!foco){n.hidden=true;return;}
+  const i=ESTRATOS.findIndex(m=>m.id===foco);const cs=CRUCES.filter(c=>c.de[0]===foco||c.a[0]===foco);const por={};cs.forEach(c=>{const o=c.de[0]===foco?c.a[0]:c.de[0];por[o]=(por[o]||0)+1;});
+  const lista=Object.entries(por).sort((a,b)=>ESTRATOS.findIndex(m=>m.id===b[0])-ESTRATOS.findIndex(m=>m.id===a[0])).map(([o,k])=>{const j=ESTRATOS.findIndex(m=>m.id===o);return `${k} con el estrato ${ROM[j]} (${ESTRATOS[j].nombre})`;});
+  n.hidden=false;n.innerHTML=`<b>Estrato ${ROM[i]} · ${esc(ESTRATOS[i].nombre)} al frente.</b> ${cs.length?"Sus relaciones con otras épocas: "+lista.join(", ")+".":"Todavía no tiene relaciones con otras épocas."} Las demás capas quedan tenues. <button type="button" id="b-soltar-foco">Ver todas las capas</button>`;
+  document.getElementById("b-soltar-foco").addEventListener("click",()=>enfocar(foco));}
 function aplicarPila(){
   const pila=document.getElementById("pila"),esc3=document.getElementById("escena");
   const k=Math.min(1,(pila.clientWidth-24)/PW)*.84;
   esc3.style.transform=`translate(-50%,-50%) scale(${k}) rotateX(${ax}deg) rotateZ(${az}deg)`;
   const vis=ESTRATOS.filter(m=>visiblesCapa.has(m.id)).map(m=>m.id);
   const z=id=>{const i=vis.indexOf(id);return (i-(vis.length-1)/2)*sep;};
-  document.querySelectorAll(".capa").forEach(c=>{const on=visiblesCapa.has(c.dataset.m);c.style.opacity=on?1:0;c.style.pointerEvents=on?"auto":"none";if(on)c.style.transform=`translateZ(${z(c.dataset.m)}px)`;const est=ESTRATOS.find(x=>x.id===c.dataset.m);const nn=c.querySelectorAll(".nodo").length;const tinte=densidad?Math.round(18+Math.min(nn,20)/20*50):8;const base=densidad?rampaDensidad(nn):"var(--est)";c.querySelector("svg").style.background=`color-mix(in srgb, color-mix(in srgb, ${base} ${tinte}%, var(--hoja)) ${Math.round(opac*100)}%, transparent)`;});
+  document.querySelectorAll(".capa").forEach(c=>{const on=visiblesCapa.has(c.dataset.m);const atras=foco&&c.dataset.m!==foco;c.style.opacity=on?(atras?.1:1):0;c.style.pointerEvents=on&&!atras?"auto":"none";c.classList.toggle("enfocada",foco===c.dataset.m);if(on)c.style.transform=`translateZ(${z(c.dataset.m)}px)`;const est=ESTRATOS.find(x=>x.id===c.dataset.m);const nn=c.querySelectorAll(".nodo").length;const tinte=densidad?Math.round(18+Math.min(nn,20)/20*50):8;const base=densidad?rampaDensidad(nn):"var(--est)";c.querySelector("svg").style.background=`color-mix(in srgb, color-mix(in srgb, ${base} ${tinte}%, var(--hoja)) ${Math.round(opac*100)}%, transparent)`;});
   document.querySelectorAll(".hilo").forEach(h=>{const ls=h.dataset.capas.split(",").map(i=>ESTRATOS[+i].id).filter(id=>visiblesCapa.has(id));
-    if(ls.length<2||sep===0){h.style.opacity=0;return;}h.style.opacity=1;const zs=ls.map(z);const z0=Math.min(...zs),z1=Math.max(...zs);
+    if(ls.length<2||sep===0){h.style.opacity=0;return;}h.style.opacity=foco&&!ls.includes(foco)?.08:1;const zs=ls.map(z);const z0=Math.min(...zs),z1=Math.max(...zs);
     h.style.height=(z1-z0)+"px";h.style.transform=`translateZ(${z0}px) rotateX(90deg)`;});
   colocarCruces();
 }
 let cruceActivo=null;
 function zDe(id){const vis=ESTRATOS.filter(m=>visiblesCapa.has(m.id)).map(m=>m.id);const i=vis.indexOf(id);return (i-(vis.length-1)/2)*sep;}
 function colocarCruces(){
-  document.querySelectorAll(".cruce").forEach(el=>{const c=CRUCES[+el.dataset.i];const on=visiblesCapa.has(c.de[0])&&visiblesCapa.has(c.a[0])&&(!soloLam||(mapa.nodos.includes(c.de[1])&&mapa.nodos.includes(c.a[1])));el.style.opacity=on?1:0;el.style.pointerEvents=on?"auto":"none";if(!on)return;
+  document.querySelectorAll(".cruce").forEach(el=>{const c=CRUCES[+el.dataset.i];const on=visiblesCapa.has(c.de[0])&&visiblesCapa.has(c.a[0])&&(!soloLam||(mapa.nodos.includes(c.de[1])&&mapa.nodos.includes(c.a[1])));const delFoco=!!foco&&(c.de[0]===foco||c.a[0]===foco);const lejos=!!foco&&!delFoco;el.classList.toggle("del-foco",delFoco);el.style.opacity=on?(lejos?.06:1):0;el.style.pointerEvents=on&&!lejos?"auto":"none";if(!on)return;
     const p1=posGlobal[c.de[1]],p2=posGlobal[c.a[1]],z1=zDe(c.de[0]),z2=zDe(c.a[0]);const dx=p2.x-p1.x,dy=p2.y-p1.y,dz=z2-z1;const h=Math.hypot(dx,dy);const L=Math.hypot(h,dz);
     const ux=dx/(h||1),uy=dy/(h||1),r0=22,r1=26;const f0=r0/L,f1=r1/L;
     const sx=p1.x+dx*f0,sy=p1.y+dy*f0,sz=z1+dz*f0;el.style.width=Math.max(0,L*(1-f0-f1))+"px";
@@ -531,7 +541,12 @@ function construirBandas(){
     .on("mouseenter",function(e,d){d3.select(this).classed("hover",true);}).on("mouseleave",function(){d3.select(this).classed("hover",false);});
   marcarBandas();ponerGuia();
 }
-function marcarBandas(){const svgB=d3.select("#svg-bandas");if(svgB.empty()||!bandasPos)return;
+function focoBandas(svgB){svgB.classed("con-foco",!!foco);if(!foco)return;const fi=ESTRATOS.findIndex(m=>m.id===foco);
+  const cerca=new Set();CRUCES.forEach(c=>{if(c.de[0]===foco)cerca.add(c.a[0]+"|"+c.a[1]);if(c.a[0]===foco)cerca.add(c.de[0]+"|"+c.de[1]);});
+  svgB.selectAll(".b-banda").classed("desenfocada",function(){return this.dataset.m!==foco;});
+  svgB.selectAll(".b-nodo").classed("lejos",d=>d.banda!==fi&&!cerca.has(ESTRATOS[d.banda].id+"|"+d.id)).classed("eco",d=>d.banda!==fi&&cerca.has(ESTRATOS[d.banda].id+"|"+d.id));
+  svgB.selectAll(".b-cruce").classed("lejos",function(){const c=CRUCES[+this.dataset.i];return c.de[0]!==foco&&c.a[0]!==foco;}).classed("del-foco",function(){const c=CRUCES[+this.dataset.i];return c.de[0]===foco||c.a[0]===foco;});}
+function marcarBandas(){const svgB=d3.select("#svg-bandas");if(svgB.empty()||!bandasPos)return;focoBandas(svgB);
   const v=sel?vecinosDe(sel):new Set();
   svgB.classed("con-sel",!!sel);
   svgB.selectAll(".b-nodo").classed("elegido",d=>d.id===sel).classed("vecino",d=>v.has(d.id));

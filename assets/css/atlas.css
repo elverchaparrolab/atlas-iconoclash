@@ -574,3 +574,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .b-fantasma text{font-family:var(--cuerpo);font-size:11px;font-style:italic;fill:var(--aflora);paint-order:stroke;stroke:var(--hoja);stroke-width:3px}
 #svg-bandas.fantasmas .b-aflora line{stroke-dasharray:2 4}
 .nota-fantasmas{margin:10px 12px 0;padding:10px 12px;border-left:3px solid var(--aflora);background:var(--hoja);font-size:14px;line-height:1.5;max-width:72ch}
+
+/* ir a un estrato */
+.t-par{display:inline-flex;align-items:stretch}
+.ctrl .t-par .t-ojo{background:var(--hoja)!important;color:var(--tenue)!important;border:1px solid var(--linea)!important;border-left:none!important;padding:0 8px!important;font-size:13px;min-width:0}
+.ctrl .t-par .t-ojo:hover{color:var(--texto)!important}
+.ctrl .t-par.oculto button.t-est{opacity:.5;text-decoration:line-through}
+.ctrl button.t-est{background:color-mix(in srgb,var(--est) 12%,var(--hoja))!important;color:var(--texto)!important}
+.ctrl button.t-est[aria-pressed="true"]{background:color-mix(in srgb,var(--est) 38%,var(--hoja))!important;outline:2px solid var(--est);outline-offset:1px;font-weight:600}
+.nota-foco{flex-basis:100%;margin:6px 0 0;padding:8px 12px;border-left:4px solid var(--texto);background:var(--hoja);font-size:14px;line-height:1.45}
+.nota-foco button{margin-left:6px;font:inherit;font-size:12px;border:1px solid var(--linea);background:transparent;padding:2px 8px;cursor:pointer}
+.capa{transition:opacity .35s}
+.capa.enfocada svg{outline:3px solid var(--texto);outline-offset:-3px}
+.cruce.del-foco{filter:saturate(1.4)}
+.cruce.del-foco .alto{transform:scaleY(1.8)}
+#svg-bandas.con-foco .b-banda.desenfocada{opacity:.35}
+#svg-bandas.con-foco .b-nodo.lejos{opacity:.12}
+#svg-bandas.con-foco .b-nodo.eco .b-halo{opacity:1;fill:none;stroke:var(--cruce);stroke-width:2;stroke-dasharray:3 3}
+#svg-bandas.con-foco .b-cruce.lejos{opacity:.05}
+#svg-bandas.con-foco .b-cruce.del-foco .trazo{stroke-width:3}
+#svg-bandas.con-foco .b-aflora,#svg-bandas.con-foco .b-fantasmas{opacity:.2}
+.ctrl .t-par:not(.oculto) button.t-est{text-decoration:none!important;opacity:1!important}
+#svg-bandas.con-foco .b-rel{opacity:.15}
