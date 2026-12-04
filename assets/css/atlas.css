@@ -757,3 +757,5 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .entradas-mas a{color:var(--texto)}
 @media (max-width:980px){.entradas{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.entradas{grid-template-columns:1fr;gap:8px}.entrada{min-height:0;padding:16px 18px;gap:5px}.entrada b{font-size:25px}.e-txt{font-size:14px}.e-ir{margin-top:4px}}
+/* párrafo de presentación más pequeño (Elver, 2026-12-04) */
+.wp .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:42em}
