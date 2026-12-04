@@ -31,13 +31,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/css/atlas.css?v=20261203aq">
+<link rel="stylesheet" href="assets/css/atlas.css?v=20261204a">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra"><div class="wrap">
   <span class="marca"><a class="logo" href="#entrada" aria-label="Atlas Iconoclash, inicio"><span class="a">Atlas</span>Icono<i>clash</i></a></span>
-  <nav class="tabs" aria-label="Secciones del atlas">
+  <span class="sec-actual" id="sec-actual" aria-hidden="true"></span>
+  <button class="b-menu" id="b-menu" type="button" aria-expanded="false" aria-controls="menu-secciones" aria-label="Abrir el menú"><span aria-hidden="true"></span></button>
+  <nav class="tabs" id="menu-secciones" aria-label="Secciones del atlas">
     <a href="#entrada">Inicio</a>
     <a href="#constelacion">Atlas</a>
     <a href="#imagenes">Imágenes</a>
@@ -46,6 +48,7 @@
     <a href="#arquitectura">Cómo está hecho</a>
     <a href="#mapa-sitio">Mapa del sitio</a>
   </nav>
+  <div class="velo-menu" id="velo-menu"></div>
 </div></header>
 
 <main class="wrap" id="contenido" tabindex="-1">
@@ -578,7 +581,7 @@
 
 <script src="assets/js/vendor/d3.min.js"></script>
 <script src="assets/js/orbis-datos.js?v=20261203ao"></script>
-<script src="assets/js/atlas.js?v=20261203aq"></script>
-<script src="assets/js/mesa.js?v=20261203aq"></script>
+<script src="assets/js/atlas.js?v=20261204a"></script>
+<script src="assets/js/mesa.js?v=20261204a"></script>
 </body>
 </html>

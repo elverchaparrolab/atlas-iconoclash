@@ -735,3 +735,38 @@ document.querySelectorAll('.tabs a[href="#constelacion"]').forEach(a=>a.addEvent
  };
  const off=()=>sv.classList.remove("foco");
  sv.querySelectorAll(".k-n").forEach(n=>{n.addEventListener("mouseenter",()=>on(n.dataset.n));n.addEventListener("focus",()=>on(n.dataset.n));n.addEventListener("mouseleave",off);n.addEventListener("blur",off);});})();
+
+/* celular: menú de hamburguesa y ficha como bottom sheet (2026-12-04) */
+(function(){
+ const mq=matchMedia("(max-width:760px)");
+ const bt=document.getElementById("b-menu"),nav=document.getElementById("menu-secciones"),velo=document.getElementById("velo-menu"),sec=document.getElementById("sec-actual");
+ if(bt&&nav){
+  const abrir=a=>{document.body.classList.toggle("menu-abierto",a);bt.setAttribute("aria-expanded",a);bt.setAttribute("aria-label",a?"Cerrar el menú":"Abrir el menú");
+   if(a){const c=nav.querySelector('[aria-current="page"]')||nav.querySelector("a");setTimeout(()=>c&&c.focus(),50);}};
+  bt.addEventListener("click",()=>abrir(!document.body.classList.contains("menu-abierto")));
+  velo.addEventListener("click",()=>abrir(false));
+  nav.addEventListener("click",e=>{if(e.target.closest("a"))abrir(false);});
+  addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("menu-abierto")){abrir(false);bt.focus();}});
+  mq.addEventListener("change",()=>{if(!mq.matches)abrir(false);});
+  const ponerSec=()=>{const c=nav.querySelector('[aria-current="page"]');sec.textContent=c?c.textContent:"";};
+  new MutationObserver(ponerSec).observe(nav,{subtree:true,attributes:true,attributeFilter:["aria-current"]});ponerSec();
+ }
+ const cons=document.getElementById("cons"),fi=document.getElementById("ficha"),lz=document.getElementById("lienzo");
+ if(!cons||!fi)return;
+ let porUsuario=0;
+ const aplicar=()=>{cons.classList.toggle("hoja-movil",mq.matches);if(!mq.matches)cons.classList.remove("hoja-plegada","hoja-fuera");};
+ mq.addEventListener("change",aplicar);aplicar();
+ cons.classList.add("hoja-plegada");
+ addEventListener("hashchange",()=>cons.classList.add("hoja-plegada"));
+ document.getElementById("grafo")?.addEventListener("click",()=>{porUsuario=Date.now();},true);
+ fi.addEventListener("click",e=>{if(e.target.closest("[data-ir]"))porUsuario=Date.now();},true);
+ new MutationObserver(()=>{if(Date.now()-porUsuario<1500){cons.classList.remove("hoja-plegada");fi.scrollTop=0;}}).observe(fi,{childList:true});
+ fi.addEventListener("click",e=>{if(!cons.classList.contains("hoja-movil"))return;
+  if(cons.classList.contains("hoja-plegada")){e.preventDefault();e.stopPropagation();cons.classList.remove("hoja-plegada");return;}
+  const r=fi.getBoundingClientRect();if(e.clientY-r.top<28&&fi.scrollTop===0)cons.classList.add("hoja-plegada");},true);
+ let y0=null;
+ fi.addEventListener("touchstart",e=>{y0=fi.scrollTop===0?e.touches[0].clientY:null;},{passive:true});
+ fi.addEventListener("touchend",e=>{if(y0===null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;
+  if(dy>50)cons.classList.add("hoja-plegada");else if(dy<-40)cons.classList.remove("hoja-plegada");},{passive:true});
+ if(lz&&"IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(en=>cons.classList.toggle("hoja-fuera",!en.isIntersecting)),{rootMargin:"0px 0px -15% 0px"}).observe(lz);
+})();
