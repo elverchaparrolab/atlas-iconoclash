@@ -766,9 +766,9 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
   .mesa-tablero{height:480px}
 }
 @media (max-width:1180px),(pointer:coarse){
-  .ctrl button,.btn-mesa,.filtros button,.mesa-rel button,.m-acc button{min-height:44px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center}
+  .ctrl button,.btn-mesa,.mesa-barra button,.mesa-barra label,.filtros button,.mesa-rel button,.m-acc button{min-height:44px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center}
   .busca-img input,.mesa-archivo input,.mesa-archivo select,.mesa-barra input[type=text]{font-size:16px;min-height:44px}
-  .m-unir,.m-quitar{width:34px;height:34px;border-radius:17px;font-size:16px}
+  .m-unir,.m-quitar{width:44px;height:44px;border-radius:22px;font-size:18px}
   .m-quitar{opacity:1}
 }
 @media (max-width:760px){
