@@ -68,8 +68,8 @@ const P={
  silencio:{t:"termino",n:"Silencio",ref:"Walter Benjamin, El origen del Trauerspiel alemán, 1928",nota:"En el barroco, el silencio es virtud y duelo; en la violencia, es imposición."},
  lengua:{t:"termino",n:"Lengua cercenada",ref:"Urueña Calderón, 2015",nota:"Pathosformel de la relación entre violencia y silencio: el órgano del habla transfigurado."},
  corbata:{gesto:"C",gestoNota:"Mutilar lo que el adversario considera suyo: el cuerpo como mensaje.",t:"termino",n:"Corte de corbata",ref:"Guzmán, Fals Borda y Umaña; Uribe, 2004",nota:"Práctica de mutilación de la Violencia bipartidista (años cincuenta), convertida en emblema de esa época."},
- nepomuceno:{gesto:"B",gestoNota:"La reliquia remite a otra cosa: al secreto guardado.",t:"obra",n:"San Juan Nepomuceno",autor:"Anónimo neogranadino",fecha:"siglo XVII",fuente:"Escultura, Museo de Arte Colonial, Bogotá (Borja y Restrepo, 2010)",nota:"El santo que guardó el secreto de confesión. Su lengua es emblema de la virtud del silencio.",img:"nepomuceno",cred:"Foto: capilla de San Juan Nepomuceno, Catedral Primada de Bogotá. SajoR, 2022, Wikimedia Commons, CC BY-SA 4.0."},
- "nepo-lengua":{t:"obra",frag:"nepomuceno",n:"Fragmento: la lengua del santo",autor:"Nepomuceno (detalle)",fecha:"siglo XVII",fuente:"Recorte de la pieza madre (Restrepo, 2006)",nota:"La lengua conservada como reliquia: el silencio guardado.",img:"nepolengua",cred:"Recorte de la foto de SajoR (CC BY-SA 4.0)."},
+ nepomuceno:{gesto:"B",gestoNota:"La reliquia remite a otra cosa: al secreto guardado.",t:"obra",n:"San Juan Nepomuceno",autor:"Anónimo neogranadino",fecha:"siglo XVII",fuente:"Referencia iconográfica: escultura colonial del Museo de Arte Colonial, Bogotá (Borja y Restrepo, 2010). La fotografía corresponde al retablo de la Catedral Primada de Bogotá.",nota:"El santo que guardó el secreto de confesión. Su lengua es emblema de la virtud del silencio.",img:"nepomuceno",cred:"Imagen de referencia: capilla de San Juan Nepomuceno, Catedral Primada de Bogotá. SajoR, 2022, Wikimedia Commons, CC BY-SA 4.0."},
+ "nepo-lengua":{t:"obra",frag:"nepomuceno",n:"Fragmento: la lengua del santo",autor:"Anónimo neogranadino (detalle del retablo)",fecha:"siglo XVII",fuente:"Recorte de la fotografía de referencia de la Catedral Primada de Bogotá; motivo estudiado en el Museo de Arte Colonial (Restrepo, 2006).",nota:"La lengua conservada como reliquia: el silencio guardado.",img:"nepolengua",cred:"Recorte de la foto de SajoR (Wikimedia Commons, CC BY-SA 4.0)."},
  violencia:{t:"proyecto",n:"La violencia en Colombia",autor:"Guzmán, Fals Borda y Umaña",fecha:"1962",fuente:"Estudio con archivo fotográfico (reed. 2005)",nota:"Describe los cortes de la Violencia. Tiene fotografías del corte de franela, no del de corbata."},
  sintoma:{t:"obra",n:"Síntoma",autor:"Rosemberg Sandoval",fecha:"1984",fuente:"Performance, Guayaquil",nota:"Escribe sobre el muro palabras como desaparición o muerte, usando como instrumento una lengua humana."},
  caudillo:{gesto:"E",gestoNota:"Irreverencia frente a la víctima y frente al verdugo. También podría leerse como C.",t:"obra",n:"Caudillo con lengua",autor:"Rosemberg Sandoval",fecha:"2000-2007",fuente:"Performance en una morgue; foto y video",nota:"El artista, vestido de negro, alude directamente al corte de corbata."},
@@ -243,11 +243,11 @@ function formaFoto(sel,k=1){sel.each(function(d){const s=d3.select(this);s.selec
     d._w=w/2;d._h=h/2;return;}
   const base=(d.frag?46:54+Math.min(30,(GRADO[d.id]||0)*3))*k,w=base,h=base*.8,b=4*k;
   const giro=s.append("g").attr("transform",`rotate(${hashGiro(d.id)})`);const f=giro.append("g").attr("class","foto");
-  f.append("rect").attr("class","marco").attr("x",-w/2-b).attr("y",-h/2-b).attr("width",w+2*b).attr("height",h+2*b+(d.t==="proyecto"?0:0)).attr("fill","#fffdf8").attr("stroke",d.t==="proyecto"?c:"#d9d3c7").attr("stroke-width",d.t==="proyecto"?1.6:.8);
-  if(d.img&&IMG[d.img])f.append("image").attr("href",IMG[d.img]).attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("preserveAspectRatio","xMidYMid slice");
-  else{f.append("rect").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("fill","#ebe6dc");
-    const t=d.n.length>22?d.n.slice(0,20)+"…":d.n;f.append("text").attr("class","phtxt").attr("y",3).attr("text-anchor","middle").style("font-size",(10*k)+"px").style("fill","#5f5c57").text(t);
-    if(d.pend)f.append("text").attr("class","phtxt").attr("y",3+10*k).attr("text-anchor","middle").style("font-size",(8*k)+"px").style("fill","#5f5c57").text("pendiente de permiso");}
+  f.append("rect").attr("class","marco").attr("x",-w/2-b).attr("y",-h/2-b).attr("width",w+2*b).attr("height",h+2*b).attr("fill","#fffdf8").attr("stroke",d.t==="proyecto"?c:"#d9d3c7").attr("stroke-width",d.t==="proyecto"?1.6:.8);
+  f.append("rect").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("fill","#ebe6dc");
+  const t=d.n.length>22?d.n.slice(0,20)+"…":d.n;f.append("text").attr("class","phtxt").attr("y",3).attr("text-anchor","middle").style("font-size",(10*k)+"px").style("fill","#5f5c57").text(t);
+  if(d.img&&IMG[d.img])f.append("image").attr("href",IMG[d.img]).attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("preserveAspectRatio","xMidYMid meet");
+  else if(d.pend)f.append("text").attr("class","phtxt").attr("y",3+10*k).attr("text-anchor","middle").style("font-size",(8*k)+"px").style("fill","#5f5c57").text("pendiente de permiso");
   if(d.frag)f.select(".marco").attr("stroke-dasharray","3 2");
   s.append("text").attr("class","cap").attr("y",h/2+b+13*k).attr("text-anchor","middle").text(d.n);
   d._w=w/2+b;d._h=h/2+b;});}
@@ -306,7 +306,7 @@ function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries
       k+=n;ring++;}});
   nodes.filter(n=>n.x==null||isNaN(n.x)).forEach((n,i)=>{n.x=n.fx=cx+(i-.5)*140;n.y=n.fy=cy+120;});
   nuevoMapa=false;tick();resaltar();
-  const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-60,y1=Math.max(...ys)+60;
+  const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-90,y1=Math.max(...ys)+95;
   const k=Math.max(.25,Math.min(1,Math.min(W()/(x1-x0),H()/(y1-y0))));
   svg.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,H()/2-k*(y0+y1)/2).scale(k));}
 function tick(){const w=W();if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(100,Math.min(H()-78,d.y));});
@@ -340,7 +340,7 @@ function ficha(d){
   const en=(MAPA_DE[d.id]||[]);
   document.getElementById("anuncio-ficha").textContent="Ficha: "+d.n;document.getElementById("ficha").innerHTML=`<span class="rot">${d.id===mapa.centro?"Centro · ":""}${d.frag?"Fragmento · ":""}${TIPOS[d.t]}</span>
    <h2>${esc(d.n)}</h2>
-   ${d.img?`<img loading="lazy" src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
+   ${d.img?`<img loading="lazy" width="320" height="220" src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}" onerror="this.style.display='none'">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
    <dl>${fila("Referencia",d.ref)}${fila("Autor",d.autor)}${fila("Fecha",d.fecha)}${fila("Fuente",d.fuente)}${fila("Nota",d.nota)}${d.gesto?`<dt>Gesto según Latour</dt><dd>${esc(GESTOS[d.gesto])}${d.gestoNota?`<br><span style="color:var(--tenue)">${esc(d.gestoNota)}</span>`:""}<br><span style="color:var(--tenue);font-size:12px">Lectura provisional.</span></dd>`:""}${fila("Crédito",d.cred)}${(AFLORA[d.id]||[]).length?`<dt>Estrato</dt><dd>${AFLORA[d.id].map(i=>`<span class="chip-est" style="--est:var(--${ESTRATOS[i].id})">${ROM[i]} · ${ESTRATOS[i].nombre}</span>`).join(" ")}</dd>`:""}${(AFLORA[d.id]||[]).length>1?`<dt>Afloramiento</dt><dd>Nachleben: pervive en ${AFLORA[d.id].length} estratos</dd>`:""}${fila("Relaciones",String(GRADO[d.id]||0))}</dl>
    <div><span class="rot">Aparece en ${en.length} ${en.length===1?"montaje":"montajes"}</span><div class="enmapas">${en.map(m=>`<button data-mapa="${m.id}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("")}</div>${SUBPAG[d.id]?`<a class="btn-sub" href="#${SUBPAG[d.id]}" style="display:inline-block;text-decoration:none">Abrir la subpágina de ${esc(d.n)} →</a>`:""}</div>
    <div><span class="rot">Relaciones (${rels.length})</span>
@@ -643,7 +643,7 @@ function pintarRejilla(){
   }
   rj.innerHTML=xs.map(p=>{
     const verOk=p.ver&&/^https?:\/\//i.test(p.ver);
-    return `<article class="pieza">${p.img?`<img loading="lazy" src="${IMG[p.img]}" alt="${esc(altDe(p))}">`:`<div class="ph ficha-der"><span class="fd-aut">${esc(p.autor)}</span><em class="fd-tit">${esc(p.n)}</em><span class="fd-der">${p.pend?TXT_PENDIENTE:(p.libre?"imagen libre por cargar":"© "+esc(p.der||p.autor.replace(/ \(.*\)$/,""))+" · imagen con derechos")}</span>${verOk?`<a class="fd-ver" href="${esc(p.ver)}" target="_blank" rel="noopener noreferrer">ver en ${esc(p.museo||"el museo")} ↗</a>`:""}</div>`}
+    return `<article class="pieza">${p.img?`<img loading="lazy" width="320" height="240" src="${IMG[p.img]}" alt="${esc(altDe(p))}">`:`<div class="ph ficha-der"><span class="fd-aut">${esc(p.autor)}</span><em class="fd-tit">${esc(p.n)}</em><span class="fd-der">${p.pend?TXT_PENDIENTE:(p.libre?"imagen libre por cargar":"© "+esc(p.der||p.autor.replace(/ \(.*\)$/,""))+" · imagen con derechos")}</span>${verOk?`<a class="fd-ver" href="${esc(p.ver)}" target="_blank" rel="noopener noreferrer">ver en ${esc(p.museo||"el museo")} ↗</a>`:""}</div>`}
     <span class="meta">${esc(TIPOS[p.t])} · ${esc(p.fecha)}${p.gesto?" · gesto "+p.gesto:""}</span><h2>${esc(p.n)}</h2><span class="meta">${esc(p.autor)}</span>
     <div class="enmapas">${(MAPA_DE[p.id]||[]).map(m=>`<button data-ver="${m.id}" data-p="${p.id}" aria-label="Abrir ${esc(p.n)} en el montaje ${esc(m.nombre)}">${esc(m.nombre)}</button>`).join("")}</div></article>`;
   }).join("");
@@ -714,7 +714,7 @@ function ponerColorLam(id){document.documentElement.style.setProperty("--lam",CO
 function abrirLamina(id,selId){if(!location.hash.startsWith("#constelacion"))history.pushState(null,"","#constelacion/"+id);ruta(true);cambiarMapa(id,selId);}
 function verPortada(){ponerColorLam(null);document.getElementById("portada-atlas").hidden=false;document.getElementById("area-mapa").hidden=true;document.getElementById("titulo-mapa").innerHTML='Atlas Icono<i class="clash">clash</i>';document.getElementById("ayuda-mapa").textContent="Elige un montaje para entrar. Cada uno reúne obras, conceptos y proyectos relacionados.";}
 const imgUsadas=new Set();document.getElementById("pa-laminas").innerHTML=MAPAS.map(m=>{const im=m.nodos.map(id=>P[id]).find(p=>p&&p.img&&!imgUsadas.has(p.img));if(im)imgUsadas.add(im.img);const frase=(m.desc||"").split(/(?<=\.)\s/)[0];
-  const np=m.nodos.filter(id=>P[id]).length;return `<button data-m="${m.id}" style="--lam:${COLOR_LAM[m.id]}">${im?`<img loading="lazy" src="${IMG[im.img]}" alt="">`:miniConst(m)}<div class="txt-l"><b>${esc(m.nombre)}</b><span>${esc(frase)}</span><em>${np} piezas · ver montaje <span aria-hidden="true">→</span></em></div></button>`;}).join("");
+  const np=m.nodos.filter(id=>P[id]).length;return `<button data-m="${m.id}" style="--lam:${COLOR_LAM[m.id]}">${im?`<img loading="lazy" width="300" height="200" src="${IMG[im.img]}" alt="${esc(altDe(im))}">`:miniConst(m)}<div class="txt-l"><b>${esc(m.nombre)}</b><span>${esc(frase)}</span><em>${np} piezas · ver montaje <span aria-hidden="true">→</span></em></div></button>`;}).join("");
 document.querySelectorAll("#pa-laminas button").forEach(b=>b.addEventListener("click",()=>abrirLamina(b.dataset.m)));
 document.getElementById("b-empezar").addEventListener("click",()=>document.getElementById("pa-laminas").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"start"}));
 document.getElementById("b-volver").addEventListener("click",verPortada);
