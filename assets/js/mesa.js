@@ -16,9 +16,10 @@ const sinTilde=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(
 function pintarLista(){const q=sinTilde(busca.value.trim()),lm=fLam.value;
   const ids=piezas().filter(id=>{const p=P[id];if(lm&&!laminasDe(id).some(m=>m.id===lm))return false;return !q||sinTilde(p.n+" "+(p.autor||"")+" "+(p.fecha||"")).includes(q);})
     .sort((a,b)=>P[a].n.localeCompare(P[b].n,"es"));
-  lista.innerHTML=ids.slice(0,400).map(id=>{const p=P[id],u=img(id);return `<li><button class="m-pieza" data-id="${id}" title="Arrastra a la mesa o haz clic para añadir">${u?`<img src="${u}" alt="" loading="lazy">`:`<span class="m-ph${p.t==="termino"?" term":""}"></span>`}<span class="m-txt"><b>${esc(p.n)}</b><em>${esc([p.autor,p.fecha].filter(Boolean).join(" · ")||TIPOS[p.t]||"")}</em></span></button></li>`;}).join("")
-    +(ids.length>400?`<li class="m-mas">${ids.length-400} más: afina la búsqueda</li>`:"");
-  document.getElementById("mesa-cuenta").textContent=ids.length+" piezas";}
+  lista.innerHTML=ids.length?(ids.slice(0,400).map(id=>{const p=P[id],u=img(id);return `<li><button class="m-pieza" data-id="${esc(id)}" title="Arrastra a la mesa o haz clic para añadir">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:`<span class="m-ph${p.t==="termino"?" term":""}"></span>`}<span class="m-txt"><b>${esc(p.n)}</b><em>${esc([p.autor,p.fecha].filter(Boolean).join(" · ")||TIPOS[p.t]||"")}</em></span></button></li>`;}).join("")
+    +(ids.length>400?`<li class="m-mas">${ids.length-400} más: afina la búsqueda</li>`:"")):`<li class="m-mas">No hay piezas que coincidan con tu búsqueda. <button type="button" class="btn-mesa" id="mesa-limpiar" style="margin-top:6px">Limpiar filtros</button></li>`;
+  const bl=document.getElementById("mesa-limpiar");if(bl)bl.addEventListener("click",()=>{busca.value="";fLam.value="";pintarLista();});
+  document.getElementById("mesa-cuenta").textContent=ids.length+" "+(ids.length===1?"pieza":"piezas");}
 busca.addEventListener("input",pintarLista);fLam.addEventListener("change",pintarLista);
 /* arrastre desde la lista (puntero: sirve con ratón y con el dedo) */
 lista.addEventListener("pointerdown",e=>{const b=e.target.closest(".m-pieza");if(!b||e.button>0)return;const id=b.dataset.id;let fantasma=null;const x0=e.clientX,y0=e.clientY;
@@ -32,16 +33,19 @@ lista.addEventListener("pointerdown",e=>{const b=e.target.closest(".m-pieza");if
 lista.addEventListener("click",e=>{if(e.detail!==0)return;const b=e.target.closest(".m-pieza");if(b)añadir(b.dataset.id);});
 function dentro(ev){const r=tablero.getBoundingClientRect();return ev.clientX>r.left&&ev.clientX<r.right&&ev.clientY>r.top&&ev.clientY<r.bottom;}
 /* ---------- mesa ---------- */
-function añadir(id,x,y){if(x==null){const k=M.cartas.length;x=40+(k%5)*170+tablero.scrollLeft;y=40+Math.floor(k/5)*150%600+tablero.scrollTop;}
+function añadir(id,x,y){if(M.cartas.some(c=>c.id===id)){aviso("Esa pieza ya está en la mesa.");return;}
+  if(x==null){const k=M.cartas.length,cw=Math.max(1,Math.floor((tablero.clientWidth-32)/162)),pad=cw===1?16:40;x=pad+(k%cw)*162+tablero.scrollLeft;y=24+Math.floor(k/cw)*150%600+tablero.scrollTop;}
   M.cartas.push({k:"c"+(nId++),id,x:Math.max(0,Math.round(x)),y:Math.max(0,Math.round(y))});guardar();pintar();}
 function carta(k){return M.cartas.find(c=>c.k===k);}
 function pintar(){
   capa.innerHTML=M.cartas.map(c=>{const p=P[c.id]||{n:c.id},u=img(c.id);return `<div class="m-carta${unirDesde===c.k?" uniendo":""}${p.t==="termino"?" term":""}" data-k="${c.k}" style="left:${c.x}px;top:${c.y}px" tabindex="0" aria-label="${esc(p.n)}">
-    ${u?`<img src="${u}" alt="" draggable="false">`:`<div class="m-ph"></div>`}<span class="m-nom">${esc(p.n)}</span>
+    ${u?`<img src="${esc(u)}" alt="" draggable="false">`:`<div class="m-ph">${p.t!=="termino"?"<span>Pendiente de permiso</span>":""}</div>`}<span class="m-nom">${esc(p.n)}</span>
     <button class="m-unir" data-unir="${c.k}" title="Unir con otra pieza: haz clic aquí y luego en la otra pieza, o arrastra desde aquí" aria-label="Unir ${esc(p.n)} con otra pieza">+</button>
     <button class="m-quitar" data-quitar="${c.k}" title="Quitar de la mesa" aria-label="Quitar ${esc(p.n)} de la mesa">×</button></div>`;}).join("");
   vacio.hidden=M.cartas.length>0;lineas();
-  estado.textContent=M.cartas.length?`${M.cartas.length} piezas · ${M.rels.length} relaciones`:"";}
+  const np=M.cartas.length,nr=M.rels.length;
+  estado.textContent=np?`${np} ${np===1?"pieza":"piezas"} · ${nr} ${nr===1?"relación":"relaciones"}`:"";
+  ["mesa-png","mesa-json","mesa-vaciar"].forEach(id=>{const b=document.getElementById(id);if(b)b.disabled=!np;});}
 function centro(c){const el=capa.querySelector(`[data-k="${c.k}"]`);const w=el?el.offsetWidth:140,h=el?el.offsetHeight:110;return [c.x+w/2,c.y+h/2];}
 function lineas(){let W=900,H=560;M.cartas.forEach(c=>{W=Math.max(W,c.x+260);H=Math.max(H,c.y+220);});svg.setAttribute("width",W);svg.setAttribute("height",H);capa.style.width=W+"px";capa.style.height=H+"px";
   svg.innerHTML='<defs>'+Object.entries(REL).map(([t,r])=>`<marker id="mf-${t}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0L10,5L0,10z" style="fill:${r.c}"/></marker>`).join("")+'</defs>'
@@ -65,7 +69,7 @@ capa.addEventListener("click",e=>{const q=e.target.closest(".m-quitar");if(!q)re
 capa.addEventListener("keydown",e=>{const el=e.target.closest(".m-carta");if(!el||e.target!==el)return;const c=carta(el.dataset.k);const d=e.shiftKey?40:10;
   const mv={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]}[e.key];if(mv){e.preventDefault();c.x=Math.max(0,c.x+mv[0]);c.y=Math.max(0,c.y+mv[1]);el.style.left=c.x+"px";el.style.top=c.y+"px";lineas();guardar();}
   if(e.key==="Enter"){unirDesde&&unirDesde!==c.k?unir(unirDesde,c.k):(unirDesde=c.k,pintar());}});
-function unir(a,b){unirDesde=null;if(!M.rels.some(l=>(l.de===a&&l.a===b))){M.rels.push({de:a,a:b,tipo:"constelacion",nota:""});relSel=M.rels.length-1;}guardar();pintar();abrirRel(relSel);}
+function unir(a,b){unirDesde=null;if(!a||!b||a===b){pintar();return;}if(!M.rels.some(l=>(l.de===a&&l.a===b))){M.rels.push({de:a,a:b,tipo:"constelacion",nota:""});relSel=M.rels.length-1;}guardar();pintar();abrirRel(relSel);}
 svg.addEventListener("click",e=>{const g=e.target.closest(".m-rel");if(!g)return;abrirRel(+g.dataset.i);});
 function abrirRel(i){relSel=i;const l=M.rels[i];if(!l){edit.hidden=true;return;}const a=P[carta(l.de).id],b=P[carta(l.a).id];
   edit.hidden=false;edit.innerHTML=`<span class="rot">Relación</span><h3>${esc(a.n)} → ${esc(b.n)}</h3>
@@ -96,11 +100,11 @@ document.getElementById("mesa-json").addEventListener("click",()=>{const out={fo
   cartas:M.cartas.map(c=>({k:c.k,id:c.id,nombre:P[c.id].n,x:c.x,y:c.y})),rels:M.rels.filter(l=>carta(l.de)&&carta(l.a)).map(l=>({de:l.de,a:l.a,desde:P[carta(l.de).id].n,hacia:P[carta(l.a).id].n,tipo:l.tipo,nota:l.nota}))};
   bajar(slug()+".json",new Blob([JSON.stringify(out,null,2)],{type:"application/json"}));});
 const fi=document.getElementById("mesa-archivo");document.getElementById("mesa-abrir").addEventListener("click",()=>fi.click());
-fi.addEventListener("change",()=>{const f=fi.files[0];if(!f)return;f.text().then(t=>{let ok=false;try{ok=cargar(JSON.parse(t));}catch(e){}if(ok)guardar();aviso(ok?"Montaje abierto.":"Ese archivo no es un montaje de la mesa.");fi.value="";});});
+fi.addEventListener("change",()=>{const f=fi.files[0];if(!f)return;if(f.size>5*1024*1024){aviso("El archivo supera el límite de 5 MB.");fi.value="";return;}f.text().then(t=>{let ok=false;try{ok=cargar(JSON.parse(t));}catch(e){}if(ok)guardar();aviso(ok?"Montaje abierto.":"Ese archivo no es un montaje de la mesa.");fi.value="";});});
 function aviso(t){estado.textContent=t;setTimeout(()=>pintar(),2600);}
-const bv=document.getElementById("mesa-vaciar");let armado=false;
-bv.addEventListener("click",()=>{if(!M.cartas.length)return;if(!armado){armado=true;bv.textContent="¿Vaciar? Clic otra vez";setTimeout(()=>{armado=false;bv.textContent="Vaciar mesa";},3000);return;}
-  armado=false;bv.textContent="Vaciar mesa";M={titulo:"",cartas:[],rels:[]};titulo.value="";edit.hidden=true;guardar();pintar();});
+const bv=document.getElementById("mesa-vaciar");let armado=false,tArm=null;
+bv.addEventListener("click",()=>{if(!M.cartas.length)return;if(!armado){armado=true;bv.textContent="¿Vaciar? Clic otra vez";clearTimeout(tArm);tArm=setTimeout(()=>{armado=false;bv.textContent="Vaciar mesa";},6000);return;}
+  clearTimeout(tArm);armado=false;bv.textContent="Vaciar mesa";M={titulo:"",cartas:[],rels:[]};titulo.value="";relSel=null;unirDesde=null;edit.innerHTML="";edit.hidden=true;guardar();pintar();});
 document.getElementById("mesa-png").addEventListener("click",()=>{if(!M.cartas.length){aviso("La mesa está vacía.");return;}
   dibujarLamina({titulo:M.titulo||"Montaje",sub:"mesa de montaje",cartas:M.cartas.map(c=>({k:c.k,id:c.id,x:c.x,y:c.y})),rels:M.rels.map(l=>({de:l.de,a:l.a,tipo:l.tipo,nota:l.nota}))},slug());});
 pintarLista();pintar();

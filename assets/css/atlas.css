@@ -118,8 +118,8 @@ button[aria-pressed="true"]{background:var(--texto);color:var(--tela)}
 @media (max-width:900px){.cons{grid-template-columns:minmax(0,1fr)}}
 .lienzo{background:var(--hoja);border:1px solid var(--linea);position:relative;min-height:600px;overflow:hidden}
 .lienzo svg.plano{display:block;width:100%;height:600px}
-.ctrl{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:3;max-width:calc(100% - 200px)}
-.ley{position:absolute;right:12px;bottom:12px;display:grid;gap:4px;font-family:var(--mono);font-size:10.5px;color:var(--tenue);background:var(--hoja);padding:8px 10px;border:1px solid var(--linea);z-index:3}
+.ctrl{position:absolute;left:12px;top:12px;display:flex;flex-wrap:wrap;gap:6px;z-index:3;max-width:calc(100% - 70px)}
+.ley{position:absolute;right:12px;bottom:12px;display:grid;gap:4px;font-family:var(--mono);font-size:10.5px;color:var(--tenue);background:rgba(247,245,240,.94);padding:8px 10px;border:1px solid var(--linea);z-index:3;max-width:calc(100% - 24px)}
 .ley svg{width:46px;height:10px;vertical-align:middle;margin-right:6px}
 .ficha{background:var(--hoja);border:1px solid var(--linea);padding:18px;display:grid;gap:12px;align-content:start;min-width:0}
 .ficha h2{font-size:28px;line-height:1.1}
@@ -685,9 +685,9 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .busca-img input{font:inherit;font-size:14px;padding:7px 10px;border:1px solid var(--linea);background:var(--hoja);color:var(--texto);width:min(340px,100%)}
 .busca-img input:focus{outline:2px solid var(--texto);outline-offset:1px}
 
-/* celular: menú de hamburguesa y ficha como bottom sheet (2026-12-04) */
+/* celular y tablet vertical: menú de hamburguesa y ficha como bottom sheet (2026-12-05) */
 .sec-actual,.b-menu,.velo-menu{display:none}
-@media (max-width:760px){
+@media (max-width:1024px){
   .barra .wrap{flex-wrap:nowrap;gap:12px;padding-block:8px}
   .barra .marca{flex:none}
   .sec-actual{display:block;margin-left:auto;min-width:0;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -731,7 +731,7 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .firma-autor a{font-family:var(--mono);font-size:12px;margin-top:4px}
 
 /* menú legible y entradas de color, como la portada de elverchaparro.com (2026-12-04) */
-@media (min-width:761px){
+@media (min-width:1025px){
   .barra .wrap{flex-wrap:nowrap;gap:28px;padding-block:14px}
   .marca .logo{font-size:23px}
   .tabs{flex-wrap:nowrap;align-items:center;gap:2px}
@@ -739,10 +739,6 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
   .tabs a:hover{box-shadow:inset 0 -2px 0 var(--linea)}
   .tabs a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--bermellon)!important}
   .tabs a[href="#mapa-sitio"]{margin-left:auto;font-size:13px;font-weight:400;color:var(--tenue)}
-}
-@media (min-width:761px) and (max-width:1100px){
-  .tabs a{font-size:14px;padding:8px 7px}
-  .barra .wrap{gap:16px}
 }
 .entradas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:30px 0 10px}
 .entrada{display:flex;flex-direction:column;gap:8px;min-height:220px;padding:24px 22px 20px;text-decoration:none;color:#f4f2ed;background:#1e1f22;transition:transform .15s ease}
@@ -759,3 +755,23 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:520px){.entradas{grid-template-columns:1fr;gap:8px}.entrada{min-height:0;padding:16px 18px;gap:5px}.entrada b{font-size:25px}.e-txt{font-size:14px}.e-ir{margin-top:4px}}
 /* párrafo de presentación más pequeño (Elver, 2026-12-04) */
 .wp .lead{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:42em}
+
+/* Bloque 1 UX/tablets/móvil (2026-12-05) */
+.vista{scroll-margin-top:84px}
+.cons.modo-pila .ficha{top:54px;max-height:calc(100% - 54px)}
+@media (max-width:920px){
+  .mesa{grid-template-columns:1fr}
+  .mesa-archivo{position:static;max-height:none}
+  #mesa-lista{max-height:200px}
+  .mesa-tablero{height:480px}
+}
+@media (max-width:1180px),(pointer:coarse){
+  .ctrl button,.btn-mesa,.filtros button,.mesa-rel button,.m-acc button{min-height:44px;padding:8px 12px;display:inline-flex;align-items:center;justify-content:center}
+  .busca-img input,.mesa-archivo input,.mesa-archivo select,.mesa-barra input[type=text]{font-size:16px;min-height:44px}
+  .m-unir,.m-quitar{width:34px;height:34px;border-radius:17px;font-size:16px}
+  .m-quitar{opacity:1}
+}
+@media (max-width:760px){
+  .k-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+  .tabla-creditos,.wp table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
+}

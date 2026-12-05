@@ -204,7 +204,7 @@ const AFLORA={};ESTRATOS.forEach((e,i)=>e.nodos.forEach(id=>(AFLORA[id]=AFLORA[i
 const MAPA_DE={};MAPAS.forEach(m=>m.nodos.forEach(id=>(MAPA_DE[id]=MAPA_DE[id]||[]).push(m)));
 const GESTOS={A:"A · contra todas las imágenes",B:"B · contra congelar, no contra las imágenes",C:"C · contra las imágenes del adversario",D:"D · rompe sin saberlo, por cuidar",E:"E · se burla de unos y otros"};
 const TIPOS={termino:"Concepto",obra:"Obra",proyecto:"Exposición o proyecto"};
-const esc=t=>String(t??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc=t=>String(t??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 /* ---------- formas de nodo (compartidas) ---------- */
 function forma(sel,escala=1,tieneFrag=new Set()){
@@ -309,7 +309,7 @@ function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries
   const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-60,y1=Math.max(...ys)+60;
   const k=Math.max(.25,Math.min(1,Math.min(W()/(x1-x0),H()/(y1-y0))));
   svg.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,H()/2-k*(y0+y1)/2).scale(k));}
-function tick(){const w=W();if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(80,Math.min(H()-50,d.y));});
+function tick(){const w=W();if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(100,Math.min(H()-78,d.y));});
   linkSel.attr("d",lineaFoto);
   nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);}
 function resaltar(){if(!nodeSel)return;const v=new Set([sel]);visibles().links.forEach(l=>{const a=idDe(l.source),b=idDe(l.target);if(a===sel)v.add(b);if(b===sel)v.add(a);});
@@ -629,9 +629,24 @@ const piezas=Object.values(P).filter(p=>p.t!=="termino"&&!p.frag&&!p.propio);
 function pintarRejilla(){
   let xs=piezas.filter(p=>fTipo==="Todas"||(fTipo==="Obras"&&p.t==="obra"&&!p.propio)||(fTipo==="Exposiciones y proyectos"&&p.t==="proyecto"&&!p.propio)||(fTipo==="Archivo propio"&&p.propio)).filter(p=>fGesto==="Todos"||p.gesto===fGesto);
   {const st=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const bi=document.getElementById("b-img");const q=bi?st(bi.value.trim()):"";if(q)xs=xs.filter(p=>st(p.n+" "+p.autor+" "+p.fecha).includes(q));xs=xs.map((p,i)=>[p,i]).sort((a,b)=>(!!b[0].img-!!a[0].img)||a[1]-b[1]).map(x=>x[0]);}
-  document.getElementById("rejilla").innerHTML=xs.map(p=>`<article class="pieza">${p.img?`<img loading="lazy" src="${IMG[p.img]}" alt="${esc(altDe(p))}">`:`<div class="ph ficha-der"><span class="fd-aut">${esc(p.autor)}</span><em class="fd-tit">${esc(p.n)}</em><span class="fd-der">${p.pend?TXT_PENDIENTE:(p.libre?"imagen libre por cargar":"© "+esc(p.der||p.autor.replace(/ \(.*\)$/,""))+" · imagen con derechos")}</span>${p.ver?`<a class="fd-ver" href="${p.ver}" target="_blank" rel="noopener">ver en ${esc(p.museo||"el museo")} ↗</a>`:""}</div>`}
+  const rj=document.getElementById("rejilla");
+  if(!xs.length){
+    rj.innerHTML='<div class="aviso-carga" role="status"><p>No hay piezas que coincidan con los filtros o la búsqueda.</p><button type="button" id="img-limpiar">Limpiar filtros</button></div>';
+    document.getElementById("img-limpiar").addEventListener("click",()=>{
+      fTipo="Todas";fGesto="Todos";
+      const bi=document.getElementById("b-img");if(bi)bi.value="";
+      document.querySelectorAll("#f-tipo button").forEach(b=>b.setAttribute("aria-pressed",b.textContent==="Todas"));
+      document.querySelectorAll("#f-gesto button").forEach(b=>b.setAttribute("aria-pressed",b.textContent==="Todos"));
+      pintarRejilla();
+    });
+    return;
+  }
+  rj.innerHTML=xs.map(p=>{
+    const verOk=p.ver&&/^https?:\/\//i.test(p.ver);
+    return `<article class="pieza">${p.img?`<img loading="lazy" src="${IMG[p.img]}" alt="${esc(altDe(p))}">`:`<div class="ph ficha-der"><span class="fd-aut">${esc(p.autor)}</span><em class="fd-tit">${esc(p.n)}</em><span class="fd-der">${p.pend?TXT_PENDIENTE:(p.libre?"imagen libre por cargar":"© "+esc(p.der||p.autor.replace(/ \(.*\)$/,""))+" · imagen con derechos")}</span>${verOk?`<a class="fd-ver" href="${esc(p.ver)}" target="_blank" rel="noopener noreferrer">ver en ${esc(p.museo||"el museo")} ↗</a>`:""}</div>`}
     <span class="meta">${esc(TIPOS[p.t])} · ${esc(p.fecha)}${p.gesto?" · gesto "+p.gesto:""}</span><h2>${esc(p.n)}</h2><span class="meta">${esc(p.autor)}</span>
-    <div class="enmapas">${(MAPA_DE[p.id]||[]).map(m=>`<button data-ver="${m.id}" data-p="${p.id}" aria-label="Abrir ${esc(p.n)} en el montaje ${esc(m.nombre)}">${esc(m.nombre)}</button>`).join("")}</div></article>`).join("");
+    <div class="enmapas">${(MAPA_DE[p.id]||[]).map(m=>`<button data-ver="${m.id}" data-p="${p.id}" aria-label="Abrir ${esc(p.n)} en el montaje ${esc(m.nombre)}">${esc(m.nombre)}</button>`).join("")}</div></article>`;
+  }).join("");
   document.querySelectorAll("#rejilla [data-ver]").forEach(b=>b.addEventListener("click",()=>{location.hash="#constelacion";setTimeout(()=>cambiarMapa(b.dataset.ver,b.dataset.p),30);}));
 }
 (function(){const c=document.getElementById("f-tipo");["Todas","Obras","Exposiciones y proyectos"].forEach(v=>{const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",v===fTipo);b.addEventListener("click",()=>{fTipo=v;c.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===v));pintarRejilla();});c.appendChild(b);});
@@ -647,9 +662,9 @@ function chips(id,vals,get,set){const c=document.getElementById(id);["Todas",...
 function pintarReg(){
   const xs=REG.filter(x=>(fLin==="Todas"||x.linea===fLin)&&(fGen==="Todas"||x.genealogia===fGen)&&(fReg==="Todas"||regiones(x).includes(fReg))).sort((a,b)=>(a.año||0)-(b.año||0));
   document.getElementById("cuenta").textContent=xs.length+" de "+REG.length+" registros";
-  document.getElementById("lista").innerHTML=xs.map(x=>{const link=x.doi?"https://doi.org/"+x.doi:x.url;
+  document.getElementById("lista").innerHTML=xs.map(x=>{const rawLink=x.doi?"https://doi.org/"+x.doi:x.url;const link=rawLink&&/^https?:\/\//i.test(rawLink)?rawLink:"";
     return `<article class="reg"><span class="meta">${esc(x.año)} · ${esc(x.pais_region)} · ${esc(x.genealogia)}${fLin==="Todas"&&x.linea?" · "+esc(x.linea.replace(" (Rancière)","")):""}</span>
-    <h3>${link?`<a href="${esc(link)}" target="_blank" rel="noopener">${esc(x.titulo)}</a>`:esc(x.titulo)}</h3>
+    <h3>${link?`<a href="${esc(link)}" target="_blank" rel="noopener noreferrer">${esc(x.titulo)}</a>`:esc(x.titulo)}</h3>
     <span class="aut">${esc((x.autores||[]).join("; "))}${x.publicado_en?" · "+esc(x.publicado_en):""}</span>
     <p>${esc(x.resumen_propio)}</p><span class="meta">${esc(x.enfoque)}</span></article>`;}).join("");
 }
