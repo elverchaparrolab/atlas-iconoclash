@@ -181,11 +181,11 @@ const CRUCES=[
 ];
 const ROM=["I","II","III","IV","V"];
 const ESTRATOS=[
- {id:"e0",nombre:"siglos XVII-XVIII",nodos:["nepomuceno","lengua","orbis","mirada"]},
- {id:"e1",nombre:"1845-1959",nodos:["malevich","mn47","mn79","ominoso","pathos","montaje","iconoclasia","bellmer","fx","warburgM","nachleben","silencio","corbata","lengua"]},
+ {id:"e0",nombre:"hasta siglo XVIII",nodos:["abraham","pieta","nepomuceno","lengua","orbis","mirada"]},
+ {id:"e1",nombre:"1845-1959",nodos:["malevich","mn5","mn6","mn7","mn40","mn41","mn41a","mn42","mn46","mn47","mn57","mn77","mn78","mn79","ominoso","pathos","montaje","iconoclasia","bellmer","fx","warburgM","nachleben","silencio","corbata","lengua"]},
  {id:"e2",nombre:"1960-1989",nodos:["grotesco","richter","bourgeois","abyecto","atlasgroup","violencia","sintoma","lengua"]},
- {id:"e3",nombre:"1990-1999",nodos:["espectro","sudario","nonaora","archivo","sherman","kiki","salcedo","renno","kelley","abjectart","munoz","mueck","fx"]},
- {id:"e4",nombre:"2000-hoy",nodos:["vcontagions","bamiyan","cuerpo","ausencia","iconoclashT","iconoclash","margolles","piccinini","monstruoso","atlasdh","abyecta","manos","kelley","richter","lengua","caudillo","cerca","hannibal","espectaculo","uruena"]}];
+ {id:"e3",nombre:"1990-1999",nodos:["espectro","sudario","nonaora","factiche","archivo","sherman","kiki","salcedo","renno","kelley","abjectart","munoz","mueck","fx"]},
+ {id:"e4",nombre:"2000-hoy",nodos:["vcontagions","bamiyan","cuerpo","ausencia","iconoclashT","iconoclash","cascada","margolles","piccinini","monstruoso","atlasdh","abyecta","manos","kelley","richter","lengua","caudillo","cerca","hannibal","espectaculo","uruena"]}];
 /* piezas de archivo propio: ocultas por ahora */
 const OCULTOS=new Set(Object.keys(P).filter(k=>P[k].propio));
 MAPAS.forEach(m=>{m.nodos=m.nodos.filter(id=>!OCULTOS.has(id));m.enlaces=m.enlaces.filter(l=>!OCULTOS.has(l.source)&&!OCULTOS.has(l.target));});
