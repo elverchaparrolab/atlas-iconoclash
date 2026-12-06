@@ -732,10 +732,10 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 
 /* menú legible y entradas de color, como la portada de elverchaparro.com (2026-12-04) */
 @media (min-width:1025px){
-  .barra .wrap{flex-wrap:nowrap;gap:28px;padding-block:14px}
-  .marca .logo{font-size:23px}
-  .tabs{flex-wrap:nowrap;align-items:center;gap:2px}
-  .tabs a{font-family:var(--cuerpo);font-size:15px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--texto);padding:8px 11px;border:0;white-space:nowrap}
+  .barra .wrap{flex-wrap:nowrap;gap:18px;padding-block:14px}
+  .marca .logo{font-size:22px}
+  .tabs{flex-wrap:wrap;align-items:center;gap:2px;min-width:0}
+  .tabs a{font-family:var(--cuerpo);font-size:14.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--texto);padding:8px 8px;border:0;white-space:nowrap}
   .tabs a:hover{box-shadow:inset 0 -2px 0 var(--linea)}
   .tabs a[aria-current="page"]{box-shadow:inset 0 -2px 0 var(--bermellon)!important}
   .tabs a[href="#mapa-sitio"]{margin-left:auto;font-size:13px;font-weight:400;color:var(--tenue)}
