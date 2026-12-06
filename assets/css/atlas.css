@@ -775,3 +775,6 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
   .k-scroll{overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
   .tabla-creditos,.wp table{display:block;overflow-x:auto;max-width:100%;-webkit-overflow-scrolling:touch}
 }
+
+/* Tap targets >=44px en tablet y móvil */
+@media (max-width:1024px){.tabs a,.firma-autor a,.entradas-mas a,.pie a{min-height:44px;display:inline-flex;align-items:center}}
