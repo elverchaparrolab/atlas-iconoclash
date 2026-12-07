@@ -865,32 +865,40 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .tax-mosaico-btns{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .tax-mosaico-btns button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--mono);font-size:10px;letter-spacing:.06em;padding:7px 8px;border-radius:3px;background:transparent;color:var(--tax-fg);border:1px solid var(--tax-card-borde);transition:border-color .15s ease,background .15s ease}
 .tax-mosaico-btns button:hover{background:var(--tax-fg);color:var(--tax-bg);border-color:var(--tax-fg)}
-.tax-modal{position:absolute;inset:0;z-index:20;background:rgba(16,17,22,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;flex-direction:column;padding:18px;color:#f1efe9}
+@keyframes tax-espectro{from{opacity:0;filter:blur(6px);transform:translateY(6px) scale(.98)}to{opacity:1;filter:blur(0);transform:none}}
+.tax-mosaico-inline{margin-top:12px;padding-top:12px;border-top:1px solid var(--tax-card-borde);animation:tax-espectro .48s cubic-bezier(.22,1,.36,1)}
+.tax-mosaico-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.tax-mosaico-head span{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tax-tenue)}
+.tax-mosaico-head button{font-family:var(--mono);font-size:10px;padding:3px 8px;border:1px solid var(--tax-card-borde);border-radius:3px;background:transparent;color:var(--tax-tenue)}
+.tax-mosaico-head button:hover{color:var(--tax-fg);border-color:var(--tax-fg)}
+.tax-mosaico-btns button[aria-pressed="true"]{background:var(--tax-fg);color:var(--tax-bg);border-color:var(--tax-fg)}
+.tax-modal{position:absolute;inset:0;z-index:20;background:var(--tax-card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);display:flex;flex-direction:column;padding:18px;color:var(--tax-fg);animation:tax-espectro .42s cubic-bezier(.22,1,.36,1)}
 .tax-modal[hidden]{display:none}
 .tax-modal-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
-.tax-modal-top h3{font-family:var(--display);font-size:24px;color:#fff;margin:0}
+.tax-modal-top h3{font-family:var(--display);font-size:24px;color:var(--tax-fg);margin:0}
 .tax-modal-acc{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.tax-modal-acc button{background:transparent;color:#f1efe9;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:5px 11px;font-size:10.5px}
-.tax-modal-acc button[aria-pressed="true"]{background:#fff;color:#101116;border-color:#fff}
+.tax-modal-acc button{background:transparent;color:var(--tax-fg);border:1px solid var(--tax-card-borde);border-radius:3px;padding:5px 11px;font-size:10.5px}
+.tax-modal-acc button[aria-pressed="true"]{background:var(--tax-fg);color:var(--tax-bg);border-color:var(--tax-fg)}
 .tax-modal-cuerpo{flex:1;overflow:auto;display:flex;align-items:center;justify-content:center}
-.tax-modal-cuerpo img.tax-zoom-full{width:auto;height:68vh;max-width:94%;max-height:80vh;object-fit:contain;border-radius:4px;box-shadow:0 12px 40px rgba(0,0,0,.5)}
-.tax-panel-grid{display:grid;gap:12px;margin:auto;padding:16px}
-.tax-panel-grid[data-disp="vertical"]{grid-template-columns:repeat(1,minmax(160px,240px));justify-content:center}
-.tax-panel-grid[data-disp="cuadrado"]{grid-template-columns:repeat(auto-fit,minmax(150px,190px));max-width:640px;width:100%;justify-content:center}
-.tax-panel-grid[data-disp="horizontal"]{grid-auto-flow:column;grid-auto-columns:minmax(165px,210px);overflow-x:auto;max-width:100%;align-items:start}
-.tax-panel-item{background:rgba(255,255,255,.05);border-radius:4px;overflow:hidden;display:grid}
-.tax-panel-item img{width:100%;height:170px;object-fit:cover;display:block}
-.tax-panel-item .tax-panel-ph{height:170px;display:flex;align-items:center;justify-content:center;padding:12px;text-align:center;font-family:var(--display);font-size:18px;color:#d6d3cb;background:rgba(255,255,255,.04)}
-.tax-panel-item figcaption{padding:7px 9px;font-size:11px;line-height:1.3;color:#d6d3cb}
-.tax-panel-item figcaption small{display:block;font-family:var(--mono);font-size:9.5px;color:#9d9b95;margin-top:2px}
-.tax-form{width:min(520px,100%);margin:auto;display:grid;gap:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.16);border-radius:10px;padding:18px}
+.tax-modal-cuerpo img.tax-zoom-full{width:auto;height:68vh;max-width:94%;max-height:80vh;object-fit:contain;border-radius:4px;box-shadow:0 12px 36px rgba(0,0,0,.18)}
+.tax-panel-grid{display:grid;gap:8px;width:100%}
+.tax-panel-grid[data-disp="vertical"]{grid-template-columns:1fr}
+.tax-panel-grid[data-disp="cuadrado"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tax-panel-grid[data-disp="horizontal"]{grid-auto-flow:column;grid-auto-columns:minmax(130px,155px);overflow-x:auto;padding-bottom:6px;align-items:start}
+.tax-panel-item{background:rgba(128,124,114,.08);border:1px solid var(--tax-card-borde);border-radius:4px;overflow:hidden;display:grid;margin:0;transition:opacity .3s ease,transform .3s ease}
+.tax-panel-item img{width:100%;height:112px;object-fit:cover;display:block}
+.tax-panel-grid[data-disp="vertical"] .tax-panel-item img{height:150px}
+.tax-panel-item .tax-panel-ph{height:96px;display:flex;align-items:center;justify-content:center;padding:10px;text-align:center;font-family:var(--display);font-size:15px;color:var(--tax-fg);background:rgba(128,124,114,.06)}
+.tax-panel-item figcaption{padding:6px 8px;font-size:11px;line-height:1.25;color:var(--tax-fg)}
+.tax-panel-item figcaption small{display:block;font-family:var(--mono);font-size:9px;color:var(--tax-tenue);margin-top:2px}
+.tax-form{width:min(520px,100%);margin:auto;display:grid;gap:12px;background:var(--tax-card);border:1px solid var(--tax-card-borde);border-radius:8px;padding:18px}
 .tax-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tax-form label{display:grid;gap:4px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#b4b7c0}
-.tax-form input,.tax-form select,.tax-form textarea{width:100%;box-sizing:border-box;background:#181a22;color:#f1efe9;border:1px solid rgba(255,255,255,.22);border-radius:6px;padding:8px 10px;font-family:var(--cuerpo);font-size:13px}
+.tax-form label{display:grid;gap:4px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--tax-tenue)}
+.tax-form input,.tax-form select,.tax-form textarea{width:100%;box-sizing:border-box;background:var(--tax-nodo-bg);color:var(--tax-fg);border:1px solid var(--tax-card-borde);border-radius:4px;padding:8px 10px;font-family:var(--cuerpo);font-size:13px}
 .tax-form textarea{min-height:66px;resize:vertical}
 .tax-form-acc{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
-.tax-form-acc button{border-radius:999px;padding:7px 14px;font-size:11px}
-.tax-form-acc .tax-btn-ok{background:#fff;color:#101116;border-color:#fff;font-weight:500}
+.tax-form-acc button{border-radius:3px;padding:7px 14px;font-size:11px;color:var(--tax-fg);border:1px solid var(--tax-card-borde);background:transparent}
+.tax-form-acc .tax-btn-ok{background:var(--tax-fg);color:var(--tax-bg);border-color:var(--tax-fg);font-weight:500}
 @media (max-width:600px){.tax-form-grid{grid-template-columns:1fr}}
 .tax-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .tax-acciones a{font-family:var(--mono);font-size:11px;color:var(--tax-fg)}
