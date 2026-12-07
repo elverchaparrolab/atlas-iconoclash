@@ -97,6 +97,161 @@
     let linksData = [];
     let linkSel = null;
     let nodoSelDOM = null;
+    let gRel = null;
+    let relSel = null;
+    let relLblSel = null;
+    let verRelaciones = true;
+
+    // Paneles: cada rama marcada como ejemplo es un panel numerado (1, 2, 3…).
+    // Las relaciones entre paneles vienen en datosRaw.relaciones [{a, b, concepto, nota}].
+    function panelesLista() {
+      if (!cfg.paneles || !datosRaw) return [];
+      return (datosRaw.datos.children || []).filter(c => c.ejemplo)
+        .map((c, i) => ({ id: c.id, num: i + 1, titulo: c.panel || c.nombre }));
+    }
+    function numPanel(id) { const p = panelesLista().find(x => x.id === id); return p ? p.num : ""; }
+    function panelDe(n) { const a = n ? n.ancestors().find(x => x.depth === 1) : null; return a && a.data.ejemplo ? a.data.id : null; }
+
+    function actualizarPaneles(nodoSel) {
+      const host = el("paneles");
+      if (!host || !cfg.paneles) return;
+      const lista = panelesLista(), pf = panelDe(nodoSel);
+      const firma = lista.map(p => p.id).join() + "|" + pf + "|" + (datosRaw.relaciones || []).length;
+      if (host.dataset.firma === firma) return;
+      host.dataset.firma = firma;
+      const tit = id => { const p = lista.find(x => x.id === id); return p ? `${p.num} · ${p.titulo}` : id; };
+      const rels = pf ? (datosRaw.relaciones || []).filter(r => r.a === pf || r.b === pf) : [];
+      host.innerHTML = `
+        <div class="ico-pan-lista" role="group" aria-label="Paneles">
+          <span class="g-rot">Paneles</span>
+          ${lista.map(p => `<button type="button" class="ico-pan" data-panel-id="${esc(p.id)}" aria-pressed="${p.id === pf}"><b>${p.num}</b> ${esc(p.titulo)}</button>`).join("")}
+          <button type="button" class="ico-pan ico-pan-nuevo" data-nuevo-panel>+ Nuevo panel</button>
+        </div>
+        ${pf
+          ? (rels.length
+            ? `<ul class="ico-pan-rel" aria-label="Relaciones del panel ${numPanel(pf)}">${rels.map(r => {
+                const otro = r.a === pf ? r.b : r.a;
+                return `<li><span class="ico-pan-con">${esc(r.concepto)}</span> con <button type="button" data-panel-id="${esc(otro)}">${esc(tit(otro))}</button>${r.nota ? `<span class="ico-pan-nota">${esc(r.nota)}</span>` : ""}</li>`;
+              }).join("")}</ul>`
+            : `<p class="ico-pan-ayuda">Este panel todavía no tiene relaciones con otros.</p>`)
+          : `<p class="ico-pan-ayuda">Elige un panel para ver su recorrido por los tres niveles y sus relaciones con los demás. Las líneas punteadas del mapa unen los paneles que comparten un concepto.</p>`}`;
+      host.querySelectorAll("[data-panel-id]").forEach(b => b.addEventListener("click", () => {
+        detenerTour();
+        seleccionId = b.dataset.panelId;
+        aplicarEstadoVisual();
+      }));
+      const bn = host.querySelector("[data-nuevo-panel]");
+      if (bn) bn.addEventListener("click", abrirModalPanel);
+    }
+
+    function insertarPanel(it, guardar = true) {
+      if (!datosRaw || !it || !it.id) return;
+      const kids = datosRaw.datos.children = datosRaw.datos.children || [];
+      if (kids.some(c => c.id === "pre-" + it.id)) return;
+      const fuente = it.fuente || "";
+      const rama = {
+        id: "pre-" + it.id, nombre: it.titulo, panel: it.titulo, nivel: 1, color: "#2F5D8A", ejemplo: true,
+        resumen: "Nivel 01 · Preiconográfico. " + it.n1, fuente,
+        children: [{
+          id: "ico-" + it.id, nombre: it.t2, nivel: 2, resumen: "Nivel 02 · Iconográfico. " + it.n2, fuente,
+          children: [{
+            id: "icol-" + it.id, nombre: it.t3, nivel: 3, resumen: "Nivel 03 · Iconológico. " + it.n3, fuente,
+            children: [{ id: it.id, nombre: it.obra, nivel: 4, pieza: it.id, anio: it.anio || "", autor: it.autor || "" }]
+          }]
+        }]
+      };
+      const ultimo = kids.reduce((m, c, i) => (c.ejemplo ? i : m), -1);
+      kids.splice(ultimo + 1, 0, rama);
+      const P = piezasMap(), IMG = imgMap();
+      P[it.id] = { t: "obra", n: it.obra, autor: it.autor || "", fecha: it.anio || "", fuente, img: it.img ? it.id : undefined };
+      if (it.img) IMG[it.id] = it.img;
+      if (it.rel) {
+        datosRaw.relaciones = datosRaw.relaciones || [];
+        datosRaw.relaciones.push({ a: it.rel, b: "pre-" + it.id, concepto: it.con || "relación", nota: "" });
+      }
+      if (guardar) {
+        try {
+          const L = JSON.parse(localStorage.getItem(STORAGE_KEY + "_paneles") || "[]");
+          L.push(it);
+          localStorage.setItem(STORAGE_KEY + "_paneles", JSON.stringify(L));
+        } catch (_) {}
+      }
+    }
+
+    function reducirImagen(file) {
+      return new Promise(res => {
+        if (!file) { res(""); return; }
+        const fr = new FileReader();
+        fr.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const k = Math.min(1, 900 / Math.max(im.width, im.height));
+            const c = document.createElement("canvas");
+            c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+            c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+            res(c.toDataURL("image/jpeg", 0.82));
+          };
+          im.onerror = () => res("");
+          im.src = fr.result;
+        };
+        fr.onerror = () => res("");
+        fr.readAsDataURL(file);
+      });
+    }
+
+    function abrirModalPanel() {
+      if (!esModoEditor()) { abrirModalSuscripcion("Nuevo panel"); return; }
+      const modal = asegurarModal();
+      if (!modal) return;
+      modal.hidden = false;
+      const lista = panelesLista();
+      el("modal-titulo").textContent = `Nuevo panel · ${lista.length + 1}`;
+      el("modal-acc").innerHTML = `<button type="button" id="${PFX}-modal-cerrar">Cerrar ×</button>`;
+      el("modal-cuerpo").innerHTML = `
+        <form class="tax-form" id="${PFX}-form-panel">
+          <label>Nombre del panel *<input type="text" name="titulo" required maxlength="40" placeholder="Ej. La Anunciación"></label>
+          <div class="tax-form-grid">
+            <label>Obra *<input type="text" name="obra" required placeholder="Título de la obra"></label>
+            <label>Autor<input type="text" name="autor" placeholder="Ej. Fra Angelico"></label>
+          </div>
+          <div class="tax-form-grid">
+            <label>Año / Época<input type="text" name="anio" placeholder="Ej. c. 1440"></label>
+            <label>Imagen<input type="file" name="img" accept="image/*"></label>
+          </div>
+          <label>${esc(NIVELES[1])}: lo que se ve *<textarea name="n1" rows="3" required placeholder="Formas, figuras, objetos y gestos, sin nombrar todavía el tema."></textarea></label>
+          <label>${esc(NIVELES[2])}: título *<input type="text" name="t2" required placeholder="El tema, la historia o la alegoría"></label>
+          <label>${esc(NIVELES[2])}: análisis *<textarea name="n2" rows="3" required></textarea></label>
+          <label>${esc(NIVELES[3])}: título *<input type="text" name="t3" required placeholder="Lo que la obra revela de su autor y su tiempo"></label>
+          <label>${esc(NIVELES[3])}: interpretación *<textarea name="n3" rows="3" required></textarea></label>
+          <div class="tax-form-grid">
+            <label>Se relaciona con<select name="rel"><option value="">Ningún panel</option>${lista.map(p => `<option value="${esc(p.id)}">${p.num} · ${esc(p.titulo)}</option>`).join("")}</select></label>
+            <label>Concepto que los une<input type="text" name="con" placeholder="Ej. síntoma cultural"></label>
+          </div>
+          <label>Fuente<input type="text" name="fuente" placeholder="Autor, obra, páginas"></label>
+          <p class="tax-fuente" style="margin:0">El panel queda guardado en este navegador. Para publicarlo en el sitio, usa Exportar JSON.</p>
+          <div class="tax-form-acc">
+            <button type="button" id="${PFX}-pf-cancelar">Cancelar</button>
+            <button type="submit" class="tax-btn-ok">Crear panel</button>
+          </div>
+        </form>`;
+      const cerrar = () => { modal.hidden = true; };
+      el("modal-cerrar").addEventListener("click", cerrar);
+      el("pf-cancelar").addEventListener("click", cerrar);
+      el("form-panel").addEventListener("submit", async e => {
+        e.preventDefault();
+        const f = new FormData(e.target), v = k => String(f.get(k) || "").trim();
+        const it = {
+          id: "panel-" + Date.now().toString(36), titulo: v("titulo"), obra: v("obra"), autor: v("autor"), anio: v("anio"),
+          n1: v("n1"), t2: v("t2"), n2: v("n2"), t3: v("t3"), n3: v("n3"), rel: v("rel"), con: v("con"), fuente: v("fuente"),
+          img: await reducirImagen(f.get("img") && f.get("img").size ? f.get("img") : null)
+        };
+        insertarPanel(it, true);
+        cerrar();
+        construirGrafo(false);
+        seleccionId = "pre-" + it.id;
+        aplicarEstadoVisual();
+      });
+    }
 
     function filtrarDatos(raw, opId) {
       if (!raw) return null;
@@ -201,6 +356,10 @@
       try {
         const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
         if (Array.isArray(lista)) lista.forEach(item => insertarPiezaEnDatos(item, false));
+        if (cfg.paneles) {
+          const pan = JSON.parse(localStorage.getItem(STORAGE_KEY + "_paneles") || "[]");
+          if (Array.isArray(pan)) pan.forEach(it => insertarPanel(it, false));
+        }
       } catch (_) {}
     }
 
@@ -385,7 +544,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
       a.href = url;
-      a.download = cfg.jsonUrl.split("/").pop() || "tablero.json";
+      a.download = cfg.jsonUrl.split("?")[0].split("/").pop() || "tablero.json";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
@@ -566,6 +725,14 @@
         });
       }
 
+      if (relSel) {
+        const pf = panelDe(nodoFoco);
+        const cls = (base, r) => base + (pf ? (r.a === pf || r.b === pf ? " activo" : " tenue") : "");
+        relSel.attr("class", r => cls("tax-rel", r));
+        relLblSel.attr("class", r => cls("tax-rel-lbl", r));
+        gRel.attr("display", verRelaciones && !esfera3D ? null : "none");
+      }
+      actualizarPaneles(seleccionId ? nodosData.find(n => n.data.id === seleccionId) : null);
       actualizarTarjeta(rootActual, nodoTarjeta);
     }
 
@@ -730,6 +897,18 @@
       if (nodoSelDOM) {
         nodoSelDOM.attr("transform", d => `translate(${d.px.toFixed(1)},${d.py.toFixed(1)})`);
       }
+
+      if (relSel && !relSel.empty()) {
+        const R = modo === "radial" ? 24 : 36;
+        const geo = r => {
+          const x1 = r.s.px, y1 = r.s.py - R, x2 = r.t.px, y2 = r.t.py - R;
+          return { x1, y1, x2, y2, cx: (x1 + x2) / 2, cy: Math.min(y1, y2) - 30 - Math.abs(x2 - x1) * 0.5 - r.k * 10 };
+        };
+        relSel.attr("d", r => { const g = geo(r); return `M${g.x1.toFixed(1)},${g.y1.toFixed(1)} Q${g.cx.toFixed(1)},${g.cy.toFixed(1)} ${g.x2.toFixed(1)},${g.y2.toFixed(1)}`; });
+        relLblSel
+          .attr("x", r => { const g = geo(r); return (0.25 * g.x1 + 0.5 * g.cx + 0.25 * g.x2).toFixed(1); })
+          .attr("y", r => { const g = geo(r); return (0.25 * g.y1 + 0.5 * g.cy + 0.25 * g.y2 - 5).toFixed(1); });
+      }
     }
 
     function animar() {
@@ -812,7 +991,9 @@
       nodoSelDOM = gNodos.selectAll("g.tax-nodo").data(nodosData).join("g")
         .attr("transform", d => `translate(${d.px},${d.py})`)
         .attr("tabindex", 0).attr("role", "button")
-        .attr("aria-label", d => `${NIVELES[d.depth]}: ${d.data.nombre}`)
+        .attr("aria-label", d => (cfg.paneles && d.depth === 1 && d.data.ejemplo)
+          ? `Panel ${numPanel(d.data.id)}: ${d.data.panel || d.data.nombre}`
+          : `${NIVELES[d.depth]}: ${d.data.nombre}`)
         .call(drag)
         .on("mouseenter", function (e, d) {
           if (d.depth === 4) d3.select(this).raise();
@@ -843,6 +1024,15 @@
 
       nodoSelDOM.each(function (d) {
         const g = d3.select(this), col = colorDeNodo(d);
+        if (d.depth === 1 && cfg.paneles && d.data.ejemplo) {
+          const r = modo === "radial" ? 24 : 36;
+          g.append("circle").attr("r", r).attr("class", "tax-op-circ tax-panel-circ").attr("stroke", col);
+          g.append("text").attr("y", modo === "radial" ? 7 : -2).attr("text-anchor", "middle").attr("class", "tax-panel-num").attr("fill", col)
+            .text(numPanel(d.data.id));
+          g.append("text").attr("y", modo === "radial" ? 36 : 17).attr("text-anchor", "middle").attr("class", "tax-lbl-op")
+            .text(nombreCorto(d.data.panel || d.data.nombre, 16));
+          return;
+        }
         if (d.depth === 1) {
           const r = modo === "radial" ? 24 : 36;
           g.append("circle").attr("r", r).attr("class", "tax-op-circ").attr("stroke", col);
@@ -886,6 +1076,17 @@
           gObra.append("text").attr("y", 10).attr("text-anchor", "middle").attr("class", "tax-obra-sigla").text((d.data.anio || "s/f").slice(0, 7));
         }
       });
+
+      gRel.selectAll("*").remove();
+      relSel = null; relLblSel = null;
+      if (cfg.paneles) {
+        const idx = new Map(nodosData.filter(n => n.depth === 1).map(n => [n.data.id, n]));
+        const relData = (datosRaw.relaciones || []).map((r, k) => ({ ...r, k: k % 3, s: idx.get(r.a), t: idx.get(r.b) })).filter(r => r.s && r.t);
+        relSel = gRel.selectAll("path").data(relData).join("path").attr("class", "tax-rel");
+        relSel.append("title").text(r => r.nota || r.concepto);
+        relLblSel = gRel.selectAll("text").data(relData).join("text").attr("class", "tax-rel-lbl").attr("text-anchor", "middle").text(r => r.concepto);
+        relLblSel.append("title").text(r => r.nota || r.concepto);
+      }
 
       if (modo === "cronologia" || modo === "gestos" || modo === "dominio") aplicarLogica(modo);
       actualizarPosicionesFluidas();
@@ -1060,6 +1261,12 @@
 
       const bTour = el("tour");
       if (bTour) bTour.addEventListener("click", () => { if (tourActivo) detenerTour(); else iniciarTour(); });
+      const bRel = el("relaciones");
+      if (bRel) bRel.addEventListener("click", () => {
+        verRelaciones = !verRelaciones;
+        bRel.setAttribute("aria-pressed", String(verRelaciones));
+        aplicarEstadoVisual();
+      });
 
       const bCen = el("centrar");
       if (bCen) bCen.addEventListener("click", () => centrarGrafo(350));
@@ -1121,6 +1328,7 @@
       svg = d3.select(svgEl);
       gRaiz = svg.append("g").attr("class", "tax-raiz");
       gGuias = gRaiz.append("g").attr("class", "tax-guias").attr("aria-hidden", "true");
+      gRel = gRaiz.append("g").attr("class", "tax-relaciones");
       gLinks = gRaiz.append("g").attr("class", "tax-links");
       gNodos = gRaiz.append("g").attr("class", "tax-nodos");
 
@@ -1183,9 +1391,10 @@
     vista: "iconologia",
     prefijo: "ico",
     svgId: "svg-iconologia",
-    jsonUrl: "data/panofsky.json",
+    jsonUrl: "data/panofsky.json?v=20261207p",
     seleccionInicial: "pre-prudencia",
     storageKey: "atlas_panofsky_custom_v1",
+    paneles: true,
     tituloGeneral: "Iconografía e iconología",
     niveles: ["00 Raíz", "01 Preiconografía", "02 Iconografía", "03 Iconología", "04 Obra"]
   });

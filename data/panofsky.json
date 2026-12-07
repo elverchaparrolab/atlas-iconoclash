@@ -15,7 +15,7 @@
     "children": [
       {
         "id": "pre-saludo",
-        "nombre": "Ejemplo · Un hombre se quita el sombrero",
+        "nombre": "Un hombre se quita el sombrero",
         "nivel": 1,
         "color": "#2F5D8A",
         "icono": "lupa",
@@ -126,11 +126,12 @@
               }
             ]
           }
-        ]
+        ],
+        "panel": "El encuentro"
       },
       {
         "id": "pre-ultima-cena",
-        "nombre": "Ejemplo · Trece hombres a la mesa",
+        "nombre": "Trece hombres a la mesa",
         "nivel": 1,
         "color": "#2F5D8A",
         "icono": "lupa",
@@ -234,11 +235,12 @@
               }
             ]
           }
-        ]
+        ],
+        "panel": "La Última Cena"
       },
       {
         "id": "pre-magos",
-        "nombre": "Ejemplo · Un niño en el cielo",
+        "nombre": "Un niño en el cielo",
         "nivel": 1,
         "color": "#2F5D8A",
         "icono": "lupa",
@@ -346,11 +348,12 @@
               }
             ]
           }
-        ]
+        ],
+        "panel": "Los Reyes Magos"
       },
       {
         "id": "pre-judit",
-        "nombre": "Ejemplo · Una joven con espada y fuente",
+        "nombre": "Una joven con espada y fuente",
         "nivel": 1,
         "color": "#2F5D8A",
         "icono": "lupa",
@@ -457,11 +460,12 @@
               }
             ]
           }
-        ]
+        ],
+        "panel": "Judit"
       },
       {
         "id": "pre-prudencia",
-        "nombre": "Ejemplo · Tres rostros y tres animales",
+        "nombre": "Tres rostros y tres animales",
         "nivel": 1,
         "color": "#2F5D8A",
         "icono": "lupa",
@@ -618,7 +622,8 @@
             ]
           }
         ],
-        "analisis": "prudencia"
+        "analisis": "prudencia",
+        "panel": "La Prudencia"
       },
       {
         "id": "pre-forma-cuerpo",
@@ -975,5 +980,37 @@
         ]
       }
     ]
-  }
+  },
+  "relaciones": [
+    {
+      "a": "pre-saludo",
+      "b": "pre-ultima-cena",
+      "concepto": "significado intrínseco",
+      "nota": "Panofsky pasa del saludo cotidiano a la Última Cena para mostrar el tercer nivel: lo que la obra revela sin proponérselo (cap. 1, pp. 46-50)."
+    },
+    {
+      "a": "pre-saludo",
+      "b": "pre-judit",
+      "concepto": "convención",
+      "nota": "Quitarse el sombrero es una costumbre aprendida; la fuente con la cabeza, un tipo heredado. Los dos se leen en el nivel convencional (cap. 1, pp. 46 y 55-56)."
+    },
+    {
+      "a": "pre-magos",
+      "b": "pre-judit",
+      "concepto": "principios correctores",
+      "nota": "La descripción se controla con la historia del estilo (los Magos); el análisis iconográfico, con la historia de los tipos (Judit) (cap. 1, pp. 52-56)."
+    },
+    {
+      "a": "pre-ultima-cena",
+      "b": "pre-prudencia",
+      "concepto": "síntoma cultural",
+      "nota": "En las dos la obra se lee como documento de una personalidad y de una época (cap. 1, pp. 49-50; cap. 4, pp. 184-187)."
+    },
+    {
+      "a": "pre-judit",
+      "b": "pre-prudencia",
+      "concepto": "atributos y textos",
+      "nota": "El tema se reconoce por sus atributos y por las fuentes escritas: la espada y la fuente; los tres animales y el lema (cap. 1, p. 55; cap. 4, pp. 173-184)."
+    }
+  ]
 }

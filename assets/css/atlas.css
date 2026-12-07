@@ -1012,3 +1012,27 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .pieza.pz-destacada{outline:2px solid var(--bermellon);outline-offset:4px}
 .pieza:focus{outline:2px solid var(--bermellon);outline-offset:4px}
 [role="heading"][tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}
+
+/* Paneles numerados de Iconografía e iconología y relaciones entre ellos */
+.tax-escenario .tax-panel-num{font-family:var(--display);font-size:24px;font-weight:500;pointer-events:none}
+.tax-rel{fill:none;stroke:var(--bermellon,#b23a2e);stroke-width:1.1;stroke-dasharray:4 5;stroke-opacity:.55;transition:stroke-opacity .2s ease}
+.tax-rel.activo{stroke-opacity:.95;stroke-width:1.6}
+.tax-rel.tenue{stroke-opacity:.08}
+.tax-rel-lbl{font-family:var(--mono);font-size:10.5px;fill:var(--bermellon,#b23a2e);paint-order:stroke;stroke:var(--tax-bg,#f7f5f0);stroke-width:4px;stroke-linejoin:round;transition:opacity .2s ease}
+.tax-rel-lbl.tenue{opacity:.12}
+.ico-paneles{margin:0 0 14px;padding:12px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.ico-pan-lista{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.ico-pan-lista .g-rot{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--tenue);margin-right:6px}
+.ico-paneles .ico-pan{text-transform:none;letter-spacing:0;font-family:var(--cuerpo);font-size:14px;color:var(--texto);background:var(--hoja);border:1px solid var(--linea);padding:6px 12px;cursor:pointer;min-height:36px}
+.ico-pan b{font-family:var(--display);font-size:17px;font-weight:500;margin-right:4px;color:#2F5D8A}
+.ico-pan:hover{border-color:var(--texto)}
+.ico-pan[aria-pressed="true"]{border-color:var(--texto);box-shadow:inset 0 -2px 0 var(--bermellon,#b23a2e)}
+.ico-pan-nuevo{color:var(--tenue);border-style:dashed}
+.ico-pan-ayuda{margin:10px 0 0;font-size:14px;color:var(--tenue)}
+.ico-pan-rel{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:14px}
+.ico-pan-rel li{line-height:1.45}
+.ico-pan-con{font-family:var(--mono);font-size:12px;color:var(--bermellon,#b23a2e)}
+.ico-paneles .ico-pan-rel button{font:inherit;text-transform:none;letter-spacing:0;color:var(--texto);background:none;border:0;border-bottom:1px solid var(--linea);padding:0;cursor:pointer}
+.ico-pan-rel button:hover{border-bottom-color:var(--texto)}
+.ico-pan-nota{display:block;color:var(--tenue);font-size:13.5px}
+@media (max-width:1024px){.ico-pan{min-height:44px}}

@@ -2,7 +2,7 @@
    Los datos salen de data/panofsky.json: cada rama de primer nivel con
    "analisis": "<id>" forma una cadena 01 → 02 → 03 → obra. Ruta: #analisis/<id>. */
 (function () {
-  const JSON_URL = "data/panofsky.json";
+  const JSON_URL = "data/panofsky.json?v=20261207p";
   const NIVELES = [
     null,
     { n: "01", nombre: "Preiconográfico", pregunta: "¿Qué se ve?" },
