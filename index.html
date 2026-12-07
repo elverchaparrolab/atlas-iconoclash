@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/css/atlas.css?v=20261207g">
+<link rel="stylesheet" href="assets/css/atlas.css?v=20261207h">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -282,6 +282,10 @@
     <h2>Iconografía e iconología</h2>
     <p>Lectura en tres fases según <em>El significado en las artes visuales</em>: descripción preiconográfica (significación primaria o natural), análisis iconográfico (imágenes, historias y alegorías) e interpretación iconológica (valores simbólicos y síntomas culturales) aplicada a la tradición, la cultura visual contemporánea y las estéticas posthumanas.</p>
   </div>
+  <div class="ana-franja">
+    <div class="ana-franja-txt"><span class="rot">Análisis completos</span><p>Cada obra analizada tiene su propia ficha, con los tres niveles uno al lado del otro. El mapa de abajo los ubica dentro de la clasificación general.</p></div>
+    <div class="ana-lista" id="ana-lista-ico"></div>
+  </div>
   <div class="tax-escenario" id="ico-escenario" data-tema="claro">
     <button type="button" class="tax-btn-fs" id="ico-ampliar" aria-pressed="false" title="Pantalla completa"><span aria-hidden="true">⤢</span> Pantalla completa</button>
     <div class="tax-hud" role="toolbar" aria-label="Controles de iconografía e iconología">
@@ -352,6 +356,14 @@
       <div class="mesa-rel" id="mesa-rel" hidden></div>
     </div>
   </div>
+</section>
+<section class="vista" data-vista="analisis" hidden>
+  <div class="cab-vista">
+    <div class="rot"><a class="miga" href="#iconologia">Iconografía e iconología</a> › Análisis de una obra</div>
+    <h2 id="ana-titulo">Análisis</h2>
+    <p id="ana-intro">Una obra leída en los tres niveles de Erwin Panofsky: lo que se ve, lo que representa y lo que revela de su tiempo.</p>
+  </div>
+  <div id="ana-cuerpo"></div>
 </section>
 <section class="vista" data-vista="imagenes" hidden>
   <div class="cab-vista">
@@ -695,8 +707,9 @@
 
 <script src="assets/js/vendor/d3.min.js"></script>
 <script src="assets/js/orbis-datos.js?v=20261205a"></script>
-<script src="assets/js/atlas.js?v=20261207b"></script>
+<script src="assets/js/atlas.js?v=20261207c"></script>
 <script src="assets/js/mesa.js?v=20261205a"></script>
-<script src="assets/js/taxonomia.js?v=20261207k"></script>
+<script src="assets/js/taxonomia.js?v=20261207l"></script>
+<script src="assets/js/analisis.js?v=20261207a"></script>
 </body>
 </html>

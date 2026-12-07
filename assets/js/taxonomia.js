@@ -391,6 +391,7 @@
     }
 
     function esEjemplo(n) { return n.ancestors().some(a => a.data && a.data.ejemplo); }
+    function analisisDe(n) { const a = n.ancestors().find(x => x.data && x.data.analisis); return a ? a.data.analisis : null; }
 
     function actualizarTarjeta(root, dSel) {
       const rutaEl = el("ruta"), cuerpoEl = el("cuerpo");
@@ -456,6 +457,7 @@
               <div class="tax-acciones">
                 ${src ? `<button type="button" id="${PFX}-ver-grande">Ampliar imagen</button>` : ""}
                 <button type="button" id="${PFX}-editar-ficha">Editar ficha</button>
+                ${analisisDe(nodo) ? `<a href="#analisis/${esc(analisisDe(nodo))}"><b>Ver análisis en tres niveles →</b></a>` : ""}
                 <a href="#imagenes">Ver en Imágenes →</a>
                 <a href="#constelacion">Abrir en Atlas →</a>
               </div>
@@ -481,6 +483,7 @@
           ${detalles}${guia}
           ${d.fuente ? `<p class="tax-fuente">${esc(d.fuente)}</p>` : ""}
           ${siguiente}
+          ${analisisDe(nodo) ? `<a class="tax-ver-analisis" href="#analisis/${esc(analisisDe(nodo))}">Ver el análisis completo en tres niveles →</a>` : ""}
           <div class="tax-meta">
             <span>${nCasos} ${nCasos === 1 ? "caso registrado" : "casos registrados"}</span>
             ${nodo.children ? `<span>${nodo.children.length} ramas directas</span>` : ""}

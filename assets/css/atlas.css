@@ -940,3 +940,54 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .selector button:hover,.ctrl button:not(.t-est):not(.t-ojo):hover,.filtros button:hover,.mesa-barra button:hover,.btn-sub:hover,.btn-mesa:hover,#b-ampliar:hover,.ficha .rel button:hover,.enmapas button:hover,.m-acc button:hover{border-color:var(--texto);background:var(--hoja);color:var(--texto)}
 .selector button[aria-pressed="true"]:not(#botones-mapas button),.ctrl button[aria-pressed="true"]:not(.t-est):not(.t-ojo),.filtros button[aria-pressed="true"],.mesa-barra button[aria-pressed="true"],#b-ampliar[aria-pressed="true"],.enmapas button[aria-pressed="true"]{background:var(--hoja)!important;color:var(--texto)!important;border-color:var(--linea)!important;border-bottom:2px solid #992B25!important;box-shadow:none!important;font-weight:500}
 #botones-mapas button[aria-pressed="true"]{background:var(--hoja)!important;color:var(--texto)!important;border-color:var(--linea)!important;border-bottom:2px solid var(--lam,#992B25)!important;box-shadow:none!important;font-weight:500}
+
+/* ---------- ficha de análisis (Panofsky, tres niveles) ---------- */
+.ana-franja{display:grid;grid-template-columns:minmax(220px,1fr) 2fr;gap:16px;align-items:center;border:1px solid var(--linea);background:var(--hoja);padding:14px 16px;margin-bottom:18px}
+.ana-franja-txt p{font-size:14px;color:var(--tenue);margin:4px 0 0}
+.ana-lista{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:10px}
+.ana-tarjeta{display:grid;grid-template-columns:72px 1fr;gap:10px;align-items:center;text-decoration:none;border:1px solid var(--linea);background:var(--tela);padding:8px}
+.ana-tarjeta:hover{border-color:var(--texto)}
+.ana-tarjeta img{width:72px;height:72px;object-fit:cover;display:block}
+.ana-tarjeta b{display:block;font-family:var(--display);font-size:20px;font-weight:500;line-height:1.1}
+.ana-tarjeta small{display:block;font-size:12px;color:var(--tenue)}
+.ana-tarjeta em{display:block;font-style:normal;font-family:var(--mono);font-size:11px;margin-top:4px}
+.ana-obra{display:grid;grid-template-columns:minmax(220px,360px) 1fr;gap:22px;margin-bottom:22px}
+.ana-obra-img{padding:0;border:0;background:none;cursor:zoom-in}
+.ana-obra-img img{width:100%;display:block;border:1px solid var(--linea)}
+.ana-obra-txt p{font-size:14.5px}
+.ana-pasos{margin:10px 0 12px;padding-left:18px;font-size:14.5px;display:grid;gap:4px}
+.ana-fuente{font-size:12.5px !important;color:var(--tenue);line-height:1.45}
+.ana-niveles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:nv}
+.ana-col{position:relative;border:1px solid var(--linea);border-top:4px solid var(--nv);background:var(--hoja);padding:14px 14px 10px}
+.ana-col:not(:last-child)::after{content:"→";position:absolute;right:-13px;top:18px;width:12px;text-align:center;color:var(--tenue);font-size:16px}
+.ana-col header{display:flex;gap:10px;align-items:flex-start;margin-bottom:8px}
+.ana-num{font-family:var(--mono);font-size:13px;color:#fff;background:var(--nv);border-radius:50%;width:30px;height:30px;display:grid;place-items:center;flex:none}
+.ana-col header .rot{color:var(--nv)}
+.ana-col h3{font-family:var(--display);font-size:22px;font-weight:500;line-height:1.1;margin:0}
+.ana-col h4{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--tenue);margin:0 0 6px}
+.ana-col>p{font-size:14px;line-height:1.55}
+.ana-detalles{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:10px 0}
+.ana-detalles figure{margin:0}
+.ana-detalles figure.ancho{grid-column:1/-1}
+.ana-detalles button{display:block;width:100%;padding:0;border:1px solid var(--linea);background:none;cursor:zoom-in}
+.ana-detalles img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.ana-detalles figure.ancho img{aspect-ratio:auto;max-height:90px;object-position:center 12%}
+.ana-detalles figcaption{font-size:11px;line-height:1.25;color:var(--tenue);margin-top:3px}
+.ana-guia{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:10px 0;padding:8px 10px;border-left:2px solid var(--nv);background:var(--tela);font-size:12.5px;line-height:1.4}
+.ana-guia dt{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--tenue);padding-top:2px}
+.ana-guia dd{margin:0}
+.ana-pie{display:flex;flex-wrap:wrap;gap:18px;margin:18px 0;font-size:14px}
+.ana-otros-t{font-family:var(--display);font-size:24px;font-weight:500;margin:8px 0 10px}
+.ana-zoom{max-width:min(92vw,1100px);border:0;padding:12px;background:var(--hoja)}
+.ana-zoom::backdrop{background:rgba(20,20,20,.75)}
+.ana-zoom form{text-align:right}
+.ana-zoom button{font:inherit;font-size:13px;background:none;border:1px solid var(--linea);padding:4px 10px;cursor:pointer}
+.ana-zoom img{display:block;max-width:100%;max-height:78vh;margin:8px auto}
+.ana-zoom p{font-size:13px;color:var(--tenue);text-align:center;margin:0}
+.tax-ver-analisis{display:inline-block;font-size:13px;font-weight:600;margin:0 0 10px}
+@media (max-width:860px){
+  .ana-franja,.ana-obra{grid-template-columns:1fr}
+  .ana-niveles{grid-template-columns:1fr}
+  .ana-col:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-20px}
+  .ana-niveles{gap:24px}
+}

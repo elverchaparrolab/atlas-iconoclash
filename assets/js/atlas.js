@@ -83,7 +83,7 @@ const P={
 if(typeof ORBIS!=="undefined")Object.assign(P,ORBIS.p);
 /* ejemplo guiado de Panofsky (tablero Iconografía e iconología) */
 IMG.prudencia="assets/img/panofsky/prudencia-obra.jpg";
-P.prudencia={t:"obra",n:"Alegoría de la Prudencia",autor:"Tiziano y taller",fecha:"c. 1550-1565",fuente:"Óleo sobre lienzo, 76,2 × 68,6 cm. National Gallery, Londres. Panofsky la analiza en El significado en las artes visuales (Alianza, 1979), cap. 4, fig. 28, y la fecha entre 1560 y 1570.",nota:"Ejemplo guiado del tablero Iconografía e iconología: arriba, en la ruta, recorre los pasos 01, 02 y 03 para leer la obra en los tres niveles de Panofsky.",img:"prudencia",libre:true,ico:true,ver:"https://commons.wikimedia.org/wiki/File:Titian_-_Allegorie_der_Zeit.jpg",museo:"Wikimedia Commons",lic:"Dominio público · foto: National Gallery, Londres, vía Wikimedia Commons",cred:"Imagen en dominio público: reproducción fotográfica fiel de una pintura del siglo XVI (criterio PD-Art de Wikimedia Commons), tomada de la National Gallery, Londres, vía Wikimedia Commons. Los detalles son recortes de esa misma imagen. Las láminas del libro de Panofsky no se reproducen porque tienen derechos de la edición."};
+P.prudencia={t:"obra",n:"Alegoría de la Prudencia",autor:"Tiziano y taller",fecha:"c. 1550-1565",fuente:"Óleo sobre lienzo, 76,2 × 68,6 cm. National Gallery, Londres. Panofsky la analiza en El significado en las artes visuales (Alianza, 1979), cap. 4, fig. 28, y la fecha entre 1560 y 1570.",nota:"Obra analizada en los tres niveles de Panofsky. Su ficha de análisis muestra la lectura preiconográfica, iconográfica e iconológica una al lado de la otra.",img:"prudencia",libre:true,analisis:"prudencia",ver:"https://commons.wikimedia.org/wiki/File:Titian_-_Allegorie_der_Zeit.jpg",museo:"Wikimedia Commons",lic:"Dominio público · foto: National Gallery, Londres, vía Wikimedia Commons",cred:"Imagen en dominio público: reproducción fotográfica fiel de una pintura del siglo XVI (criterio PD-Art de Wikimedia Commons), tomada de la National Gallery, Londres, vía Wikimedia Commons. Los detalles son recortes de esa misma imagen. Las láminas del libro de Panofsky no se reproducen porque tienen derechos de la edición."};
 Object.keys(P).forEach(k=>P[k].id=k);
 const E=(arr)=>arr.map(([s,t,d,tipo,lit,nota])=>({source:s,target:t,dir:d,tipo,lit:!!lit,nota:nota||""}));
 const MAPAS=[
@@ -654,9 +654,9 @@ function pintarRejilla(){
     const verOk=p.ver&&/^https?:\/\//i.test(p.ver);
     return `<article class="pieza">${p.img?`<img loading="lazy" width="320" height="240" src="${IMG[p.img]}" alt="${esc(altDe(p))}">`:`<div class="ph ficha-der"><span class="fd-aut">${esc(p.autor)}</span><em class="fd-tit">${esc(p.n)}</em><span class="fd-der">${p.pend?TXT_PENDIENTE:(p.libre?"imagen libre por cargar":"© "+esc(p.der||p.autor.replace(/ \(.*\)$/,""))+" · imagen con derechos")}</span>${verOk?`<a class="fd-ver" href="${esc(p.ver)}" target="_blank" rel="noopener noreferrer">ver en ${esc(p.museo||"el museo")} ↗</a>`:""}</div>`}
     <span class="meta">${esc(TIPOS[p.t])} · ${esc(p.fecha)}${p.gesto?" · gesto "+p.gesto:""}</span><h2>${esc(p.n)}</h2><span class="meta">${esc(p.autor)}</span>
-    ${p.lic?`<span class="meta">${esc(p.lic)}${p.ver?` · <a href="${esc(p.ver)}" target="_blank" rel="noopener noreferrer">fuente ↗</a>`:""}</span>`:""}<div class="enmapas">${(MAPA_DE[p.id]||[]).map(m=>`<button data-ver="${m.id}" data-p="${p.id}" aria-label="Abrir ${esc(p.n)} en el montaje ${esc(m.nombre)}">${esc(m.nombre)}</button>`).join("")}${p.ico?`<button data-ico="1" aria-label="Abrir ${esc(p.n)} en el tablero Iconografía e iconología">Iconografía e iconología</button>`:""}</div></article>`;
+    ${p.lic?`<span class="meta">${esc(p.lic)}${p.ver?` · <a href="${esc(p.ver)}" target="_blank" rel="noopener noreferrer">fuente ↗</a>`:""}</span>`:""}<div class="enmapas">${(MAPA_DE[p.id]||[]).map(m=>`<button data-ver="${m.id}" data-p="${p.id}" aria-label="Abrir ${esc(p.n)} en el montaje ${esc(m.nombre)}">${esc(m.nombre)}</button>`).join("")}${p.analisis?`<button data-analisis="${esc(p.analisis)}" aria-label="Ver el análisis de ${esc(p.n)} en tres niveles">Ver análisis en tres niveles</button>`:""}</div></article>`;
   }).join("");
-  document.querySelectorAll("#rejilla [data-ico]").forEach(b=>b.addEventListener("click",()=>{location.hash="#iconologia";}));
+  document.querySelectorAll("#rejilla [data-analisis]").forEach(b=>b.addEventListener("click",()=>{location.hash="#analisis/"+b.dataset.analisis;}));
   document.querySelectorAll("#rejilla [data-ver]").forEach(b=>b.addEventListener("click",()=>{location.hash="#constelacion";setTimeout(()=>cambiarMapa(b.dataset.ver,b.dataset.p),30);}));
 }
 (function(){const c=document.getElementById("f-tipo");["Todas","Obras","Exposiciones y proyectos"].forEach(v=>{const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",v===fTipo);b.addEventListener("click",()=>{fTipo=v;c.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===v));pintarRejilla();});c.appendChild(b);});
@@ -731,10 +731,10 @@ document.getElementById("b-volver").addEventListener("click",verPortada);
 /* change 6: Esc vuelve a la vista completa */
 addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash==="#constelacion"&&modo==="mapa"&&!document.getElementById("area-mapa").hidden){elegir(mapa.centro);}});
 /* ---------- rutas ---------- */
-const VISTAS=["entrada","constelacion","taxonomia","iconologia","mesa","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos","mapa-sitio"];const PADRE={espectro:"conceptos",pathosformel:"conceptos",mesa:"constelacion"};let iniciado=false;
+const VISTAS=["entrada","constelacion","taxonomia","iconologia","analisis","mesa","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos","mapa-sitio"];const PADRE={analisis:"iconologia",espectro:"conceptos",pathosformel:"conceptos",mesa:"constelacion"};let iniciado=false;
 function ruta(forzar){
   let h=(location.hash||"#entrada").slice(1),mid=null;
-  if(h==="palimpsesto"){const id=document.getElementById("area-mapa").hidden?"m3":mapa.id;history.replaceState(null,"","#constelacion/"+id);ruta();if(modo!=="pila")document.getElementById("b-palimpsesto").click();return;}if(h.startsWith("constelacion/")){mid=h.slice(13);h="constelacion";}
+  if(h==="palimpsesto"){const id=document.getElementById("area-mapa").hidden?"m3":mapa.id;history.replaceState(null,"","#constelacion/"+id);ruta();if(modo!=="pila")document.getElementById("b-palimpsesto").click();return;}if(h.startsWith("constelacion/")){mid=h.slice(13);h="constelacion";}if(h.startsWith("analisis/"))h="analisis";
   const v=VISTAS.includes(h)?h:"entrada";
   document.querySelectorAll("[data-vista]").forEach(s=>s.hidden=s.dataset.vista!==v);
   document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+(PADRE[v]||v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
@@ -746,7 +746,7 @@ function ruta(forzar){
   vistaPrev=v;
   dispatchEvent(new CustomEvent("atlas:vista",{detail:{vista:v}}));
 }
-const TITULOS={constelacion:"Atlas",taxonomia:"Taxonomía visual",iconologia:"Iconografía e iconología",mesa:"Mesa de montaje",imagenes:"Imágenes",investigaciones:"Investigaciones y proyectos afines",conceptos:"Conceptos",espectro:"Espectro",pathosformel:"Pathosformel",arquitectura:"Cómo está hecho",creditos:"Créditos","mapa-sitio":"Mapa del sitio"};
+const TITULOS={constelacion:"Atlas",taxonomia:"Taxonomía visual",iconologia:"Iconografía e iconología",analisis:"Análisis de una obra",mesa:"Mesa de montaje",imagenes:"Imágenes",investigaciones:"Investigaciones y proyectos afines",conceptos:"Conceptos",espectro:"Espectro",pathosformel:"Pathosformel",arquitectura:"Cómo está hecho",creditos:"Créditos","mapa-sitio":"Mapa del sitio"};
 let vistaPrev=null;
 (function(){const ul=document.getElementById("ms-montajes");if(!ul)return;ul.innerHTML=MAPAS.map(m=>`<li><button type="button" class="ms-lam" data-m="${m.id}"><i style="background:${COLOR_LAM[m.id]||"var(--linea)"}"></i>${esc(m.nombre)}</button></li>`).join("");ul.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>abrirLamina(b.dataset.m)));})();
 window.ATLAS_PIEZAS=P;window.ATLAS_IMG=IMG;
