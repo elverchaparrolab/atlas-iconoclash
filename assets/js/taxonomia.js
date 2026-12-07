@@ -225,7 +225,28 @@
       } catch (_) {}
     }
 
+    function abrirModalSuscripcion(accion) {
+      const modal = asegurarModal();
+      if (!modal) return;
+      modal.hidden = false;
+      el("modal-titulo").textContent = "Acceso por suscripción";
+      el("modal-acc").innerHTML = `<button type="button" id="${PFX}-modal-cerrar">Cerrar ×</button>`;
+      el("modal-cuerpo").innerHTML = `
+        <div class="tax-form" style="max-width:440px">
+          <p class="tax-desc" style="margin:0">La función <b>${esc(accion)}</b> y la gestión del banco de tableros forman parte de la versión para suscriptores e investigadores invitados.</p>
+          <p class="tax-fuente" style="margin:0">Si ya tienes enlace de suscripción, ábrelo desde tu correo o solicita acceso a <a href="mailto:elvervisual@gmail.com">elvervisual@gmail.com</a>.</p>
+          <div class="tax-form-acc">
+            <button type="button" class="tax-btn-ok" id="${PFX}-sub-ok">Entendido</button>
+          </div>
+        </div>
+      `;
+      const cerrar = () => { modal.hidden = true; };
+      el("modal-cerrar").addEventListener("click", cerrar);
+      el("sub-ok").addEventListener("click", cerrar);
+    }
+
     function abrirModalAgregar(piezaEditar = null) {
+      if (!esModoEditor()) { abrirModalSuscripcion(piezaEditar ? "Editar ficha" : "Añadir pieza"); return; }
       const modal = asegurarModal();
       if (!modal || !datosRaw) return;
       modal.hidden = false;
@@ -341,6 +362,7 @@
     }
 
     function exportarJSON() {
+      if (!esModoEditor()) { abrirModalSuscripcion("Exportar JSON"); return; }
       if (!datosRaw) return;
       const blob = new Blob([JSON.stringify(datosRaw, null, 2)], { type: "application/json" });
       const url = URL.createObjectURL(blob);
@@ -401,7 +423,6 @@
       if (nodo.depth === 4) {
         const p = P[d.pieza] || {};
         const src = p.img && IMG[p.img] ? IMG[p.img] : null;
-        const puedeEditar = esModoEditor();
         cuerpoEl.innerHTML = `
           <div class="tax-ficha-obra">
             ${src ? `<img class="tax-img-grande" id="${PFX}-img-grande" src="${esc(src)}" alt="${esc(p.n || d.nombre)}" title="Clic para ampliar imagen" loading="lazy">` : `<div class="tax-sin-img"><span>${esc(d.anio || p.fecha || "s/f")}</span></div>`}
@@ -415,7 +436,7 @@
               ${p.gesto ? `<p class="tax-fuente">Gesto Latour: ${esc(p.gesto)}</p>` : ""}
               <div class="tax-acciones">
                 ${src ? `<button type="button" id="${PFX}-ver-grande">Ampliar imagen</button>` : ""}
-                ${puedeEditar ? `<button type="button" id="${PFX}-editar-ficha">Editar ficha</button>` : ""}
+                <button type="button" id="${PFX}-editar-ficha">Editar ficha</button>
                 <a href="#imagenes">Ver en Imágenes →</a>
                 <a href="#constelacion">Abrir en Atlas →</a>
               </div>
@@ -1019,12 +1040,11 @@
         centrarGrafo(350);
       });
 
-      const modoEd = esModoEditor();
       const bAgr = el("agregar");
-      if (bAgr) { bAgr.hidden = !modoEd; bAgr.addEventListener("click", () => abrirModalAgregar(null)); }
+      if (bAgr) bAgr.addEventListener("click", () => abrirModalAgregar(null));
 
       const bExp = el("exportar");
-      if (bExp) { bExp.hidden = !modoEd; bExp.addEventListener("click", exportarJSON); }
+      if (bExp) bExp.addEventListener("click", exportarJSON);
 
       const bAmp = el("ampliar");
       if (bAmp) {
