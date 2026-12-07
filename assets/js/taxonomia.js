@@ -458,7 +458,7 @@
                 ${src ? `<button type="button" id="${PFX}-ver-grande">Ampliar imagen</button>` : ""}
                 <button type="button" id="${PFX}-editar-ficha">Editar ficha</button>
                 ${analisisDe(nodo) ? `<a href="#analisis/${esc(analisisDe(nodo))}"><b>Ver análisis en tres niveles →</b></a>` : ""}
-                <a href="#imagenes">Ver en Imágenes →</a>
+                <a href="#imagenes${d.pieza ? "/" + esc(d.pieza) : ""}">Ver en Imágenes →</a>
                 <a href="#constelacion">Abrir en Atlas →</a>
               </div>
             </div>
@@ -473,7 +473,7 @@
         const guia = Array.isArray(d.guia) && d.guia.length
           ? `<dl class="tax-guia">${d.guia.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
         const detalles = Array.isArray(d.detalles) && d.detalles.length
-          ? `<div class="tax-detalles">${d.detalles.map(([src, pie, forma]) => `<figure${forma === "ancho" ? ' class="ancho"' : ""}><button type="button" data-ampliar="${esc(src)}" data-pie="${esc(pie)}" title="Ampliar detalle"><img src="${esc(src)}" alt="Detalle: ${esc(pie)}" loading="lazy"></button><figcaption>${esc(pie)}</figcaption></figure>`).join("")}</div>` : "";
+          ? `<div class="tax-detalles">${d.detalles.map(([src, pie, forma]) => `<figure${forma === "ancho" ? ' class="ancho"' : ""}><button type="button" data-ampliar="${esc(src)}" data-pie="${esc(pie)}" title="Ampliar detalle"><img src="${esc(window.ATLAS_MINI ? window.ATLAS_MINI(src) : src)}" alt="Detalle: ${esc(pie)}" loading="lazy"></button><figcaption>${esc(pie)}</figcaption></figure>`).join("")}</div>` : "";
         const siguiente = nodo.children && nodo.children.length === 1 && esEjemplo(nodo)
           ? `<button type="button" class="tax-siguiente" data-id="${esc(nodo.children[0].data.id)}">Siguiente nivel: ${esc(NIVELES[nodo.depth + 1])} →</button>` : "";
         cuerpoEl.innerHTML = `
@@ -879,7 +879,7 @@
         gObra.append("rect").attr("x", -w / 2).attr("y", -h / 2).attr("width", w).attr("height", h).attr("rx", 2)
           .attr("class", src ? "tax-obra-marco" : "tax-obra-ficha");
         if (src) {
-          gObra.append("image").attr("href", src).attr("x", -w / 2).attr("y", -h / 2).attr("width", w).attr("height", h)
+          gObra.append("image").attr("href", window.ATLAS_MINI ? window.ATLAS_MINI(src) : src).attr("x", -w / 2).attr("y", -h / 2).attr("width", w).attr("height", h)
             .attr("preserveAspectRatio", "xMidYMid slice").attr("clip-path", `url(#${PFX}-clip-thumb)`);
         } else {
           gObra.append("text").attr("y", -5).attr("text-anchor", "middle").attr("class", "tax-obra-sigla").text(nombreCorto(d.data.nombre, 9));

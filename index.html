@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/css/atlas.css?v=20261207i">
+<link rel="stylesheet" href="assets/css/atlas.css?v=20261207j">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -154,7 +154,7 @@
 <section class="vista" data-vista="constelacion" hidden>
   <div class="cab-vista banda-lam">
     <div class="rot">Constelación en tensión</div>
-    <h2 id="titulo-mapa">Cuerpo / ominoso</h2>
+    <h2 id="titulo-mapa" role="heading" aria-level="1" tabindex="-1">Cuerpo / ominoso</h2>
     <p id="ayuda-mapa"></p>
   </div>
   <div id="portada-atlas" class="portada-atlas">
@@ -236,7 +236,7 @@
 <section class="vista" data-vista="taxonomia" hidden>
   <div class="cab-vista">
     <div class="rot">Sistema de mapeo en cuatro niveles · 01 Operación → 02 Dominio → 03 Mecanismo → 04 Ejecución</div>
-    <h2>Taxonomía de mecanismos visuales</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Taxonomía de mecanismos visuales</h2>
     <p>Cada obra o caso del atlas se organiza por el gesto que ejerce sobre la imagen, su dimensión de análisis y el mecanismo visual que activa. Haz clic en cualquier nodo para aislar su ruta completa.</p>
   </div>
   <div class="tax-escenario" id="tax-escenario" data-tema="claro">
@@ -279,7 +279,7 @@
 <section class="vista" data-vista="iconologia" hidden>
   <div class="cab-vista">
     <div class="rot">Erwin Panofsky (1955 / 1979) · 01 Preiconografía → 02 Iconografía → 03 Iconología → 04 Obra</div>
-    <h2>Iconografía e iconología</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Iconografía e iconología</h2>
     <p>Este sistema de lectura corresponde al método del historiador y teórico del arte <strong>Erwin Panofsky</strong> (1892-1968), que lo expuso en <em>El significado en las artes visuales</em> (1955; trad. Alianza, 1979). Lee una imagen en tres fases: descripción preiconográfica (significación primaria o natural), análisis iconográfico (imágenes, historias y alegorías) e interpretación iconológica (valores simbólicos y síntomas culturales) aplicada a la tradición, la cultura visual contemporánea y las estéticas posthumanas.</p>
     <div class="ana-indice-ico">
       <span class="rot">Análisis completos</span>
@@ -327,7 +327,7 @@
 <section class="vista" data-vista="mesa" hidden>
   <div class="cab-vista">
     <div class="rot">Atlas · mesa de montaje</div>
-    <h2>Mesa de montaje</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Mesa de montaje</h2>
     <p>Arrastra piezas del archivo a la mesa, únelas y escribe por qué se relacionan. El montaje se guarda en este navegador; puedes descargarlo como imagen o como archivo para seguir trabajándolo después.</p>
   </div>
   <div class="mesa" id="mesa-app">
@@ -361,7 +361,7 @@
 <section class="vista" data-vista="analisis" hidden>
   <div class="cab-vista">
     <div class="rot"><a class="miga" href="#iconologia">Iconografía e iconología</a> › Análisis de una obra</div>
-    <h2 id="ana-titulo">Análisis</h2>
+    <h2 id="ana-titulo" role="heading" aria-level="1" tabindex="-1">Análisis</h2>
     <p id="ana-intro">Una obra leída en los tres niveles de Erwin Panofsky: lo que se ve, lo que representa y lo que revela de su tiempo.</p>
   </div>
   <div id="ana-cuerpo"></div>
@@ -369,10 +369,11 @@
 <section class="vista" data-vista="imagenes" hidden>
   <div class="cab-vista">
     <div class="rot">Archivo</div>
-    <h2>Imágenes</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Imágenes</h2>
     <p>Todas las piezas del atlas en un solo índice. Cada una indica en qué montajes aparece; al elegir un montaje, este se abre con la pieza seleccionada.</p>
   </div>
   <div class="busca-img"><label class="rot" for="b-img">Buscar</label><input id="b-img" type="search" placeholder="Título, autor o año" autocomplete="off"></div>
+  <p class="rot img-cuenta" id="img-cuenta" aria-live="polite"></p>
   <div class="filtros" id="f-tipo"></div>
   <div class="filtros" id="f-gesto" role="group" aria-label="Filtrar por gesto"><span class="rot">Gesto según Latour</span></div>
   <p class="ayuda-gestos" id="ayuda-gestos"></p>
@@ -382,7 +383,7 @@
 <section class="vista" data-vista="investigaciones" hidden>
   <div class="cab-vista">
     <div class="rot">Archivo de investigaciones</div>
-    <h2>Investigaciones y proyectos afines</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Investigaciones y proyectos afines</h2>
     <p>Dos líneas: “arte y archivo” y “arte, estética y política” (desde Rancière). Artículos, libros y tesis reunidos en una revisión sistemática de literatura (primera ronda, 3 de diciembre de 2026). Cada registro lleva un resumen propio y su genealogía teórica.</p>
     <p class="propuesta">Esta sección se ordenará según los tres verbos con que Tobón et al. (2024) agrupan el arte de archivo: coleccionar, montar y movilizar.</p>
   </div>
@@ -410,7 +411,7 @@
 <section class="vista" data-vista="conceptos" hidden>
   <div class="cab-vista">
     <div class="rot">Escenarios de diálogo</div>
-    <h2>Conceptos</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Conceptos</h2>
     <p>Cuando un concepto del mapa reúne suficientes piezas y relaciones, se abre como subpágina propia: un espacio para pensarlo con sus autores, sus imágenes y sus preguntas.</p>
   </div>
   <div class="conceptos" id="lista-conceptos"></div>
@@ -419,7 +420,7 @@
 <section class="vista" data-vista="pathosformel" style="--c:var(--lima)" hidden>
   <div class="cab-vista esp-banda">
     <div class="rot"><a class="miga" href="#conceptos">Conceptos</a> › Escenario de diálogo</div>
-    <h2>Pathosformel</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Pathosformel</h2>
   </div>
   <div class="esp">
     <p class="lead">Un gesto intenso (el brazo que se alza, el cuerpo que corre, la cabeza sostenida en la mano) vuelve una y otra vez en imágenes separadas por siglos. Warburg llamó a esos gestos fórmulas del pathos: moldes de emoción que la cultura guarda y reactiva cuando los necesita.</p>
@@ -451,7 +452,7 @@
 <section class="vista" data-vista="espectro" style="--c:var(--azul)" hidden>
   <div class="cab-vista esp-banda">
     <div class="rot"><a class="miga" href="#conceptos">Conceptos</a> › Escenario de diálogo</div>
-    <h2>Espectro / hantología</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Espectro / hantología</h2>
   </div>
   <div class="esp">
     <p class="lead">Una imagen sobrevive a su soporte. El fresco se pierde, la revista se tira, el monumento se derriba, y la imagen vuelve en otro lugar, cambiada y a destiempo. Este espacio piensa el atlas desde esa idea: cada pieza que reaparece en varios estratos es una aparición, y el atlas mismo, como el de Warburg, puede leerse como una casa habitada por fantasmas.</p>
@@ -485,7 +486,7 @@
 
 <section class="vista" data-vista="arquitectura" hidden>
   <div class="arq">
-    <div><div class="rot">Constelación del sitio</div><h2>Cómo se recorre y cómo se trabaja</h2>
+    <div><div class="rot">Constelación del sitio</div><h2 role="heading" aria-level="1" tabindex="-1">Cómo se recorre y cómo se trabaja</h2>
       <p class="intro">Las secciones no cuelgan unas de otras: son estaciones de un mismo ciclo de trabajo, como fichas sobre una mesa de montaje. Cada círculo lleva el color de su página, y desde ahí salen las conexiones: lo que cada sección le pasa a las demás. La línea verde numerada es el ciclo. Una pieza llega y se ficha en Imágenes, recibe nombre en Conceptos, se relaciona y se monta en el Atlas, y se publica. Lo que aparece al recorrerla vuelve al Atlas como relación nueva. Investigaciones alimenta los nombres y los casos. Por eso la constelación nunca está terminada: crece con cada pieza y cada relación nueva, y el atlas se va armando mientras se trabaja. Toca o pasa el cursor por una sección para ver sus cruces; haz clic para ir.</p></div>
     <div class="sitio-k"><div class="k-scroll"><svg id="svg-sitio" viewBox="0 0 1000 560" role="img" aria-label="El recorrido de trabajo del atlas: recolectar, fichar en Imágenes, nombrar en Conceptos, relacionar y montar en el Atlas, publicar en Inicio; lo que se descubre vuelve a relacionarse"><defs><marker id="k-fl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#2e7a4c"/></marker><marker id="k-fl2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="#9a958b"/></marker></defs><g class="k-l" data-a="invest" data-b="conceptos"><path d="M824,133 Q724,173 623,153" fill="none" stroke="#9a958b" stroke-width="1" stroke-dasharray="3 5" marker-end="url(#k-fl2)"/><text x="724" y="150" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-style="italic" fill="#857e70">fuentes</text></g><g class="k-l" data-a="invest" data-b="atlas"><path d="M844,158 Q807,208 804,262" fill="none" stroke="#9a958b" stroke-width="1" stroke-dasharray="3 5" marker-end="url(#k-fl2)"/><text x="830" y="209" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-style="italic" fill="#857e70">casos</text></g><g class="k-l" data-a="como" data-b="inicio"><path d="M250,470 Q330,470 414,470" fill="none" stroke="#9a958b" stroke-width="1" stroke-dasharray="3 5" marker-end="url(#k-fl2)"/><text x="331" y="464" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10" font-style="italic" fill="#857e70">acceso</text></g><g class="k-l k-ruta" data-a="entrada" data-b="imagenes"><path d="M63,75 Q133,183 195,218" fill="none" stroke="#2e7a4c" stroke-width="2" marker-end="url(#k-fl)"/><circle cx="131" cy="165" r="11" fill="#fbfaf7" stroke="#2e7a4c" stroke-width="1.5"/><text x="131" y="169" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">1</text><text x="147" y="169" text-anchor="start" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">recolectar</text></g><g class="k-l k-ruta" data-a="imagenes" data-b="conceptos"><path d="M300,209 Q385,139 496,140" fill="none" stroke="#2e7a4c" stroke-width="2" marker-end="url(#k-fl)"/><circle cx="391" cy="157" r="11" fill="#fbfaf7" stroke="#2e7a4c" stroke-width="1.5"/><text x="391" y="161" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">3</text><text x="407" y="161" text-anchor="start" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">nombrar</text></g><g class="k-l k-ruta" data-a="conceptos" data-b="atlas"><path d="M621,160 Q714,192 764,272" fill="none" stroke="#2e7a4c" stroke-width="2" marker-end="url(#k-fl)"/><circle cx="703" cy="204" r="11" fill="#fbfaf7" stroke="#2e7a4c" stroke-width="1.5"/><text x="703" y="208" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">4</text><text x="719" y="208" text-anchor="start" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">relacionar</text></g><g class="k-l k-ruta" data-a="atlas" data-b="inicio"><path d="M750,376 Q660,459 526,467" fill="none" stroke="#2e7a4c" stroke-width="2" marker-end="url(#k-fl)"/><circle cx="649" cy="440" r="11" fill="#fbfaf7" stroke="#2e7a4c" stroke-width="1.5"/><text x="649" y="444" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">6</text><text x="665" y="444" text-anchor="start" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">publicar</text></g><g class="k-l k-ruta" data-a="inicio" data-b="atlas"><path d="M488,417 Q558,218 738,302" fill="none" stroke="#2e7a4c" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#k-fl)"/><circle cx="586" cy="289" r="11" fill="#fbfaf7" stroke="#2e7a4c" stroke-width="1.5"/><text x="586" y="293" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">7</text><text x="570" y="293" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="11" fill="#2e7a4c">descubrir</text></g><g><circle cx="48" cy="58" r="9" fill="none" stroke="#1c1c1b" stroke-dasharray="2 3"/><text x="64" y="50" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">una pieza llega</text><text x="64" y="64" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">(obra, fotograma, prensa…)</text></g><a href="#espectro"><line x1="560" y1="82" x2="520" y2="38" stroke="#cfcbc1"/><circle cx="516" cy="34" r="6" fill="#2fa8e0"/><text x="506" y="38" text-anchor="end" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">Espectro</text></a><a href="#pathosformel"><line x1="590" y1="88" x2="640" y2="40" stroke="#cfcbc1"/><circle cx="644" cy="36" r="6" fill="#2fa8e0"/><text x="656" y="40" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">Pathosformel</text></a><a href="#imagenes" class="k-n" data-n="imagenes"><circle cx="250" cy="250" r="58" fill="#6fd5c0"/><text x="250" y="256" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="22" fill="#1c1c1b">Imágenes</text><text x="250" y="325" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">2 · fichar</text></a><a href="#conceptos" class="k-n" data-n="conceptos"><circle cx="560" cy="140" r="58" fill="#2fa8e0"/><text x="560" y="146" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="22" fill="#1c1c1b">Conceptos</text><text x="560" y="215" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">términos · escenarios de diálogo</text></a><a href="#constelacion" class="k-n" data-n="atlas"><circle cx="800" cy="330" r="62" fill="#ff9e8c"/><text x="800" y="336" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="22" fill="#1c1c1b">Atlas</text><text x="800" y="409" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">5 · armar montajes</text></a><a href="#entrada" class="k-n" data-n="inicio"><circle cx="470" cy="470" r="50" fill="#f4b400"/><text x="470" y="476" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="22" fill="#1c1c1b">Inicio</text><text x="470" y="537" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">lo que ve quien visita</text></a><a href="#investigaciones" class="k-n" data-n="invest"><circle cx="880" cy="110" r="54" fill="#c9d930"/><text x="880" y="106" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="16" fill="#1c1c1b">Investigaciones</text><text x="880" y="124" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="14" fill="#1c1c1b">y proyectos afines</text><text x="880" y="181" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">la literatura</text></a><a href="#arquitectura" class="k-n" data-n="como"><circle cx="190" cy="470" r="54" fill="#ec55aa"/><text x="190" y="476" text-anchor="middle" font-family="Cormorant Garamond,Georgia,serif" font-size="16" fill="#1c1c1b">Cómo está hecho</text><text x="190" y="541" text-anchor="middle" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">esta página</text></a><a href="https://elverchaparro.com" class="k-wp"><rect x="640" y="500" width="176" height="40" fill="none" stroke="#1c1c1b" stroke-dasharray="4 4"/><text x="652" y="517" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">elverchaparro.com</text><text x="652" y="531" font-family="IBM Plex Mono,monospace" font-size="10.5" fill="#5f5c57">entra por Creación</text></a><path d="M640,512 L528,486" fill="none" stroke="#1c1c1b" stroke-dasharray="4 4" opacity=".6" marker-end="url(#k-fl2)"/></svg></div>
       <p class="s-nota">Verde: el ciclo de trabajo, con el número de cada paso. El paso 7, punteado, devuelve lo descubierto al paso 4. Gris: lo que una sección le pasa a otra.</p>
@@ -542,7 +543,7 @@
 <section class="vista" data-vista="mapa-sitio" hidden>
   <div class="cab-vista">
     <div class="rot">Orientación</div>
-    <h2>Mapa del sitio</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Mapa del sitio</h2>
     <p>Todas las secciones del atlas y cómo se conectan. Las imágenes entran por el archivo, se relacionan en los montajes, se apilan en el palimpsesto y se piensan con los conceptos y las investigaciones.</p>
   </div>
   <div class="mapa-sitio">
@@ -573,10 +574,10 @@
 <section class="vista" id="creditos" data-vista="creditos" hidden>
   <div class="cab-vista">
     <div class="rot">Atlas Iconoclash</div>
-    <h2>Créditos</h2>
+    <h2 role="heading" aria-level="1" tabindex="-1">Créditos</h2>
     </div>
   <div id="creditos-contenido" class="creditos">
-<p>Atlas Iconoclash es un proyecto de investigación y docencia sin ánimo de lucro. Las imágenes de otros autores se usan con fines académicos y siempre con su crédito. Solo se muestran las que están en dominio público o bajo licencia libre; las demás aparecen como un recuadro gris con su ficha hasta tener el permiso de quien tiene los derechos. Si eres titular de alguna de estas imágenes y quieres corregir un crédito o pedir que se retire, escribe a través de <a href="https://elverchaparro.com">elverchaparro.com</a>.</p>
+<p>Atlas Iconoclash es un proyecto de investigación y docencia sin ánimo de lucro. Las imágenes de otros autores se usan con fines académicos y siempre con su crédito. Se muestran las que están en dominio público o bajo licencia libre y, en un caso señalado (el relieve del Victoria and Albert Museum), una imagen reproducida con el permiso de uso educativo no comercial del museo, a 768 px como máximo; las demás aparecen como un recuadro gris con su ficha hasta tener el permiso de quien tiene los derechos. Si eres titular de alguna de estas imágenes y quieres corregir un crédito o pedir que se retire, escribe a través de <a href="https://elverchaparro.com">elverchaparro.com</a>.</p>
   <p>Sobre la exposición de referencia: Latour y Weibel (2002), ver Referencias en Inicio.</p>
 
   <h2>Imágenes publicadas</h2>
@@ -644,6 +645,100 @@
     </tbody>
   </table></div>
 
+  <h2>Imágenes del método de Panofsky</h2>
+  <p>Obras y comparaciones de las fichas de análisis en tres niveles (<a href="#iconologia">Iconografía e iconología</a>). Los recortes de detalle son del Atlas; la referencia a cada figura del libro está en la ficha de la obra.</p>
+  <div class="tabla-scroll"><table class="cred-tabla">
+    <thead>
+      <tr><th scope="col">Obra</th><th scope="col">Autor</th><th scope="col">Año</th><th scope="col">Fuente</th><th scope="col">Licencia</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>El encuentro (Bonjour Monsieur Courbet)</td>
+        <td>Gustave Courbet</td>
+        <td>1854</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File:Courbet_-_La_Rencontre_ou_Bonjour_M.Courbet,_1854,_868.1.23.jpg">Wikimedia Commons</a></td>
+        <td>Dominio público · Musée Fabre, Montpellier, vía Wikimedia Commons</td>
+      </tr>
+      <tr>
+        <td>La Última Cena</td>
+        <td>Leonardo da Vinci</td>
+        <td>c. 1495-1498</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg">Wikimedia Commons</a></td>
+        <td>Dominio público · vía Wikimedia Commons</td>
+      </tr>
+      <tr>
+        <td>La visión de los Reyes Magos (tríptico Bladelin)</td>
+        <td>Rogier van der Weyden</td>
+        <td>c. 1445-1450</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_The_Middelburg_Altar_-_Google_Art_Project.jpg">Wikimedia Commons</a></td>
+        <td>Dominio público · Google Arts &amp; Culture, vía Wikimedia Commons</td>
+      </tr>
+      <tr>
+        <td>Resurrección del joven de Naím</td>
+        <td>Escuela de Reichenau (Evangeliario de Otón III)</td>
+        <td>c. 1000</td>
+        <td><a href="https://www.digitale-sammlungen.de/view/bsb00096593?page=66">Bayerische Staatsbibliothek</a></td>
+        <td>Dominio público (Public Domain Mark) · Bayerische Staatsbibliothek</td>
+      </tr>
+      <tr>
+        <td>Judit con la cabeza de Holofernes (otra versión)</td>
+        <td>Francesco Maffei</td>
+        <td>siglo XVII</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File:Maffei_Judith.jpg">Wikimedia Commons</a></td>
+        <td>CC BY-SA 4.0 · Bigoldnance, vía Wikimedia Commons</td>
+      </tr>
+      <tr>
+        <td>Cabeza de san Juan Bautista en una fuente</td>
+        <td>Anónimo, Múnich</td>
+        <td>c. 1330</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File:Johannesschüssel_c1330.jpg">Wikimedia Commons</a></td>
+        <td>Dominio público · foto de Andreas Praefcke, vía Wikimedia Commons</td>
+      </tr>
+      <tr>
+        <td>Alegoría de la Prudencia</td>
+        <td>Tiziano y taller</td>
+        <td>c. 1550-1565</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File:Titian_-_Allegorie_der_Zeit.jpg">Wikimedia Commons</a></td>
+        <td>Dominio público · foto: National Gallery, Londres, vía Wikimedia Commons</td>
+      </tr>
+      <tr>
+        <td>Prudencia (PRVDENZA)</td>
+        <td>Taller de Desiderio da Settignano (atribución del museo)</td>
+        <td>finales del siglo XV</td>
+        <td><a href="https://collections.vam.ac.uk/item/O154719/">Victoria and Albert Museum</a></td>
+        <td>© Victoria and Albert Museum, Londres · uso no comercial</td>
+      </tr>
+      <tr>
+        <td>Sol (Apolo)</td>
+        <td>Jan Collaert II, a partir de Jan van der Straet (Stradanus)</td>
+        <td>c. 1587</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File%3ASol_%28BM_1957%2C0413.31%29.jpg">Wikimedia Commons</a></td>
+        <td>Dominio público · British Museum, vía Wikimedia Commons</td>
+      </tr>
+      <tr>
+        <td>Alegoría del Buen Consejo (friso)</td>
+        <td>Hubert Quellinus, según Artus Quellinus el Viejo</td>
+        <td>1663 (grabado)</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File:Deel_van_fries_op_schouw_in_Vroedschapskamer_van_het_Stadhuis_op_de_Dam,_RP-P-AO-22-2Q-1.jpg">Wikimedia Commons</a></td>
+        <td>CC0 · Rijksmuseum, Ámsterdam</td>
+      </tr>
+      <tr>
+        <td>Autorretrato</td>
+        <td>Tiziano</td>
+        <td>c. 1562</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File%3ATitian_-_Self-portrait_%28Museo_del_Prado%29.jpg">Wikimedia Commons</a></td>
+        <td>Dominio público · Museo del Prado, vía Wikimedia Commons</td>
+      </tr>
+      <tr>
+        <td>Mater Misericordiae</td>
+        <td>Tiziano y taller</td>
+        <td>c. 1573</td>
+        <td><a href="https://commons.wikimedia.org/wiki/File%3ATiziano_Vecellio_e_aiuti_-_Madonna_della_Misericordia_-_484_-_Galleria_Palatina.jpg">Wikimedia Commons</a></td>
+        <td>Dominio público · vía Wikimedia Commons</td>
+      </tr>
+    </tbody>
+  </table></div>
+
   <h2>Imágenes pendientes de permiso</h2>
   <p>Estas obras forman parte del atlas, pero su imagen no se muestra todavía. En su lugar hay un recuadro gris con la ficha.</p>
   <div class="tabla-scroll"><table class="cred-tabla">
@@ -690,7 +785,7 @@
   </table></div>
 
   <p>El corte de corbata no tiene imagen por decisión del proyecto: las fotografías que circulan son de víctimas reales.</p>
-  <p>Las imágenes bajo licencia CC BY-SA se reproducen reducidas y, en un caso, recortadas; esas versiones se publican bajo la misma licencia.</p>
+  <p>Las imágenes bajo licencia CC BY-SA se reproducen reducidas y, en algunos casos (el Nepomuceno y la Judit de Maffei), recortadas; esas versiones se publican bajo la misma licencia.</p>
   <h2 id="licencia">Licencia y autoría</h2>
   <p>Los textos, conceptos, fichas, montajes y la estructura de relaciones de Atlas Iconoclash son obra de <a href="https://elverchaparro.com">Elver Chaparro</a> y se publican bajo la licencia Creative Commons <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es" rel="license">Atribución-NoComercial-CompartirIgual 4.0 Internacional (CC BY-NC-SA 4.0)</a>: puede compartirse y adaptarse citando al autor, sin fines comerciales y con la misma licencia. Para citar: Chaparro, E. (2026). <i>Atlas Iconoclash</i> [Sitio web]. https://atlasiconoclash.org</p>
   <p>El código del sitio se publica con licencia <a href="https://opensource.org/license/mit">MIT</a>. Las imágenes de otros autores no están cubiertas por estas licencias: cada una conserva la suya, indicada en la tabla de arriba. Las fuentes tipográficas usan la licencia SIL Open Font License y d3 la licencia ISC.</p>
@@ -708,9 +803,9 @@
 
 <script src="assets/js/vendor/d3.min.js"></script>
 <script src="assets/js/orbis-datos.js?v=20261205a"></script>
-<script src="assets/js/atlas.js?v=20261207g"></script>
+<script src="assets/js/atlas.js?v=20261207h"></script>
 <script src="assets/js/mesa.js?v=20261205a"></script>
-<script src="assets/js/taxonomia.js?v=20261207l"></script>
-<script src="assets/js/analisis.js?v=20261207b"></script>
+<script src="assets/js/taxonomia.js?v=20261207m"></script>
+<script src="assets/js/analisis.js?v=20261207c"></script>
 </body>
 </html>

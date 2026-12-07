@@ -9,7 +9,8 @@
     { n: "02", nombre: "Iconográfico", pregunta: "¿Qué tema o historia representa?" },
     { n: "03", nombre: "Iconológico", pregunta: "¿Qué revela de su autor y de su época?" }
   ];
-  let datos = null;
+  let datos = null, primera = true;
+  const mini = s => (window.ATLAS_MINI ? window.ATLAS_MINI(s) : s);
 
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const sinPrefijo = t => String(t || "").replace(/^Nivel 0\d · [^.]+\.\s*/, "");
@@ -45,10 +46,11 @@
     return `<li><a href="#analisis/${esc(a.id)}">${esc(p.n || obra.nombre)}</a>${meta ? ` <span>${esc(meta)}</span>` : ""}</li>`;
   }
 
-  function columna(nodo, i) {
+  function columna(nodo, i, obraId) {
+    const cred = src => (window.ATLAS_CREDITO ? window.ATLAS_CREDITO(src, obraId) : "");
     const nv = NIVELES[i];
     const det = Array.isArray(nodo.detalles) && nodo.detalles.length
-      ? `<div class="ana-detalles">${nodo.detalles.map(([src, pie, forma]) => `<figure${forma === "ancho" ? ' class="ancho"' : ""}><button type="button" data-zoom="${esc(src)}" data-pie="${esc(pie)}" title="Ampliar"><img src="${esc(src)}" alt="Detalle: ${esc(pie)}" loading="lazy"></button><figcaption>${esc(pie)}</figcaption></figure>`).join("")}</div>` : "";
+      ? `<div class="ana-detalles">${nodo.detalles.map(([src, pie, forma]) => `<figure${forma === "ancho" ? ' class="ancho"' : ""}><button type="button" data-zoom="${esc(src)}" data-pie="${esc(pie)}" aria-label="Ampliar: ${esc(pie)}"><img src="${esc(mini(src))}" alt="" loading="lazy"></button><figcaption>${esc(pie)}${cred(src) ? `<span class="ana-cred">${esc(cred(src))}</span>` : ""}</figcaption></figure>`).join("")}</div>` : "";
     const guia = Array.isArray(nodo.guia) && nodo.guia.length
       ? `<dl class="ana-guia">${nodo.guia.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
     return `<article class="ana-col">
@@ -67,7 +69,8 @@
       dlg = document.createElement("dialog");
       dlg.id = "ana-zoom";
       dlg.className = "ana-zoom";
-      dlg.innerHTML = `<form method="dialog"><button aria-label="Cerrar">Cerrar ×</button></form><img alt=""><p></p>`;
+      dlg.setAttribute("aria-labelledby", "ana-zoom-pie");
+      dlg.innerHTML = `<form method="dialog"><button aria-label="Cerrar">Cerrar ×</button></form><div class="ana-zoom-lienzo"><img alt=""></div><p id="ana-zoom-pie"></p>`;
       dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
       document.body.appendChild(dlg);
     }
@@ -86,6 +89,7 @@
     const tit = document.getElementById("ana-titulo"), intro = document.getElementById("ana-intro");
     if (!a) {
       tit.textContent = "Análisis";
+      intro.textContent = "";
       cuerpo.innerHTML = `<p>No hay un análisis con ese nombre. Estos son los disponibles:</p><ul class="ana-indice">${lista.map(itemLista).join("")}</ul>`;
       return;
     }
@@ -97,7 +101,7 @@
     const otros = lista.filter(x => x.id !== a.id);
     cuerpo.innerHTML = `
       <div class="ana-obra">
-        ${src ? `<button type="button" class="ana-obra-img" data-zoom="${esc(src)}" data-pie="${esc((p.n || obra.nombre) + (p.autor ? " · " + p.autor : ""))}" title="Ampliar"><img src="${esc(src)}" alt="${esc(p.n || obra.nombre)}"></button>` : ""}
+        ${src ? `<button type="button" class="ana-obra-img" data-zoom="${esc(src)}" data-pie="${esc((p.n || obra.nombre) + (p.autor ? " · " + p.autor : ""))}" aria-label="Ampliar: ${esc(p.n || obra.nombre)}"><img src="${esc(src)}" alt="${esc(window.ATLAS_ALT && p.img ? window.ATLAS_ALT(p) : (p.n || obra.nombre))}"></button>` : ""}
         <div class="ana-obra-txt">
           <span class="rot">La obra</span>
           ${p.fuente ? `<p>${esc(p.fuente)}</p>` : ""}
@@ -109,14 +113,17 @@
           ${p.cred ? `<p class="ana-fuente"><b>Imagen y derechos.</b> ${esc(p.cred)}${p.ver ? ` <a href="${esc(p.ver)}" target="_blank" rel="noopener noreferrer">Ver la fuente ↗</a>` : ""}</p>` : ""}
         </div>
       </div>
-      <div class="ana-niveles">${a.cadena.slice(0, 3).map((n, i) => columna(n, i + 1)).join("")}</div>
+      <div class="ana-niveles">${a.cadena.slice(0, 3).map((n, i) => columna(n, i + 1, obra.pieza)).join("")}</div>
       <div class="ana-pie">
         <a href="#iconologia">← Volver al mapa de Iconografía e iconología</a>
-        <a href="#imagenes">Ver en Imágenes</a>
+        <a href="#imagenes/${esc(obra.pieza || "")}">Ver la obra en Imágenes</a>
       </div>
       ${otros.length ? `<div class="ana-otros"><span class="rot">Otros análisis</span><ul class="ana-indice">${otros.map(itemLista).join("")}</ul></div>` : ""}
     `;
     cuerpo.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => zoom(b.dataset.zoom, b.dataset.pie)));
+    // Al llegar desde otra vista u otra ficha: arriba y foco en el título.
+    if (!primera) { scrollTo(0, 0); tit.focus({ preventScroll: true }); }
+    primera = false;
   }
 
   async function pintarListaIco() {

@@ -994,3 +994,21 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
   .ana-col,.ana-col:first-child,.ana-col:last-child{padding:18px 0 10px}
   .ana-col+.ana-col{border-left:0;border-top:1px solid var(--linea)}
 }
+
+/* crédito de cada detalle o comparación en la ficha de análisis (2026-12-07) */
+.ana-cred{display:block;margin-top:2px;font-size:11px;line-height:1.35;color:var(--tenue)}
+/* ajustes de usabilidad (auditoría 2026-12-07) */
+.cons.modo-pila{overflow-x:clip}
+.cons.modo-pila .ficha{visibility:hidden;transition:transform .3s ease,opacity .3s,visibility 0s linear .3s}
+.cons.modo-pila.con-ficha .ficha{visibility:visible;transition:transform .3s ease,opacity .3s,visibility 0s}
+@media (max-width:760px){#modo-pila svg{max-width:100%}}
+.ana-zoom button{min-height:44px;min-width:44px}
+@media (max-width:760px){
+  .ana-zoom{max-width:100vw;max-height:100vh;width:100vw;margin:0;padding:8px}
+  .ana-zoom-lienzo{overflow:auto;max-height:78vh;-webkit-overflow-scrolling:touch}
+  .ana-zoom-lienzo img{max-width:none;max-height:none;width:auto;margin:0}
+}
+.img-cuenta{margin:6px 0 0}
+.pieza.pz-destacada{outline:2px solid var(--bermellon);outline-offset:4px}
+.pieza:focus{outline:2px solid var(--bermellon);outline-offset:4px}
+[role="heading"][tabindex="-1"]:focus,h2[tabindex="-1"]:focus{outline:none}

@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "nombre": "Iconografía e iconología (Erwin Panofsky)",
-  "descripcion": "Taxonomía en tres fases según El significado en las artes visuales (1955/1979): 01 Preiconografía (motivos) → 02 Iconografía (imágenes y alegorías) → 03 Iconología (síntomas culturales) → 04 Obra. La primera rama es un ejemplo guiado: la Alegoría de la Prudencia de Tiziano, que Panofsky analiza en el capítulo 4.",
+  "descripcion": "Taxonomía en tres fases según El significado en las artes visuales (1955/1979): 01 Preiconografía (motivos) → 02 Iconografía (imágenes y alegorías) → 03 Iconología (síntomas culturales) → 04 Obra. Las cinco primeras ramas son ejemplos guiados del libro: el saludo, la Última Cena, los Magos y la Judit (cap. 1) y la Alegoría de la Prudencia de Tiziano (cap. 4).",
   "niveles": [
     "01 Preiconografía",
     "02 Iconografía",
@@ -355,7 +355,7 @@
         "color": "#2F5D8A",
         "icono": "lupa",
         "ejemplo": true,
-        "resumen": "Nivel 01 · Preiconográfico. Una joven mira de frente al espectador. Sostiene una espada y una fuente sobre la que descansa la cabeza cortada de un hombre con barba, de ojos cerrados. Detrás, a la izquierda, asoman otras dos figuras. Hasta aquí no hay dificultad: cualquiera reconoce una espada, una fuente y una cabeza.",
+        "resumen": "Nivel 01 · Preiconográfico. Una joven mira de frente al espectador. Sostiene una espada y una fuente sobre la que descansa la cabeza cortada de un hombre con barba, de ojos cerrados. Detrás, a la izquierda, asoman otras dos figuras. La pintura que reproduce Panofsky (fig. 3) es otra versión de la misma composición, en la que Judit mira hacia arriba; la descripción vale para ambas. Hasta aquí no hay dificultad: cualquiera reconoce una espada, una fuente y una cabeza.",
         "guia": [
           [
             "Qué se mira",
@@ -380,7 +380,7 @@
             "La espada"
           ]
         ],
-        "fuente": "Panofsky (1979), cap. 1, p. 55, fig. 3.",
+        "fuente": "Panofsky (1979), cap. 1, p. 55, fig. 3. La imagen que muestra el Atlas es otra versión del tema pintada por Maffei, no la que reproduce el libro.",
         "analisis": "judit",
         "children": [
           {
@@ -418,7 +418,7 @@
                 "id": "icol-judit",
                 "nombre": "Lo que el tipo revela",
                 "nivel": 3,
-                "resumen": "Nivel 03 · Iconológico. Panofsky lleva la pregunta un paso más allá: por qué los pintores se sintieron autorizados a pasar la fuente de Salomé a Judit, pero no la espada de Judit a Salomé. Su respuesta habla de lo que una cultura considera digno: la espada era un atributo honroso, propio de Judit, de los mártires y de virtudes como la Justicia o la Fortaleza, y no convenía a una muchacha lasciva; la fuente con la cabeza era una imagen piadosa y familiar. Así, la elección de un objeto deja ver valores que el pintor no se propuso declarar.",
+                "resumen": "Nivel 03 · Iconológico. Panofsky resuelve la pregunta dentro de la historia de los tipos, es decir, todavía en el nivel 02: los pintores pasaron la fuente de Salomé a Judit, pero no la espada de Judit a Salomé, porque la espada era un atributo honroso, propio de Judit, de los mártires y de virtudes como la Justicia o la Fortaleza, y no convenía a una muchacha lasciva; y porque en los siglos XIV y XV la fuente con la cabeza del Bautista se había vuelto una imagen de devoción aislada, muy difundida en el norte. Lo que añade el Atlas: leer esa elección como síntoma de lo que una cultura considera digno o indigno de una imagen. Esa lectura no está en el libro.",
                 "guia": [
                   [
                     "Qué se busca",
@@ -426,11 +426,11 @@
                   ],
                   [
                     "Con qué se busca",
-                    "La intuición sintética, apoyada en la historia de los tipos y en la devoción de los siglos XIV a XVI."
+                    "La intuición sintética, apoyada en la historia de los tipos y en la devoción de los siglos XIV y XV."
                   ],
                   [
                     "Cómo se controla",
-                    "La historia de los síntomas culturales. Panofsky da la explicación en el cap. 1; leerla como síntoma de valores es una extensión del Atlas."
+                    "La historia de los síntomas culturales. Panofsky da la explicación en el cap. 1 (p. 56) como historia de los tipos; leerla como síntoma de valores es una extensión del Atlas."
                   ]
                 ],
                 "detalles": [
@@ -691,9 +691,9 @@
                     "id": "p-nepolengua",
                     "nombre": "La lengua cercenada",
                     "nivel": 4,
-                    "pieza": "nepolengua",
-                    "anio": "s. XVIII",
-                    "autor": "Detalle de talla"
+                    "pieza": "nepo-lengua",
+                    "anio": "siglo XVIII",
+                    "autor": "Anónimo neogranadino (detalle del retablo)"
                   }
                 ]
               }
@@ -773,7 +773,7 @@
                     "nivel": 4,
                     "pieza": "sudario",
                     "anio": "1997",
-                    "autor": "Turín / S. Pia"
+                    "autor": "Fotograma de video"
                   },
                   {
                     "id": "p-abraham",
@@ -781,7 +781,7 @@
                     "nivel": 4,
                     "pieza": "abraham",
                     "anio": "Trad. rabínica",
-                    "autor": "Sol Aronson"
+                    "autor": "Génesis Rabá 38:13"
                   }
                 ]
               },
@@ -796,8 +796,8 @@
                     "nombre": "Capilla de Nepomuceno",
                     "nivel": 4,
                     "pieza": "nepomuceno",
-                    "anio": "1730 / s. XVIII",
-                    "autor": "Catedral de Bogotá"
+                    "anio": "siglo XVIII",
+                    "autor": "Anónimo neogranadino"
                   },
                   {
                     "id": "p-mn79",
