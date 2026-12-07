@@ -33,7 +33,7 @@
   }
 
   // Modo editor: se activa con ?clave=<clave privada>. Aquí solo se guarda la
-  // huella SHA-256 de la clave, no la clave. Sale con ?editar=0.
+  // huella SHA-256 de la clave, no la clave. Queda recordado en este navegador; sale con ?editar=0.
   // Es una barrera de interfaz: las ediciones se guardan solo en el navegador.
   const EDITOR_KEY = "atlas_modo_editor";
   const EDITOR_HASH = "eeb57919dd72eeb4eb965f01b2bf8b6679b874ea0dd2f4713aec4534c6b88db8";
@@ -41,12 +41,12 @@
     try {
       const url = new URL(location.href);
       const q = url.searchParams;
-      if (q.get("editar") === "0") sessionStorage.removeItem(EDITOR_KEY);
+      if (q.get("editar") === "0") localStorage.removeItem(EDITOR_KEY);
       const clave = q.get("clave");
       if (clave && window.crypto && crypto.subtle) {
         const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(clave));
         const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
-        if (hex === EDITOR_HASH) sessionStorage.setItem(EDITOR_KEY, "1");
+        if (hex === EDITOR_HASH) localStorage.setItem(EDITOR_KEY, "1");
       }
       if (q.has("clave") || q.has("editar")) {
         q.delete("clave"); q.delete("editar");
@@ -55,7 +55,7 @@
     } catch (_) {}
   })();
   function esModoEditor() {
-    try { return sessionStorage.getItem(EDITOR_KEY) === "1"; } catch (_) { return false; }
+    try { return localStorage.getItem(EDITOR_KEY) === "1"; } catch (_) { return false; }
   }
 
   function crearTablero(cfg) {
