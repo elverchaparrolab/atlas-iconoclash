@@ -724,7 +724,7 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:760px) and (prefers-reduced-motion:reduce){.tabs,.b-menu span::before,.b-menu span::after,.cons .ficha{transition:none!important}}
 /* firma de autor */
 .firma-autor{display:flex;gap:18px;align-items:center;margin-top:22px;padding-top:16px;border-top:1px solid var(--linea)}
-.firma-autor img{width:128px;height:128px;object-fit:cover;object-position:center 20%;border-radius:4px;flex:none}
+.firma-autor img{width:148px;height:148px;object-fit:cover;object-position:center 20%;border-radius:4px;flex:none}
 .firma-autor div{display:grid;gap:2px;font-size:14px;line-height:1.35}
 .firma-autor b{font-family:var(--display);font-weight:500;font-size:22px}
 .firma-autor span:not(.rot){color:var(--tenue)}
