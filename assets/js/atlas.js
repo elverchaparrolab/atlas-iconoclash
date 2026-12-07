@@ -780,7 +780,7 @@ function ruta(forzar){
   const cambio=vistaPrev!==null&&(v!==vistaPrev||(v!=="constelacion"&&location.hash!==hashPrev));hashPrev=location.hash;
   if(cambio&&!pz)scrollTo(0,0);
   const t=v==="constelacion"&&mid&&MAPAS.find(x=>x.id===mid)?MAPAS.find(x=>x.id===mid).nombre:(TITULOS[v]||"");
-  document.title=t?t+" · Atlas Iconoclash":"Atlas Iconoclash · atlas de investigación-creación de Elver Chaparro";
+  document.title=t?t+" · Atlas Iconoclash":"Atlas Iconoclash · Elver Chaparro Cardozo";
   vistaPrev=v;
   dispatchEvent(new CustomEvent("atlas:vista",{detail:{vista:v}}));
   if(pz)setTimeout(()=>irAPieza(pz),0);
