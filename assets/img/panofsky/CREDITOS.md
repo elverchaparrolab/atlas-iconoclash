@@ -18,4 +18,21 @@
 
 Reducidas a 900-1280 px y recodificadas sin metadatos.
 
-**Sin versión abierta localizada en esta tanda** (figs. 29-41): relieve del taller de Rossellino (V&A), ms. Casanatense 1404, pavimento de Siena, grabados de Beger y Montfaucon, moneda de Caracalla con Serapis y el monstruo, mss. Reg. lat. 1290 y BnF fr. 143, medalla de Zacchi, frontispicio de Gaffurio, portada de Holbein para Eck, Cartari y Ripa en las ediciones que cita Panofsky. Quedan para buscar en los repositorios de cada institución (V&A, Gallica, DigiVatLib, Casanatense), que tienen sus propias condiciones de uso.
+## Tanda 2 (figs. 29-41)
+
+| Archivo | Obra | Figura en Panofsky (1979) | Fuente | Derechos |
+|---|---|---|---|---|
+| `prudenza-relieve-va.jpg` | *Prudencia* (PRVDENZA), relieve en arenisca gris, finales del siglo XV. El museo lo atribuye al taller de Desiderio da Settignano; Panofsky lo da como escuela de Rossellino. V&A 3004-1856. | fig. 29 | [V&A O154719](https://collections.vam.ac.uk/item/O154719/), imagen 2006AN7172 | © Victoria and Albert Museum. Uso educativo y no comercial según las condiciones del museo; no reutilizar con fines comerciales. |
+
+**Sin imagen reutilizable en esta tanda** (se buscaron el 2026-12-07):
+
+- fig. 30, ms. Casanatense 1404: no está digitalizado en abierto.
+- fig. 31, pavimento de Siena: solo hay un dibujo de Maccari del siglo XIX en el Fitzwilliam (CC BY-NC-ND), que no se pudo descargar.
+- figs. 32-33, estatuilla tricéfala de Serapis (Beger, Montfaucon): no está en las láminas de Beger 1702 ni en el tomo II-2 de Montfaucon digitalizados en Heidelberg (dominio público). Puede estar en el Suplemento de 1724, que no se pudo consultar.
+- fig. 34, moneda de Caracalla con Serapis y el monstruo: ejemplar en el British Museum (CC BY-NC-SA), web inaccesible desde aquí; las monedas alejandrinas de Commons muestran otra escena.
+- fig. 35, Vat. Reg. lat. 1290, fol. 1v: DigiVatLib, condiciones restrictivas.
+- fig. 36, BnF fr. 143, fol. 36v (Testard, *Apolo y las tres Gracias*): Gallica no respondió; la copia de utpictura18 es de baja resolución y prohíbe la reproducción.
+- fig. 37, medalla de Zacchi para Andrea Gritti: reverso sin confirmar en el Fitzwilliam.
+- fig. 38, frontispicio de Gaffurio: el escaneo de la BnF en Commons no incluye el grabado.
+- fig. 39, marca de impresor de Conrad Resch (Jacob Faber según Holbein): copia en la BSB, uso no comercial, pendiente.
+- figs. 40-41, Cartari (Padua 1603) y Ripa (Venecia 1645): la edición de Cartari no se halló; la de Ripa describe «Consiglio» sin grabado.

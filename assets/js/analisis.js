@@ -5,9 +5,9 @@
   const JSON_URL = "data/panofsky.json";
   const NIVELES = [
     null,
-    { n: "01", nombre: "Preiconográfico", pregunta: "¿Qué se ve?", color: "#2F5D8A" },
-    { n: "02", nombre: "Iconográfico", pregunta: "¿Qué tema o historia representa?", color: "#A87A09" },
-    { n: "03", nombre: "Iconológico", pregunta: "¿Qué revela de su autor y de su época?", color: "#8B3E85" }
+    { n: "01", nombre: "Preiconográfico", pregunta: "¿Qué se ve?" },
+    { n: "02", nombre: "Iconográfico", pregunta: "¿Qué tema o historia representa?" },
+    { n: "03", nombre: "Iconológico", pregunta: "¿Qué revela de su autor y de su época?" }
   ];
   let datos = null;
 
@@ -37,13 +37,12 @@
     return { p, src: p.img && IMG[p.img] ? IMG[p.img] : null };
   }
 
-  function tarjetaLista(a) {
+  // Entrada del índice editorial de análisis: título enlazado y autor · fecha.
+  function itemLista(a) {
     const obra = a.cadena[a.cadena.length - 1];
-    const { p, src } = pieza(obra);
-    return `<a class="ana-tarjeta" href="#analisis/${esc(a.id)}">
-      ${src ? `<img src="${esc(src)}" alt="" loading="lazy">` : ""}
-      <span><b>${esc(p.n || obra.nombre)}</b><small>${esc(p.autor || obra.autor || "")}${(p.fecha || obra.anio) ? " · " + esc(p.fecha || obra.anio) : ""}</small><em>Ver análisis en tres niveles →</em></span>
-    </a>`;
+    const { p } = pieza(obra);
+    const meta = `${p.autor || obra.autor || ""}${(p.fecha || obra.anio) ? " · " + (p.fecha || obra.anio) : ""}`;
+    return `<li><a href="#analisis/${esc(a.id)}">${esc(p.n || obra.nombre)}</a>${meta ? ` <span>${esc(meta)}</span>` : ""}</li>`;
   }
 
   function columna(nodo, i) {
@@ -52,8 +51,8 @@
       ? `<div class="ana-detalles">${nodo.detalles.map(([src, pie, forma]) => `<figure${forma === "ancho" ? ' class="ancho"' : ""}><button type="button" data-zoom="${esc(src)}" data-pie="${esc(pie)}" title="Ampliar"><img src="${esc(src)}" alt="Detalle: ${esc(pie)}" loading="lazy"></button><figcaption>${esc(pie)}</figcaption></figure>`).join("")}</div>` : "";
     const guia = Array.isArray(nodo.guia) && nodo.guia.length
       ? `<dl class="ana-guia">${nodo.guia.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
-    return `<article class="ana-col" style="--nv:${nv.color}">
-      <header><span class="ana-num">${nv.n}</span><div><span class="rot">${nv.nombre}</span><h3>${esc(nv.pregunta)}</h3></div></header>
+    return `<article class="ana-col">
+      <header><span class="rot"><span class="ana-num">${nv.n}</span> ${nv.nombre}</span><h3>${esc(nv.pregunta)}</h3></header>
       <h4>${esc(nodo.nombre)}</h4>
       <p>${esc(sinPrefijo(nodo.resumen))}</p>
       ${det}
@@ -87,7 +86,7 @@
     const tit = document.getElementById("ana-titulo"), intro = document.getElementById("ana-intro");
     if (!a) {
       tit.textContent = "Análisis";
-      cuerpo.innerHTML = `<p>No hay un análisis con ese nombre. Estos son los disponibles:</p><div class="ana-lista">${lista.map(tarjetaLista).join("")}</div>`;
+      cuerpo.innerHTML = `<p>No hay un análisis con ese nombre. Estos son los disponibles:</p><ul class="ana-indice">${lista.map(itemLista).join("")}</ul>`;
       return;
     }
     const obra = a.cadena[a.cadena.length - 1];
@@ -115,7 +114,7 @@
         <a href="#iconologia">← Volver al mapa de Iconografía e iconología</a>
         <a href="#imagenes">Ver en Imágenes</a>
       </div>
-      ${otros.length ? `<h3 class="ana-otros-t">Otros análisis</h3><div class="ana-lista">${otros.map(tarjetaLista).join("")}</div>` : ""}
+      ${otros.length ? `<div class="ana-otros"><span class="rot">Otros análisis</span><ul class="ana-indice">${otros.map(itemLista).join("")}</ul></div>` : ""}
     `;
     cuerpo.querySelectorAll("[data-zoom]").forEach(b => b.addEventListener("click", () => zoom(b.dataset.zoom, b.dataset.pie)));
   }
@@ -124,9 +123,9 @@
     const host = document.getElementById("ana-lista-ico");
     if (!host || host.dataset.listo) return;
     try {
-      host.innerHTML = analisis(await cargar()).map(tarjetaLista).join("");
+      host.innerHTML = analisis(await cargar()).map(itemLista).join("");
       host.dataset.listo = "1";
-    } catch (_) { /* sin datos: la franja queda vacía */ }
+    } catch (_) { /* sin datos: queda el enlace estático del HTML */ }
   }
 
   function alCambiar(v) {
