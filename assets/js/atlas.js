@@ -356,6 +356,7 @@ function resaltar(){if(!nodeSel)return;const v=new Set([sel]);visibles().links.f
 function abrirFicha(){if(modo==="pila"){document.getElementById("cons").classList.add("con-ficha");document.getElementById("b-cerrar-ficha").hidden=false;}}
 function cerrarFicha(){document.getElementById("cons").classList.remove("con-ficha");document.getElementById("b-cerrar-ficha").hidden=true;}
 document.getElementById("b-cerrar-ficha").addEventListener("click",cerrarFicha);
+document.getElementById("ficha").addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.style.display="none";},true);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("cons").classList.contains("con-ficha"))cerrarFicha();});
 function elegir(id){sel=id;abrirFicha();
   if(modo==="mapa"){const D=datosMapa(mapa);if(D.tieneFrag.has(id)&&!abiertos.has(id)){abiertos.add(id);dibujar();}else resaltar();}
@@ -373,7 +374,7 @@ function ficha(d){
   const en=(MAPA_DE[d.id]||[]);
   document.getElementById("anuncio-ficha").textContent="Ficha: "+d.n;document.getElementById("ficha").innerHTML=`<span class="rot">${d.id===mapa.centro?"Centro · ":""}${d.frag?"Fragmento · ":""}${TIPOS[d.t]}</span>
    <h2>${esc(d.n)}</h2>
-   ${d.img?`<img loading="lazy" width="320" height="220" src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}" onerror="this.style.display='none'">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
+   ${d.img?`<img loading="lazy" width="320" height="220" src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
    <dl>${fila("Referencia",d.ref)}${fila("Autor",d.autor)}${fila("Fecha",d.fecha)}${fila("Fuente",d.fuente)}${fila("Nota",d.nota)}${d.gesto?`<dt>Gesto según Latour</dt><dd>${esc(GESTOS[d.gesto])}${d.gestoNota?`<br><span style="color:var(--tenue)">${esc(d.gestoNota)}</span>`:""}<br><span style="color:var(--tenue);font-size:12px">Lectura provisional.</span></dd>`:""}${fila("Crédito",d.cred)}${(AFLORA[d.id]||[]).length?`<dt>Estrato</dt><dd>${AFLORA[d.id].map(i=>`<span class="chip-est" style="--est:var(--${ESTRATOS[i].id})">${ROM[i]} · ${ESTRATOS[i].nombre}</span>`).join(" ")}</dd>`:""}${(AFLORA[d.id]||[]).length>1?`<dt>Afloramiento</dt><dd>Nachleben: pervive en ${AFLORA[d.id].length} estratos</dd>`:""}${fila("Relaciones",String(GRADO[d.id]||0))}</dl>
    <div><span class="rot">Aparece en ${en.length} ${en.length===1?"montaje":"montajes"}</span><div class="enmapas">${en.map(m=>`<button data-mapa="${m.id}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("")}</div>${SUBPAG[d.id]?`<a class="btn-sub" href="#${SUBPAG[d.id]}" style="display:inline-block;text-decoration:none">Abrir la subpágina de ${esc(d.n)} →</a>`:""}</div>
    <div><span class="rot">Relaciones (${rels.length})</span>
