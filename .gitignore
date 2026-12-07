@@ -1,4 +1,6 @@
-fuentes/*.pdf
+# Material de trabajo local con derechos de terceros (no se publica)
+fuentes/*
+!fuentes/README.md
 
 # Enlace privado del modo editor
 .enlace-editor.txt
