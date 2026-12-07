@@ -828,7 +828,13 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .tax-nodo.n-4:hover .tax-obra-grupo{transform:scale(1.16)}
 .tax-lbl-op,.tax-lbl-dom,.tax-lbl-mec,.tax-lbl-obra,.tax-obra-sigla{pointer-events:none}
 .tax-nodo.n-4 image,.tax-nodo.n-4 .tax-obra-ficha{filter:drop-shadow(0 5px 12px rgba(0,0,0,.18))}
-.tax-tarjeta{box-sizing:border-box;position:absolute;top:14px;right:14px;width:min(340px,calc(100% - 28px));background:var(--tax-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--tax-card-borde);border-radius:10px;padding:14px 16px;color:var(--tax-fg);z-index:2;max-height:calc(100% - 28px);overflow-y:auto}
+.tax-lateral{position:absolute;top:14px;right:14px;bottom:14px;width:min(340px,calc(100% - 28px));z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:10px;pointer-events:none}
+.tax-tarjeta{box-sizing:border-box;position:relative;width:100%;background:var(--tax-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--tax-card-borde);border-radius:6px;padding:14px 16px;color:var(--tax-fg);flex:1 1 auto;min-height:0;overflow-y:auto;pointer-events:auto}
+.tax-herramientas{box-sizing:border-box;width:100%;background:var(--tax-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--tax-card-borde);border-radius:6px;padding:11px 14px;color:var(--tax-fg);display:grid;gap:8px;flex:0 0 auto;pointer-events:auto}
+.tax-herramientas .g-rot{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tax-tenue)}
+.tax-herr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tax-herr-grid button{font-family:var(--mono);font-size:10px;letter-spacing:.05em;padding:7px 8px;border-radius:3px;background:transparent;color:var(--tax-fg);border:1px solid var(--tax-card-borde);text-align:center;transition:background .15s ease,border-color .15s ease}
+.tax-herr-grid button:hover{background:var(--tax-fg);color:var(--tax-bg);border-color:var(--tax-fg)}
 .tax-ruta{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--tax-card-borde)}
 .tax-timeline{position:relative;display:grid;gap:8px;width:100%}
 .tax-timeline::before{content:"";position:absolute;left:13px;top:14px;bottom:14px;width:1.5px;background:var(--tax-card-borde)}
@@ -896,7 +902,8 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
   .tax-btn-fs{position:static;align-self:flex-start;margin:10px 10px 6px}
   .tax-hud{position:static;max-width:none;border-radius:0;border:0;border-top:1px solid var(--tax-card-borde);border-bottom:1px solid var(--tax-card-borde)}
   .tax-lienzo{height:460px;min-height:360px}
-  .tax-tarjeta{position:static;width:auto;max-height:none;border:0;border-top:1px solid var(--tax-card-borde);backdrop-filter:none}
+  .tax-lateral{position:static;width:auto;gap:0;pointer-events:auto}
+  .tax-tarjeta,.tax-herramientas{position:static;width:auto;max-height:none;border:0;border-radius:0;border-top:1px solid var(--tax-card-borde);backdrop-filter:none}
   .tax-escenario:fullscreen .tax-lienzo,.tax-escenario.ampliado .tax-lienzo{height:62vh}
 }
 @media (max-width:760px){

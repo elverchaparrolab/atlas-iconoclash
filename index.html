@@ -35,7 +35,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=IBM+Plex+Sans:wght@400;500&family=IBM+Plex+Mono:wght@400&display=swap">
-<link rel="stylesheet" href="assets/css/atlas.css?v=20261207a">
+<link rel="stylesheet" href="assets/css/atlas.css?v=20261207b">
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -254,23 +254,25 @@
         <button type="button" id="tax-tour" aria-pressed="false" title="Recorrido automático">▶ Recorrido</button>
         <button type="button" id="tax-tema-toggle" aria-pressed="false" title="Cambiar entre fondo claro y oscuro">Oscuro</button>
       </div>
-      <div class="tax-grupo tax-mas-wrap">
-        <button type="button" id="tax-agregar" title="Añadir una pieza nueva al tablero">+ Añadir</button>
-        <button type="button" id="tax-mas-btn" aria-expanded="false" aria-controls="tax-mas-menu" title="Más opciones">Más ▾</button>
-        <div class="tax-mas-menu" id="tax-mas-menu" hidden>
+    </div>
+    <div class="tax-lienzo" id="tax-lienzo">
+      <svg id="svg-taxonomia" role="img" aria-label="Grafo taxonómico de mecanismos visuales en cuatro niveles"></svg>
+    </div>
+    <div class="tax-lateral">
+      <aside class="tax-tarjeta" id="tax-tarjeta" aria-live="polite">
+        <div class="tax-ruta" id="tax-ruta"></div>
+        <div class="tax-cuerpo" id="tax-cuerpo"></div>
+      </aside>
+      <div class="tax-herramientas" role="group" aria-label="Archivo y herramientas del tablero">
+        <span class="g-rot">Banco y tablero</span>
+        <div class="tax-herr-grid">
+          <button type="button" id="tax-agregar">+ Añadir pieza</button>
           <button type="button" id="tax-centrar">Centrar vista</button>
           <button type="button" id="tax-limpiar">Restablecer nodos</button>
           <button type="button" id="tax-exportar">Exportar JSON</button>
         </div>
       </div>
     </div>
-    <div class="tax-lienzo" id="tax-lienzo">
-      <svg id="svg-taxonomia" role="img" aria-label="Grafo taxonómico de mecanismos visuales en cuatro niveles"></svg>
-    </div>
-    <aside class="tax-tarjeta" id="tax-tarjeta" aria-live="polite">
-      <div class="tax-ruta" id="tax-ruta"></div>
-      <div class="tax-cuerpo" id="tax-cuerpo"></div>
-    </aside>
   </div>
 </section>
 
@@ -295,23 +297,25 @@
         <button type="button" id="ico-tour" aria-pressed="false" title="Recorrido automático">▶ Recorrido</button>
         <button type="button" id="ico-tema-toggle" aria-pressed="false" title="Cambiar entre fondo claro y oscuro">Oscuro</button>
       </div>
-      <div class="tax-grupo tax-mas-wrap">
-        <button type="button" id="ico-agregar" title="Añadir una pieza nueva al tablero">+ Añadir</button>
-        <button type="button" id="ico-mas-btn" aria-expanded="false" aria-controls="ico-mas-menu" title="Más opciones">Más ▾</button>
-        <div class="tax-mas-menu" id="ico-mas-menu" hidden>
+    </div>
+    <div class="tax-lienzo" id="ico-lienzo">
+      <svg id="svg-iconologia" role="img" aria-label="Grafo taxonómico en tres fases de Erwin Panofsky"></svg>
+    </div>
+    <div class="tax-lateral">
+      <aside class="tax-tarjeta" id="ico-tarjeta" aria-live="polite">
+        <div class="tax-ruta" id="ico-ruta"></div>
+        <div class="tax-cuerpo" id="ico-cuerpo"></div>
+      </aside>
+      <div class="tax-herramientas" role="group" aria-label="Archivo y herramientas del tablero">
+        <span class="g-rot">Banco y tablero</span>
+        <div class="tax-herr-grid">
+          <button type="button" id="ico-agregar">+ Añadir pieza</button>
           <button type="button" id="ico-centrar">Centrar vista</button>
           <button type="button" id="ico-limpiar">Restablecer nodos</button>
           <button type="button" id="ico-exportar">Exportar JSON</button>
         </div>
       </div>
     </div>
-    <div class="tax-lienzo" id="ico-lienzo">
-      <svg id="svg-iconologia" role="img" aria-label="Grafo taxonómico en tres fases de Erwin Panofsky"></svg>
-    </div>
-    <aside class="tax-tarjeta" id="ico-tarjeta" aria-live="polite">
-      <div class="tax-ruta" id="ico-ruta"></div>
-      <div class="tax-cuerpo" id="ico-cuerpo"></div>
-    </aside>
   </div>
 </section>
 
