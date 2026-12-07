@@ -920,3 +920,10 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
   .tax-ficha-obra{grid-template-columns:68px minmax(0,1fr)}
   .tax-ficha-obra img,.tax-sin-img{width:68px;height:68px}
 }
+
+
+/* ---------- Unificación editorial de botones en todo Atlas Iconoclash ---------- */
+.selector button,.ctrl button:not(.t-est):not(.t-ojo),.filtros button,.mesa-barra button,.btn-sub,.btn-mesa,#b-ampliar,.ficha .rel button,.enmapas button,.m-acc button{border-radius:3px;padding:7px 12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.07em;text-transform:uppercase;background:var(--hoja);color:var(--texto);border:1px solid var(--linea);box-shadow:none;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.selector button:hover,.ctrl button:not(.t-est):not(.t-ojo):hover,.filtros button:hover,.mesa-barra button:hover,.btn-sub:hover,.btn-mesa:hover,#b-ampliar:hover,.ficha .rel button:hover,.enmapas button:hover,.m-acc button:hover{border-color:var(--texto);background:var(--hoja);color:var(--texto)}
+.selector button[aria-pressed="true"]:not(#botones-mapas button),.ctrl button[aria-pressed="true"]:not(.t-est):not(.t-ojo),.filtros button[aria-pressed="true"],.mesa-barra button[aria-pressed="true"],#b-ampliar[aria-pressed="true"],.enmapas button[aria-pressed="true"]{background:var(--hoja)!important;color:var(--texto)!important;border-color:var(--linea)!important;border-bottom:2px solid #992B25!important;box-shadow:none!important;font-weight:500}
+#botones-mapas button[aria-pressed="true"]{background:var(--hoja)!important;color:var(--texto)!important;border-color:var(--linea)!important;border-bottom:2px solid var(--lam,#992B25)!important;box-shadow:none!important;font-weight:500}
