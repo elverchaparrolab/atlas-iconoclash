@@ -36,3 +36,17 @@ Reducidas a 900-1280 px y recodificadas sin metadatos.
 - fig. 38, frontispicio de Gaffurio: el escaneo de la BnF en Commons no incluye el grabado.
 - fig. 39, marca de impresor de Conrad Resch (Jacob Faber según Holbein): copia en la BSB, uso no comercial, pendiente.
 - figs. 40-41, Cartari (Padua 1603) y Ripa (Venecia 1645): la edición de Cartari no se halló; la de Ripa describe “Consiglio” sin grabado.
+
+## Ejemplos del capítulo 1 (introducción al método)
+
+Fichas de análisis para los ejemplos con que Panofsky explica los tres niveles en el cap. 1 (pp. 45-58).
+
+| Archivo | Obra | Relación con el libro | Fuente | Derechos |
+|---|---|---|---|---|
+| `courbet-encuentro.jpg`, `courbet-mecenas.jpg`, `courbet-criado.jpg`, `courbet-pintor.jpg` | Gustave Courbet, *El encuentro (Bonjour Monsieur Courbet)*, 1854. Musée Fabre, Montpellier, 868.1.23. | Ilustra el ejemplo del saludo (pp. 45-46). El cuadro lo elige el Atlas; no está en el libro. | [Commons: Courbet - La Rencontre ou Bonjour M.Courbet, 1854, 868.1.23.jpg](https://commons.wikimedia.org/wiki/File:Courbet_-_La_Rencontre_ou_Bonjour_M.Courbet,_1854,_868.1.23.jpg) | Dominio público. |
+| `leonardo-ultima-cena.jpg`, `leonardo-cena-cristo.jpg`, `leonardo-cena-grupo.jpg` | Leonardo da Vinci, *La Última Cena*, c. 1495-1498. Santa Maria delle Grazie, Milán. | Ejemplo del texto (pp. 46, 49-50, 54); sin figura en el libro. | [Commons: Leonardo da Vinci - The Last Supper high res.jpg](https://commons.wikimedia.org/wiki/File:Leonardo_da_Vinci_-_The_Last_Supper_high_res.jpg) | Dominio público (PD-Art). |
+| `weyden-magos-ala.jpg`, `weyden-magos-nino.jpg`, `weyden-magos-reyes.jpg`, `weyden-triptico-bladelin.jpg` | Rogier van der Weyden, tríptico Bladelin (retablo de Middelburg), c. 1445-1450. Gemäldegalerie, Berlín. | fig. 1 (ala derecha). | [Commons: Rogier van der Weyden - The Middelburg Altar - Google Art Project.jpg](https://commons.wikimedia.org/wiki/File:Rogier_van_der_Weyden_-_The_Middelburg_Altar_-_Google_Art_Project.jpg) | Dominio público (PD-Art). |
+| `maffei-judit.jpg`, `maffei-judit-fuente.jpg`, `maffei-judit-espada.jpg` | Francesco Maffei, *Judit con la cabeza de Holofernes*, siglo XVII. Colección no indicada en la fuente. | fig. 3. | [Commons: Maffei Judith.jpg](https://commons.wikimedia.org/wiki/File:Maffei_Judith.jpg) | CC BY-SA 4.0, Bigoldnance. Baja resolución (866 × 1039 px). |
+| `johannesschussel-munich.jpg` | Cabeza de san Juan Bautista en una fuente, Múnich, c. 1330, arenisca. | Ejemplo del tipo de la fig. 4; no es la misma pieza. | [Commons: Johannesschüssel c1330.jpg](https://commons.wikimedia.org/wiki/File:Johannessch%C3%BCssel_c1330.jpg) | Dominio público (foto de Andreas Praefcke). |
+
+Sin imagen: fig. 2, miniatura de la resurrección del joven de Naím del Evangeliario de Otón III (Múnich, BSB, Clm 4453). No está en Commons; queda solo citada en la guía del nivel 01 de los Magos.

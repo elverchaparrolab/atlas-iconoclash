@@ -14,6 +14,448 @@
     "nivel": 0,
     "children": [
       {
+        "id": "pre-saludo",
+        "nombre": "Ejemplo · Un hombre se quita el sombrero",
+        "nivel": 1,
+        "color": "#2F5D8A",
+        "icono": "lupa",
+        "ejemplo": true,
+        "resumen": "Nivel 01 · Preiconográfico. Se describe solo lo que se ve. En un camino de tierra, bajo un cielo claro, un caminante con barba, mochila y un bastón largo se detiene frente a dos hombres bien vestidos y un perro. Los dos hombres tienen el sombrero en la mano; uno baja la cabeza, el otro tiende el brazo. El caminante también sostiene su sombrero, pero levanta la cabeza. Al fondo pasa una diligencia. Panofsky abre el libro con este gesto: reconocer a un hombre y el acto de descubrirse es la significación fáctica; notar si el gesto es amistoso, indiferente u hostil es la significación expresiva.",
+        "guia": [
+          [
+            "Qué se mira",
+            "Formas, figuras, objetos y gestos: el mundo de los motivos (significación primaria o natural)."
+          ],
+          [
+            "Con qué se mira",
+            "La experiencia práctica: reconocer personas, objetos y gestos, y con cierta empatía, el tono de esos gestos."
+          ],
+          [
+            "Cómo se controla",
+            "La historia del estilo: Courbet pinta con el realismo de mediados del siglo XIX, así que el camino, la luz y la ropa se leen como un lugar y un momento reales."
+          ]
+        ],
+        "detalles": [
+          [
+            "assets/img/panofsky/courbet-mecenas.jpg",
+            "Hombre de barba rojiza: brazo tendido, sombrero en la mano"
+          ],
+          [
+            "assets/img/panofsky/courbet-criado.jpg",
+            "Hombre de cabeza baja, sombrero en la mano"
+          ],
+          [
+            "assets/img/panofsky/courbet-pintor.jpg",
+            "Caminante: cabeza alta, sombrero bajado"
+          ]
+        ],
+        "fuente": "Panofsky, El significado en las artes visuales (Alianza, 1979), cap. 1, pp. 45-46: el ejemplo del saludo. El cuadro de Courbet lo elige el Atlas para ilustrarlo; no está en el libro.",
+        "analisis": "saludo",
+        "children": [
+          {
+            "id": "ico-saludo",
+            "nombre": "Un saludo cortés: el encuentro",
+            "nivel": 2,
+            "resumen": "Nivel 02 · Iconográfico. Quitarse el sombrero no es solo un movimiento: es un saludo. Panofsky explica que esa forma de saludo es propia del mundo occidental y sobrevive de la caballería medieval, cuando los hombres de armas se quitaban el yelmo para mostrar intenciones pacíficas. Quien no conozca esa costumbre verá un movimiento, no una cortesía. Con la convención reconocida, el tema tiene nombre: el coleccionista Alfred Bruyas y su criado Calas reciben al pintor Gustave Courbet, que llega a Montpellier en 1854. El título con que se conoce el cuadro, El encuentro o Bonjour Monsieur Courbet, lo confirma.",
+            "guia": [
+              [
+                "Qué se mira",
+                "Temas, historias, alegorías y convenciones (significación secundaria o convencional)."
+              ],
+              [
+                "Con qué se mira",
+                "El conocimiento de costumbres y textos: el código del saludo y los datos de la visita de Courbet a Bruyas."
+              ],
+              [
+                "Cómo se controla",
+                "La historia de los tipos: Meyer Schapiro mostró que la composición sigue una estampa popular del Judío errante saludado por dos burgueses."
+              ]
+            ],
+            "detalles": [
+              [
+                "assets/img/panofsky/courbet-mecenas.jpg",
+                "El coleccionista Alfred Bruyas saluda"
+              ],
+              [
+                "assets/img/panofsky/courbet-criado.jpg",
+                "Calas, el criado, se descubre con la cabeza baja"
+              ]
+            ],
+            "fuente": "Panofsky (1979), cap. 1, p. 46. Para el tipo: M. Schapiro, “Courbet and Popular Imagery”, Journal of the Warburg and Courtauld Institutes, 4 (1941).",
+            "children": [
+              {
+                "id": "icol-saludo",
+                "nombre": "El artista que no se inclina",
+                "nivel": 3,
+                "resumen": "Nivel 03 · Iconológico. Panofsky dice que el mismo saludo puede revelar, sin que quien saluda se lo proponga, una personalidad formada por su siglo, su clase y su cultura. Un solo gesto no basta para retratarla, pero la contiene de forma implícita. En el cuadro, los dos burgueses se descubren y uno baja la mirada; el pintor sostiene el sombrero, pero mantiene la cabeza alta y el perfil firme, a la altura de su mecenas. Leído como síntoma, el saludo deja ver la posición que el artista realista reclamaba hacia 1850: no la de un servidor del patrono, sino la de su igual. Es una conjetura que hay que contrastar con otros documentos de Courbet.",
+                "guia": [
+                  [
+                    "Qué se busca",
+                    "El contenido: la actitud de una persona, una época o una clase que la obra condensa sin proponérselo (valores simbólicos)."
+                  ],
+                  [
+                    "Con qué se busca",
+                    "La intuición sintética, apoyada en documentos: la relación de Courbet con Bruyas, sus cartas y su programa realista, y El taller del pintor (1855)."
+                  ],
+                  [
+                    "Cómo se controla",
+                    "La historia de los síntomas culturales. Esta lectura del cuadro es del Atlas, siguiendo el ejemplo del saludo de Panofsky; no está en el libro."
+                  ]
+                ],
+                "detalles": [
+                  [
+                    "assets/img/panofsky/courbet-pintor.jpg",
+                    "El pintor: sombrero bajado, cabeza alta"
+                  ],
+                  [
+                    "assets/img/panofsky/courbet-mecenas.jpg",
+                    "El mecenas"
+                  ]
+                ],
+                "fuente": "Panofsky (1979), cap. 1, pp. 46-47.",
+                "children": [
+                  {
+                    "id": "p-saludo",
+                    "nombre": "El encuentro (Bonjour Monsieur Courbet)",
+                    "pieza": "courbet_encuentro",
+                    "anio": "1854",
+                    "autor": "Gustave Courbet",
+                    "nivel": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pre-ultima-cena",
+        "nombre": "Ejemplo · Trece hombres a la mesa",
+        "nivel": 1,
+        "color": "#2F5D8A",
+        "icono": "lupa",
+        "ejemplo": true,
+        "resumen": "Nivel 01 · Preiconográfico. En una sala con techo de casetones, tapices en las paredes y tres ventanas al fondo, trece hombres están sentados del mismo lado de una mesa larga con mantel, panes, platos y copas. El del centro, con los brazos abiertos sobre la mesa, queda solo, recortado contra la ventana; los demás se agrupan de tres en tres y reaccionan con gestos de sorpresa, protesta o duda. Panofsky lo resume así: un grupo de trece hombres sentados en torno a una mesa. Quien no conociera los Evangelios, dice, solo vería una comida en un ambiente tenso.",
+        "guia": [
+          [
+            "Qué se mira",
+            "Formas, figuras, objetos y gestos: el mundo de los motivos (significación primaria o natural)."
+          ],
+          [
+            "Con qué se mira",
+            "La experiencia práctica: reconocer personas, objetos y gestos, y con cierta empatía, el tono de esos gestos."
+          ],
+          [
+            "Cómo se controla",
+            "La historia del estilo: la perspectiva del Renacimiento hace que la sala se lea como un espacio real y que todas sus líneas lleven a la figura del centro."
+          ]
+        ],
+        "detalles": [
+          [
+            "assets/img/panofsky/leonardo-cena-cristo.jpg",
+            "Figura central con los brazos abiertos"
+          ],
+          [
+            "assets/img/panofsky/leonardo-cena-grupo.jpg",
+            "Un grupo de tres que se inclina y gesticula"
+          ]
+        ],
+        "fuente": "Panofsky (1979), cap. 1, pp. 49-50 y 54.",
+        "analisis": "ultima-cena",
+        "children": [
+          {
+            "id": "ico-ultima-cena",
+            "nombre": "La Última Cena",
+            "nivel": 2,
+            "resumen": "Nivel 02 · Iconográfico. Un grupo de figuras sentadas a la mesa en cierta disposición y con ciertas actitudes representa la Última Cena: es uno de los ejemplos con que Panofsky define la significación convencional. Para reconocerla hace falta un texto, y Panofsky remite al Evangelio de san Juan (13, 21 y ss.), donde Cristo anuncia que uno de los que comen con él lo va a entregar. Los gestos de los apóstoles responden a ese anuncio. Junto a Cristo, a su derecha, Juan se inclina, Pedro se adelanta y Judas se echa hacia atrás con la bolsa en la mano.",
+            "guia": [
+              [
+                "Qué se mira",
+                "Temas, historias, alegorías y convenciones (significación secundaria o convencional)."
+              ],
+              [
+                "Con qué se mira",
+                "Las fuentes literarias: los Evangelios, en especial Juan 13, 21-26."
+              ],
+              [
+                "Cómo se controla",
+                "La historia de los tipos: cómo se representó la Cena antes de Leonardo, con Judas aislado al otro lado de la mesa o con san Juan dormido sobre el pecho de Cristo, grupo que, según Panofsky, se separó de la Cena como imagen de devoción."
+              ]
+            ],
+            "detalles": [
+              [
+                "assets/img/panofsky/leonardo-cena-cristo.jpg",
+                "Cristo anuncia la traición"
+              ],
+              [
+                "assets/img/panofsky/leonardo-cena-grupo.jpg",
+                "Juan, Judas y Pedro, a la derecha de Cristo"
+              ]
+            ],
+            "fuente": "Panofsky (1979), cap. 1, pp. 46, 54 y 56-57.",
+            "children": [
+              {
+                "id": "icol-ultima-cena",
+                "nombre": "Un síntoma del Alto Renacimiento",
+                "nivel": 3,
+                "resumen": "Nivel 03 · Iconológico. Panofsky usa este fresco para marcar el paso al tercer nivel. Mientras decimos que representa a trece hombres y que ese grupo es la Última Cena, tratamos la obra en cuanto tal. Cuando intentamos comprenderla como documento de la personalidad de Leonardo, de la civilización del Alto Renacimiento italiano o de una sensibilidad religiosa particular, la tratamos como síntoma de algo distinto, que se expresa también en muchos otros síntomas. Panofsky no desarrolla esa lectura en el libro: deja el ejemplo como modelo de la pregunta iconológica.",
+                "guia": [
+                  [
+                    "Qué se busca",
+                    "El contenido: la actitud de una persona, una época o una clase que la obra condensa sin proponérselo (valores simbólicos)."
+                  ],
+                  [
+                    "Con qué se busca",
+                    "La intuición sintética, confrontada con otros documentos de la época: los escritos de Leonardo, la teoría del arte de su tiempo y la vida del convento dominico que encargó el fresco."
+                  ],
+                  [
+                    "Cómo se controla",
+                    "La historia de los síntomas culturales. Panofsky plantea la pregunta, pero no la responde en este libro."
+                  ]
+                ],
+                "detalles": [
+                  [
+                    "assets/img/panofsky/leonardo-ultima-cena.jpg",
+                    "La obra entera: todo converge en el centro",
+                    "ancho"
+                  ]
+                ],
+                "fuente": "Panofsky (1979), cap. 1, pp. 49-50.",
+                "children": [
+                  {
+                    "id": "p-ultima-cena",
+                    "nombre": "La Última Cena",
+                    "pieza": "leonardo_cena",
+                    "anio": "c. 1495-1498",
+                    "autor": "Leonardo da Vinci",
+                    "nivel": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pre-magos",
+        "nombre": "Ejemplo · Un niño en el cielo",
+        "nivel": 1,
+        "color": "#2F5D8A",
+        "icono": "lupa",
+        "ejemplo": true,
+        "resumen": "Nivel 01 · Preiconográfico. En un paisaje con colinas, árboles y una ciudad al fondo, tres hombres con ropas lujosas, uno arrodillado, miran hacia arriba. En el cielo hay un niño desnudo rodeado de rayos dorados, sin ningún apoyo visible. Panofsky usa este cuadro para mostrar que incluso describir lo que se ve tiene trampa: el halo no basta para saber que el niño es una aparición, porque halos parecidos rodean al Niño en escenas donde está presente de verdad. Lo que lo prueba es que flota sin soporte en una pintura realista.",
+        "guia": [
+          [
+            "Qué se mira",
+            "Formas, figuras, objetos y gestos: el mundo de los motivos (significación primaria o natural)."
+          ],
+          [
+            "Con qué se mira",
+            "La experiencia práctica: reconocer personas, objetos y gestos, y con cierta empatía, el tono de esos gestos."
+          ],
+          [
+            "Cómo se controla",
+            "La historia del estilo. En una miniatura del Evangeliario de Otón III (hacia el año 1000, Staatsbibliothek de Múnich) una ciudad entera flota en el vacío y no es ningún milagro: ese fondo no se pensaba como espacio real. En la pintura flamenca del siglo XV, que sí lo piensa así, flotar significa aparición (Panofsky, fig. 2)."
+          ]
+        ],
+        "detalles": [
+          [
+            "assets/img/panofsky/weyden-magos-nino.jpg",
+            "Niño en el cielo, sin apoyo"
+          ],
+          [
+            "assets/img/panofsky/weyden-magos-reyes.jpg",
+            "Tres hombres miran hacia arriba"
+          ]
+        ],
+        "fuente": "Panofsky (1979), cap. 1, pp. 52-54, figs. 1-2.",
+        "analisis": "magos",
+        "children": [
+          {
+            "id": "ico-magos",
+            "nombre": "La visión de los Reyes Magos",
+            "nivel": 2,
+            "resumen": "Nivel 02 · Iconográfico. Con el tema ya nombrado: los tres Reyes Magos ven en Oriente la estrella con forma de niño que les anuncia el nacimiento de Cristo. Es el ala derecha del tríptico que Pieter Bladelin encargó a Rogier van der Weyden para la iglesia de Middelburg, en Flandes, hoy en la Gemäldegalerie de Berlín (el Kaiser Friedrich Museum que cita Panofsky). El ala izquierda muestra a la Sibila de Tíbur anunciando la venida de Cristo al emperador Augusto; el centro, la Natividad.",
+            "guia": [
+              [
+                "Qué se mira",
+                "Temas, historias, alegorías y convenciones (significación secundaria o convencional)."
+              ],
+              [
+                "Con qué se mira",
+                "Las fuentes literarias: el Evangelio de Mateo (2, 1-12) y las tradiciones medievales sobre la estrella de los Magos, recogidas en la Leyenda dorada."
+              ],
+              [
+                "Cómo se controla",
+                "La historia de los tipos: cómo se representaron la estrella y la visión de los Magos en otros retablos de los Países Bajos."
+              ]
+            ],
+            "detalles": [
+              [
+                "assets/img/panofsky/weyden-triptico-bladelin.jpg",
+                "Tríptico Bladelin completo: Augusto y la Sibila, la Natividad y la visión de los Magos",
+                "ancho"
+              ],
+              [
+                "assets/img/panofsky/weyden-magos-nino.jpg",
+                "La estrella con forma de niño"
+              ]
+            ],
+            "fuente": "Panofsky (1979), cap. 1, p. 52, fig. 1.",
+            "children": [
+              {
+                "id": "icol-magos",
+                "nombre": "Lo milagroso en un mundo real",
+                "nivel": 3,
+                "resumen": "Nivel 03 · Iconológico. Panofsky no hace la lectura iconológica de este cuadro: lo usa para el primer nivel. Pero su contraste con la miniatura otoniana deja la pregunta planteada. La pintura flamenca del siglo XV construye un espacio tan real que lo milagroso tiene que aparecer como una excepción visible dentro de él. Panofsky estudió esa unión de realismo y sentido religioso en Early Netherlandish Painting (1953); leída como síntoma, hablaría de la piedad y de la visión del mundo de los Países Bajos borgoñones.",
+                "guia": [
+                  [
+                    "Qué se busca",
+                    "El contenido: la actitud de una persona, una época o una clase que la obra condensa sin proponérselo (valores simbólicos)."
+                  ],
+                  [
+                    "Con qué se busca",
+                    "La intuición sintética, apoyada en documentos: el encargo de Pieter Bladelin para Middelburg y otros retablos de Van der Weyden."
+                  ],
+                  [
+                    "Cómo se controla",
+                    "La historia de los síntomas culturales. Este paso no está en el capítulo 1: es una propuesta del Atlas para completar el ejemplo."
+                  ]
+                ],
+                "detalles": [
+                  [
+                    "assets/img/panofsky/weyden-magos-ala.jpg",
+                    "El ala completa de la visión de los Magos"
+                  ]
+                ],
+                "fuente": "Panofsky (1979), cap. 1, pp. 52-54; E. Panofsky, Early Netherlandish Painting (Cambridge, Mass., 1953).",
+                "children": [
+                  {
+                    "id": "p-magos",
+                    "nombre": "La visión de los Reyes Magos (tríptico Bladelin)",
+                    "pieza": "weyden_magos",
+                    "anio": "c. 1445-1450",
+                    "autor": "Rogier van der Weyden",
+                    "nivel": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pre-judit",
+        "nombre": "Ejemplo · Una joven con espada y fuente",
+        "nivel": 1,
+        "color": "#2F5D8A",
+        "icono": "lupa",
+        "ejemplo": true,
+        "resumen": "Nivel 01 · Preiconográfico. Una joven mira de frente al espectador. Sostiene una espada y una fuente sobre la que descansa la cabeza cortada de un hombre con barba, de ojos cerrados. Detrás, a la izquierda, asoman otras dos figuras. Hasta aquí no hay dificultad: cualquiera reconoce una espada, una fuente y una cabeza.",
+        "guia": [
+          [
+            "Qué se mira",
+            "Formas, figuras, objetos y gestos: el mundo de los motivos (significación primaria o natural)."
+          ],
+          [
+            "Con qué se mira",
+            "La experiencia práctica: reconocer personas, objetos y gestos, y con cierta empatía, el tono de esos gestos."
+          ],
+          [
+            "Cómo se controla",
+            "La historia del estilo: la pincelada suelta y el color cálido de la pintura veneciana del siglo XVII."
+          ]
+        ],
+        "detalles": [
+          [
+            "assets/img/panofsky/maffei-judit-fuente.jpg",
+            "La fuente con la cabeza"
+          ],
+          [
+            "assets/img/panofsky/maffei-judit-espada.jpg",
+            "La espada"
+          ]
+        ],
+        "fuente": "Panofsky (1979), cap. 1, p. 55, fig. 3.",
+        "analisis": "judit",
+        "children": [
+          {
+            "id": "ico-judit",
+            "nombre": "¿Salomé o Judit?",
+            "nivel": 2,
+            "resumen": "Nivel 02 · Iconográfico. El cuadro se había publicado como Salomé con la cabeza de san Juan Bautista, porque la Biblia dice que a Salomé le entregaron la cabeza en una fuente. Pero Salomé no decapitó al Bautista: la espada sobra. Judit sí decapitó a Holofernes con sus manos, pero el texto dice que metió la cabeza en una bolsa: la fuente sobra. Los textos solos no deciden. Panofsky resuelve el caso con la historia de los tipos: hay varias Judit con fuente en Alemania y el norte de Italia en el siglo XVI, y ninguna Salomé con espada. El cuadro representa a Judit.",
+            "guia": [
+              [
+                "Qué se mira",
+                "Temas, historias, alegorías y convenciones (significación secundaria o convencional)."
+              ],
+              [
+                "Con qué se mira",
+                "Las fuentes literarias: Marcos 6, 14-29 y Mateo 14, 1-12 (Salomé) y el libro de Judit, 13."
+              ],
+              [
+                "Cómo se controla",
+                "La historia de los tipos: la fuente pasó a Judit porque la cabeza del Bautista en una fuente era una imagen de devoción muy difundida en el norte (Panofsky, fig. 4); la espada no pasó a Salomé."
+              ]
+            ],
+            "detalles": [
+              [
+                "assets/img/panofsky/maffei-judit-fuente.jpg",
+                "La fuente: viene de Salomé"
+              ],
+              [
+                "assets/img/panofsky/johannesschussel-munich.jpg",
+                "Comparación: cabeza de san Juan Bautista en una fuente, Múnich, c. 1330 (ejemplo del tipo, no es la fig. 4 del libro)"
+              ]
+            ],
+            "fuente": "Panofsky (1979), cap. 1, pp. 55-56, figs. 3-4.",
+            "children": [
+              {
+                "id": "icol-judit",
+                "nombre": "Lo que el tipo revela",
+                "nivel": 3,
+                "resumen": "Nivel 03 · Iconológico. Panofsky lleva la pregunta un paso más allá: por qué los pintores se sintieron autorizados a pasar la fuente de Salomé a Judit, pero no la espada de Judit a Salomé. Su respuesta habla de lo que una cultura considera digno: la espada era un atributo honroso, propio de Judit, de los mártires y de virtudes como la Justicia o la Fortaleza, y no convenía a una muchacha lasciva; la fuente con la cabeza era una imagen piadosa y familiar. Así, la elección de un objeto deja ver valores que el pintor no se propuso declarar.",
+                "guia": [
+                  [
+                    "Qué se busca",
+                    "El contenido: la actitud de una persona, una época o una clase que la obra condensa sin proponérselo (valores simbólicos)."
+                  ],
+                  [
+                    "Con qué se busca",
+                    "La intuición sintética, apoyada en la historia de los tipos y en la devoción de los siglos XIV a XVI."
+                  ],
+                  [
+                    "Cómo se controla",
+                    "La historia de los síntomas culturales. Panofsky da la explicación en el cap. 1; leerla como síntoma de valores es una extensión del Atlas."
+                  ]
+                ],
+                "detalles": [
+                  [
+                    "assets/img/panofsky/maffei-judit-espada.jpg",
+                    "La espada: atributo de heroínas, mártires y virtudes"
+                  ],
+                  [
+                    "assets/img/panofsky/johannesschussel-munich.jpg",
+                    "La cabeza en la fuente: imagen de devoción"
+                  ]
+                ],
+                "fuente": "Panofsky (1979), cap. 1, p. 56.",
+                "children": [
+                  {
+                    "id": "p-judit",
+                    "nombre": "Judit con la cabeza de Holofernes",
+                    "pieza": "maffei_judit",
+                    "anio": "siglo XVII",
+                    "autor": "Francesco Maffei",
+                    "nivel": 4
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
         "id": "pre-prudencia",
         "nombre": "Ejemplo · Tres rostros y tres animales",
         "nivel": 1,
