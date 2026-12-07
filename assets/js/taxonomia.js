@@ -125,10 +125,9 @@
       el("modal-cerrar").addEventListener("click", () => { modal.hidden = true; });
     }
 
-    function abrirPanelMosaico(nodo, dispInicial = "cuadrado") {
-      const modal = asegurarModal();
-      if (!modal) return;
-      modal.hidden = false;
+    function renderizarMosaicoEnPanel(nodo, dispInicial = "cuadrado") {
+      const host = el("mosaico-inline");
+      if (!host) return;
       const hojas = [];
       const recolectar = n => {
         if (n.depth === 4) hojas.push(n);
@@ -137,34 +136,36 @@
       recolectar(nodo);
 
       const P = piezasMap(), IMG = imgMap();
-      let disp = dispInicial;
-
-      const pintar = () => {
-        el("modal-titulo").textContent = `Panel: ${nodo.data.nombre} (${hojas.length} piezas)`;
-        el("modal-acc").innerHTML = `
-          <button type="button" data-d="vertical" aria-pressed="${disp === "vertical"}">Vertical</button>
-          <button type="button" data-d="cuadrado" aria-pressed="${disp === "cuadrado"}">Cuadrado</button>
-          <button type="button" data-d="horizontal" aria-pressed="${disp === "horizontal"}">Horizontal</button>
-          <button type="button" id="${PFX}-modal-cerrar">Cerrar ×</button>
-        `;
-        el("modal-cuerpo").innerHTML = `
-          <div class="tax-panel-grid" data-disp="${disp}">
-            ${hojas.map(h => {
-              const p = P[h.data.pieza] || {};
-              const src = p.img && IMG[p.img] ? IMG[p.img] : null;
-              return `<figure class="tax-panel-item">
-                ${src ? `<img src="${esc(src)}" alt="${esc(p.n || h.data.nombre)}" loading="lazy">` : `<div class="tax-panel-ph">${esc(p.n || h.data.nombre)}</div>`}
-                <figcaption>${esc(p.n || h.data.nombre)}<small>${esc(p.autor || h.data.autor || "")}${(p.fecha || h.data.anio) ? " · " + esc(p.fecha || h.data.anio) : ""}</small></figcaption>
-              </figure>`;
-            }).join("")}
-          </div>
-        `;
-        el("modal-acc").querySelectorAll("[data-d]").forEach(b => {
-          b.addEventListener("click", () => { disp = b.dataset.d; pintar(); });
-        });
-        el("modal-cerrar").addEventListener("click", () => { modal.hidden = true; });
-      };
-      pintar();
+      host.hidden = false;
+      host.innerHTML = `
+        <div class="tax-mosaico-head">
+          <span>Mosaico · ${esc(nodo.data.nombre)} (${hojas.length})</span>
+          <button type="button" id="${PFX}-mosaico-cerrar">Ocultar</button>
+        </div>
+        <div class="tax-panel-grid" data-disp="${dispInicial}">
+          ${hojas.map((h, i) => {
+            const p = P[h.data.pieza] || {};
+            const src = p.img && IMG[p.img] ? IMG[p.img] : null;
+            return `<figure class="tax-panel-item" data-idx="${i}">
+              ${src ? `<img src="${esc(src)}" alt="${esc(p.n || h.data.nombre)}" loading="lazy" style="cursor:zoom-in">` : `<div class="tax-panel-ph">${esc(p.n || h.data.nombre)}</div>`}
+              <figcaption>${esc(p.n || h.data.nombre)}<small>${esc(p.autor || h.data.autor || "")}${(p.fecha || h.data.anio) ? " · " + esc(p.fecha || h.data.anio) : ""}</small></figcaption>
+            </figure>`;
+          }).join("")}
+        </div>
+      `;
+      host.querySelectorAll("img").forEach(im => {
+        const fig = im.closest(".tax-panel-item");
+        const h = hojas[+(fig && fig.dataset.idx ? fig.dataset.idx : 0)];
+        const p = h ? (P[h.data.pieza] || {}) : {};
+        im.addEventListener("click", () => abrirVisorImagen(p.n || (h && h.data.nombre) || "", im.src, p.autor || (h && h.data.autor)));
+      });
+      const bCerrar = el("mosaico-cerrar");
+      if (bCerrar) bCerrar.addEventListener("click", () => {
+        host.hidden = true;
+        host.innerHTML = "";
+        el("cuerpo").querySelectorAll("[data-panel]").forEach(b => b.setAttribute("aria-pressed", "false"));
+      });
+      host.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
     function cargarPersonalizadas() {
@@ -335,10 +336,11 @@
         <div class="tax-mosaico-ctrl">
           <span class="g-rot">Armar panel con ${nodo.depth === 4 && nodo.parent ? "este grupo" : "esta selección"}</span>
           <div class="tax-mosaico-btns">
-            <button type="button" data-panel="vertical"><svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="1" width="6" height="4"/><rect x="2" y="7" width="6" height="4"/></svg>Vertical</button>
-            <button type="button" data-panel="cuadrado"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/></svg>Cuadrado</button>
-            <button type="button" data-panel="horizontal"><svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="2" width="5" height="6"/><rect x="8" y="2" width="5" height="6"/></svg>Horizontal</button>
+            <button type="button" data-panel="vertical" aria-pressed="false"><svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="1" width="6" height="4"/><rect x="2" y="7" width="6" height="4"/></svg>Vertical</button>
+            <button type="button" data-panel="cuadrado" aria-pressed="false"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/></svg>Cuadrado</button>
+            <button type="button" data-panel="horizontal" aria-pressed="false"><svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="2" width="5" height="6"/><rect x="8" y="2" width="5" height="6"/></svg>Horizontal</button>
           </div>
+          <div class="tax-mosaico-inline" id="${PFX}-mosaico-inline" hidden></div>
         </div>
       `;
 
@@ -381,7 +383,18 @@
 
       const nodoBasePanel = nodo.depth === 4 && nodo.parent ? nodo.parent : nodo;
       cuerpoEl.querySelectorAll("[data-panel]").forEach(btn => {
-        btn.addEventListener("click", () => abrirPanelMosaico(nodoBasePanel, btn.dataset.panel));
+        btn.addEventListener("click", () => {
+          const yaActivo = btn.getAttribute("aria-pressed") === "true";
+          const host = el("mosaico-inline");
+          cuerpoEl.querySelectorAll("[data-panel]").forEach(b => b.setAttribute("aria-pressed", "false"));
+          if (yaActivo && host && !host.hidden) {
+            host.hidden = true;
+            host.innerHTML = "";
+          } else {
+            btn.setAttribute("aria-pressed", "true");
+            renderizarMosaicoEnPanel(nodoBasePanel, btn.dataset.panel);
+          }
+        });
       });
     }
 
