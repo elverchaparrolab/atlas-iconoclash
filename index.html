@@ -46,6 +46,7 @@
   <nav class="tabs" id="menu-secciones" aria-label="Secciones del atlas">
     <a href="#entrada">Inicio</a>
     <a href="#constelacion">Atlas</a>
+    <a href="#taxonomia">Taxonomía</a>
     <a href="#imagenes">Imágenes</a>
     <a href="#investigaciones">Investigaciones y proyectos afines</a>
     <a href="#conceptos">Conceptos</a>
@@ -69,7 +70,7 @@
         <a class="entrada e-inv" href="#investigaciones"><span class="e-rot">Investigar</span><b>Investigaciones y proyectos afines</b><span class="e-txt">Proyectos, tesis y artículos en dos líneas: arte y archivo, y arte, estética y política.</span><span class="e-ir">Ver las investigaciones <span aria-hidden="true">→</span></span></a>
         <a class="entrada e-con" href="#conceptos"><span class="e-rot">Pensar</span><b>Conceptos</b><span class="e-txt">El vocabulario con que se lee el atlas: espectro, Pathosformel, estratos, fallas.</span><span class="e-ir">Ver los conceptos <span aria-hidden="true">→</span></span></a>
       </nav>
-      <p class="entradas-mas">También: <a href="#palimpsesto">Palimpsesto</a> · <a href="#arquitectura">Cómo está hecho</a> · <a href="#mapa-sitio">Mapa del sitio</a></p>
+      <p class="entradas-mas">También: <a href="#taxonomia">Taxonomía visual</a> · <a href="#palimpsesto">Palimpsesto</a> · <a href="#arquitectura">Cómo está hecho</a> · <a href="#mapa-sitio">Mapa del sitio</a></p>
       <div class="intro-cols">
       <p>El atlas reúne imágenes, ideas y conceptos que se expanden en el tiempo y ante el tiempo. Junta lo material y lo inmaterial de la imagen, su naturaleza reproductible y su capacidad óntica que la hace superviviente tanto en un archivo físico (material) como en su copia gastada que viaja por la red. A este fenómeno, Hito Steyerl lo denomina “imagen pobre”: “las imágenes pobres son los condenados de la pantalla contemporáneos” (Steyerl, 2014, p. 34). Como plataforma y método de conocimiento están Aby Warburg con su <em>Atlas Mnemosyne</em> y Walter Benjamin con la noción de montaje, quienes pensaron el archivo como una forma de conocer y crear.</p>
       <p>En los montajes, la entrada no sigue una línea de tiempo fija. Obras, fotogramas, prensa, mapas y registros se juntan por procesos y reaparecen luego en los cinco estratos del Palimpsesto. Recorrerlas es hacer arqueología de la imagen: las relaciones que aparecen son ambiguas, a veces ilógicas, y no siempre se dejan resolver. En el centro queda un gesto sobre la imagen que puede destruirla o volver a crearla, sin que se sepa de antemano cuál de las dos cosas ocurre.</p>
@@ -229,6 +230,51 @@
     <p class="sr-only" id="anuncio-ficha" aria-live="polite"></p>
   </div>
 </div>
+</section>
+
+<section class="vista" data-vista="taxonomia" hidden>
+  <div class="cab-vista">
+    <div class="rot">Sistema de mapeo en cuatro niveles · 01 Operación → 02 Dominio → 03 Mecanismo → 04 Ejecución</div>
+    <h2>Taxonomía de mecanismos visuales</h2>
+    <p>Cada obra o caso del atlas se organiza por el gesto que ejerce sobre la imagen, su dimensión de análisis y el mecanismo visual que activa. Haz clic en cualquier nodo para aislar su ruta completa.</p>
+  </div>
+  <div class="tax-escenario" id="tax-escenario" data-tema="claro">
+    <button type="button" class="tax-btn-fs" id="tax-ampliar" aria-pressed="false" title="Pantalla completa"><span aria-hidden="true">⤢</span> Pantalla completa</button>
+    <div class="tax-hud" role="toolbar" aria-label="Controles de la taxonomía visual">
+      <div class="tax-grupo tax-logicas" role="group" aria-label="Lógica de organización">
+        <span class="g-rot">Lógica</span>
+        <button type="button" data-logica="arquitectura" aria-pressed="true">Arquitectura</button>
+        <button type="button" data-logica="radial" aria-pressed="false">Radial</button>
+        <button type="button" data-logica="dominio" aria-pressed="false">Por dominio</button>
+        <button type="button" data-logica="cronologia" aria-pressed="false">Cronología</button>
+        <button type="button" data-logica="gestos" aria-pressed="false">Gestos Latour</button>
+      </div>
+      <div class="tax-grupo" role="group" aria-label="Tema del lienzo">
+        <button type="button" id="tax-tema-claro" aria-pressed="true">Claro</button>
+        <button type="button" id="tax-tema-oscuro" aria-pressed="false">Oscuro</button>
+      </div>
+      <div class="tax-grupo tax-filtros" role="group" aria-label="Filtrar por operación">
+        <button type="button" data-op="todas" aria-pressed="true">Todas</button>
+        <button type="button" data-op="op-ruptura" aria-pressed="false">Ruptura</button>
+        <button type="button" data-op="op-veneracion" aria-pressed="false">Veneración</button>
+        <button type="button" data-op="op-montaje" aria-pressed="false">Montaje</button>
+        <button type="button" data-op="op-archivo" aria-pressed="false">Archivo</button>
+      </div>
+      <div class="tax-grupo">
+        <button type="button" id="tax-orbita" aria-pressed="false" title="Inclinación espacial 3D">3D</button>
+        <button type="button" id="tax-tour" aria-pressed="false" title="Recorrido automático por los mecanismos">▶ Recorrido</button>
+        <button type="button" id="tax-centrar" title="Ajustar el grafo a la pantalla">Centrar</button>
+        <button type="button" id="tax-limpiar" title="Quitar selección activa">Limpiar</button>
+      </div>
+    </div>
+    <div class="tax-lienzo" id="tax-lienzo">
+      <svg id="svg-taxonomia" role="img" aria-label="Grafo taxonómico de mecanismos visuales en cuatro niveles"></svg>
+    </div>
+    <aside class="tax-tarjeta" id="tax-tarjeta" aria-live="polite">
+      <div class="tax-ruta" id="tax-ruta"></div>
+      <div class="tax-cuerpo" id="tax-cuerpo"></div>
+    </aside>
+  </div>
 </section>
 
 <section class="vista" data-vista="mesa" hidden>
@@ -609,5 +655,6 @@
 <script src="assets/js/orbis-datos.js?v=20261205a"></script>
 <script src="assets/js/atlas.js?v=20261205a"></script>
 <script src="assets/js/mesa.js?v=20261205a"></script>
+<script src="assets/js/taxonomia.js?v=20261206a"></script>
 </body>
 </html>

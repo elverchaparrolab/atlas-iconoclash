@@ -1,0 +1,235 @@
+{
+  "version": "1.0",
+  "nombre": "Taxonomía visual del Atlas Iconoclash",
+  "descripcion": "Mapeo de mecanismos visuales en cuatro niveles: 01 Operación → 02 Dominio → 03 Mecanismo → 04 Ejecución.",
+  "niveles": [
+    "01 Operación",
+    "02 Dominio",
+    "03 Mecanismo",
+    "04 Ejecución"
+  ],
+  "datos": {
+    "id": "raiz",
+    "nombre": "Iconoclash",
+    "nivel": 0,
+    "children": [
+      {
+        "id": "op-ruptura",
+        "nombre": "Ruptura / Borrado",
+        "nivel": 1,
+        "color": "#B82919",
+        "icono": "ruptura",
+        "resumen": "Gestos que tachan, mutilan, vacían o interrumpen la imagen para cuestionar su poder o reabrir su flujo.",
+        "children": [
+          {
+            "id": "dom-rup-mat",
+            "nombre": "Material / Soporte",
+            "nivel": 2,
+            "children": [
+              {
+                "id": "mec-dinamita",
+                "nombre": "Destrucción monumental",
+                "nivel": 3,
+                "resumen": "Eliminación física del soporte escultórico o arquitectónico como acto político-religioso.",
+                "children": [
+                  { "id": "bamiyan", "nombre": "Budas de Bamiyán", "nivel": 4, "pieza": "bamiyan", "anio": "2001", "autor": "Talibanes" },
+                  { "id": "pieta", "nombre": "Piedad decapitada", "nivel": 4, "pieza": "pieta", "anio": "s. XV", "autor": "Anónimo" }
+                ]
+              },
+              {
+                "id": "mec-vacio",
+                "nombre": "Grado cero / Borrado",
+                "nivel": 3,
+                "resumen": "Reducción de la representación figurativa a superficie pura o ausencia declarada.",
+                "children": [
+                  { "id": "malevich", "nombre": "Cuadrado negro", "nivel": 4, "pieza": "malevich", "anio": "1915", "autor": "Kazimir Malévich" },
+                  { "id": "renno", "nombre": "Arquivo Universal", "nivel": 4, "pieza": "renno", "anio": "1992-", "autor": "Rosângela Rennó" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dom-rup-pol",
+            "nombre": "Semántico / Político",
+            "nivel": 2,
+            "children": [
+              {
+                "id": "mec-parodia",
+                "nombre": "Inversión / Sátira",
+                "nivel": 3,
+                "resumen": "Desplazamiento irónico o ambivalente de figuras de autoridad sagrada o institucional.",
+                "children": [
+                  { "id": "nonaora", "nombre": "La Nona Ora", "nivel": 4, "pieza": "nonaora", "anio": "1999", "autor": "Maurizio Cattelan" },
+                  { "id": "abraham", "nombre": "Abraham y los ídolos", "nivel": 4, "pieza": "abraham", "anio": "Trad. rabínica", "autor": "Sol Aronson" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "op-veneracion",
+        "nombre": "Veneración / Reliquia",
+        "nivel": 1,
+        "color": "#A87A09",
+        "icono": "veneracion",
+        "resumen": "Gestos que protegen, velan, resguardan o invocan la presencia frágil de la imagen y del cuerpo.",
+        "children": [
+          {
+            "id": "dom-ven-mat",
+            "nombre": "Material / Soporte",
+            "nivel": 2,
+            "children": [
+              {
+                "id": "mec-rescate",
+                "nombre": "Resguardo violento",
+                "nivel": 3,
+                "resumen": "Ataque aparente sobre la protección de una imagen con el fin de salvarla.",
+                "children": [
+                  { "id": "sudario", "nombre": "Rescate del Sudario", "nivel": 4, "pieza": "sudario", "anio": "1997", "autor": "Turín / S. Pia" },
+                  { "id": "nepomuceno", "nombre": "Capilla de Nepomuceno", "nivel": 4, "pieza": "nepomuceno", "anio": "1730 / s. XVIII", "autor": "Catedral de Bogotá" }
+                ]
+              },
+              {
+                "id": "mec-velo",
+                "nombre": "Velo / Membrana",
+                "nivel": 3,
+                "resumen": "Ocultamiento parcial mediante piel, vidrio translúcido o sombra que intensifica el duelo.",
+                "children": [
+                  { "id": "salcedo", "nombre": "Atrabiliarios", "nivel": 4, "pieza": "salcedo", "anio": "1992-2004", "autor": "Doris Salcedo" },
+                  { "id": "nepolengua", "nombre": "La lengua cercenada", "nivel": 4, "pieza": "nepolengua", "anio": "s. XVIII", "autor": "Detalle de talla" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dom-ven-med",
+            "nombre": "Epistémico / Mediático",
+            "nivel": 2,
+            "children": [
+              {
+                "id": "mec-espectro",
+                "nombre": "Aparición efímera",
+                "nivel": 3,
+                "resumen": "Imágenes latentes que requieren el cuerpo del espectador o un ritual para volverse visibles.",
+                "children": [
+                  { "id": "munoz", "nombre": "Aliento", "nivel": 4, "pieza": "munoz", "anio": "1995", "autor": "Óscar Muñoz" },
+                  { "id": "mn79", "nombre": "Panel 79 · Misa", "nivel": 4, "pieza": "mn79", "anio": "1929", "autor": "Aby Warburg" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "op-montaje",
+        "nombre": "Montaje / Choque",
+        "nivel": 1,
+        "color": "#16776B",
+        "icono": "montaje",
+        "resumen": "Gestos que yuxtaponen tiempos, cuerpos y fragmentos para hacer visible una tensión por intervalo.",
+        "children": [
+          {
+            "id": "dom-mon-esp",
+            "nombre": "Espacial / Compositivo",
+            "nivel": 2,
+            "children": [
+              {
+                "id": "mec-pathos",
+                "nombre": "Pathosformel",
+                "nivel": 3,
+                "resumen": "Supervivencia de gestos intensos que migran de la Antigüedad a la prensa y el arte moderno.",
+                "children": [
+                  { "id": "mn5", "nombre": "Panel 5 · Magna Mater", "nivel": 4, "pieza": "mn5", "anio": "1929", "autor": "Aby Warburg" },
+                  { "id": "mn41", "nombre": "Panel 41 · Destrucción", "nivel": 4, "pieza": "mn41", "anio": "1929", "autor": "Aby Warburg" },
+                  { "id": "mn46", "nombre": "Panel 46 · La Ninfa", "nivel": 4, "pieza": "mn46", "anio": "1929", "autor": "Aby Warburg" }
+                ]
+              },
+              {
+                "id": "mec-panel",
+                "nombre": "Tabla de constelación",
+                "nivel": 3,
+                "resumen": "Disposición abierta de recortes y fotografías sobre un plano común sin jerarquía lineal.",
+                "children": [
+                  { "id": "richter", "nombre": "Atlas (paneles)", "nivel": 4, "pieza": "richter", "anio": "1962-", "autor": "Gerhard Richter" },
+                  { "id": "atlasdh", "nombre": "Atlas ¿Cómo llevar el mundo?", "nivel": 4, "pieza": "atlasdh", "anio": "2010-2011", "autor": "G. Didi-Huberman" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dom-mon-mat",
+            "nombre": "Material / Soporte",
+            "nivel": 2,
+            "children": [
+              {
+                "id": "mec-protesis",
+                "nombre": "Anatomía desarmada",
+                "nivel": 3,
+                "resumen": "Desmontaje y reensamblaje del cuerpo mediante muñecas, prótesis o articulaciones.",
+                "children": [
+                  { "id": "bellmer", "nombre": "La Poupée", "nivel": 4, "pieza": "bellmer", "anio": "1934-1936", "autor": "Hans Bellmer" },
+                  { "id": "sherman", "nombre": "Sex Pictures", "nivel": 4, "pieza": "sherman", "anio": "1992", "autor": "Cindy Sherman" }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "op-archivo",
+        "nombre": "Archivo / Huella",
+        "nivel": 1,
+        "color": "#8B3E85",
+        "icono": "archivo",
+        "resumen": "Gestos que ordenan, catalogan, traducen entre texto e imagen o fabrican dispositivos de mirada.",
+        "children": [
+          {
+            "id": "dom-arc-pol",
+            "nombre": "Semántico / Político",
+            "nivel": 2,
+            "children": [
+              {
+                "id": "mec-tesauro",
+                "nombre": "Tesauro / Contrarchivo",
+                "nivel": 3,
+                "resumen": "Clasificación crítica de documentos de violencia o ficción para disputar la memoria.",
+                "children": [
+                  { "id": "fx", "nombre": "Archivo F.X.", "nivel": 4, "pieza": "fx", "anio": "1999-", "autor": "Pedro G. Romero" },
+                  { "id": "atlasgroup", "nombre": "The Atlas Group", "nivel": 4, "pieza": "atlasgroup", "anio": "1989-2004", "autor": "Walid Raad" }
+                ]
+              }
+            ]
+          },
+          {
+            "id": "dom-arc-med",
+            "nombre": "Epistémico / Mediático",
+            "nivel": 2,
+            "children": [
+              {
+                "id": "mec-pedagogia",
+                "nombre": "Pedagogía de la mirada",
+                "nivel": 3,
+                "resumen": "Numeración y correspondencia sistemática entre grabado, palabra y facultad sensible.",
+                "children": [
+                  { "id": "orbis", "nombre": "Orbis Sensualium Pictus", "nivel": 4, "pieza": "orbis", "anio": "1658", "autor": "J. A. Comenio" },
+                  { "id": "orbis-sensus", "nombre": "XLII. Los sentidos", "nivel": 4, "pieza": "orbis-sensus", "anio": "1658", "autor": "J. A. Comenio" }
+                ]
+              },
+              {
+                "id": "mec-aparato",
+                "nombre": "Instrumento óptico",
+                "nivel": 3,
+                "resumen": "Lentes, espejos y diagramas que vuelven visible lo invisible o construyen la percepción.",
+                "children": [
+                  { "id": "orbis-specularia", "nombre": "LXXIX. Espejos y lentes", "nivel": 4, "pieza": "orbis-specularia", "anio": "1658", "autor": "J. A. Comenio" },
+                  { "id": "orbis-anima", "nombre": "XLIII. El alma del hombre", "nivel": 4, "pieza": "orbis-anima", "anio": "1658", "autor": "J. A. Comenio" }
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

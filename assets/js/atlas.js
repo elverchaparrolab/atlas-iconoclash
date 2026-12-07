@@ -721,7 +721,7 @@ document.getElementById("b-volver").addEventListener("click",verPortada);
 /* change 6: Esc vuelve a la vista completa */
 addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash==="#constelacion"&&modo==="mapa"&&!document.getElementById("area-mapa").hidden){elegir(mapa.centro);}});
 /* ---------- rutas ---------- */
-const VISTAS=["entrada","constelacion","mesa","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos","mapa-sitio"];const PADRE={espectro:"conceptos",pathosformel:"conceptos",mesa:"constelacion"};let iniciado=false;
+const VISTAS=["entrada","constelacion","taxonomia","mesa","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos","mapa-sitio"];const PADRE={espectro:"conceptos",pathosformel:"conceptos",mesa:"constelacion"};let iniciado=false;
 function ruta(forzar){
   let h=(location.hash||"#entrada").slice(1),mid=null;
   if(h==="palimpsesto"){const id=document.getElementById("area-mapa").hidden?"m3":mapa.id;history.replaceState(null,"","#constelacion/"+id);ruta();if(modo!=="pila")document.getElementById("b-palimpsesto").click();return;}if(h.startsWith("constelacion/")){mid=h.slice(13);h="constelacion";}
@@ -734,10 +734,12 @@ function ruta(forzar){
   const t=v==="constelacion"&&mid&&MAPAS.find(x=>x.id===mid)?MAPAS.find(x=>x.id===mid).nombre:(TITULOS[v]||"");
   document.title=t?t+" · Atlas Iconoclash":"Atlas Iconoclash · atlas de investigación-creación de Elver Chaparro";
   vistaPrev=v;
+  dispatchEvent(new CustomEvent("atlas:vista",{detail:{vista:v}}));
 }
-const TITULOS={constelacion:"Atlas",mesa:"Mesa de montaje",imagenes:"Imágenes",investigaciones:"Investigaciones y proyectos afines",conceptos:"Conceptos",espectro:"Espectro",pathosformel:"Pathosformel",arquitectura:"Cómo está hecho",creditos:"Créditos","mapa-sitio":"Mapa del sitio"};
+const TITULOS={constelacion:"Atlas",taxonomia:"Taxonomía visual",mesa:"Mesa de montaje",imagenes:"Imágenes",investigaciones:"Investigaciones y proyectos afines",conceptos:"Conceptos",espectro:"Espectro",pathosformel:"Pathosformel",arquitectura:"Cómo está hecho",creditos:"Créditos","mapa-sitio":"Mapa del sitio"};
 let vistaPrev=null;
 (function(){const ul=document.getElementById("ms-montajes");if(!ul)return;ul.innerHTML=MAPAS.map(m=>`<li><button type="button" class="ms-lam" data-m="${m.id}"><i style="background:${COLOR_LAM[m.id]||"var(--linea)"}"></i>${esc(m.nombre)}</button></li>`).join("");ul.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>abrirLamina(b.dataset.m)));})();
+window.ATLAS_PIEZAS=P;window.ATLAS_IMG=IMG;
 addEventListener("hashchange",ruta); ruta();
 document.querySelectorAll('.tabs a[href="#constelacion"]').forEach(a=>a.addEventListener("click",()=>{if(location.hash==="#constelacion")verPortada();}));
 

@@ -1,0 +1,1083 @@
+(function () {
+  "use strict";
+
+  const NIVELES = ["00 Raíz", "01 Operación", "02 Dominio", "03 Mecanismo", "04 Ejecución"];
+  let datosRaw = null;
+  let iniciado = false;
+  let modo = "arquitectura"; // "arquitectura" | "radial"
+  let filtroOp = "todas";
+  let seleccionId = null;
+  let hoverId = null;
+  let tourActivo = false;
+  let tourTimer = null;
+  let tourIdx = 0;
+  let sim = null;
+  let dragMoved = false;
+  let esfera3D = false;
+  let rotX = 0.28;
+  let rotY = -0.35;
+  let camScale3D = 0.92;
+  let arrastrandoEsfera = false;
+  let ultX = 0;
+  let ultY = 0;
+  let ultimoOrden = "";
+  let tiempo = 0;
+  let rafId = null;
+
+  let svg = null;
+  let gRaiz = null;
+  let gGuias = null;
+  let gLinks = null;
+  let gNodos = null;
+  let zoom = null;
+  let rootActual = null;
+  let nodosData = [];
+  let linksData = [];
+  let linkSel = null;
+  let nodoSelDOM = null;
+
+  function piezasMap() {
+    return window.ATLAS_PIEZAS || {};
+  }
+
+  function imgMap() {
+    return window.ATLAS_IMG || {};
+  }
+
+  function esc(s) {
+    return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[c]));
+  }
+
+  function colorDeNodo(d) {
+    let cur = d;
+    while (cur) {
+      if (cur.data && cur.data.color) return cur.data.color;
+      cur = cur.parent;
+    }
+    return "#5f5c57";
+  }
+
+  function contarHojas(node) {
+    if (!node.children || !node.children.length) return node.depth === 4 ? 1 : 0;
+    return node.children.reduce((acc, c) => acc + contarHojas(c), 0);
+  }
+
+  function filtrarDatos(raw, opId) {
+    if (!raw) return null;
+    if (opId === "todas") return raw.datos;
+    return {
+      ...raw.datos,
+      children: (raw.datos.children || []).filter(op => op.id === opId)
+    };
+  }
+
+  function nombreCorto(txt, max) {
+    return txt.length > max ? txt.slice(0, max - 1) + "…" : txt;
+  }
+
+  function pictogramaOperacion(g, icono, color, yOff = -8) {
+    if (icono === "ruptura") {
+      g.append("path").attr("d", `M-7,${yOff - 7} L7,${yOff + 7} M7,${yOff - 7} L-7,${yOff + 7}`)
+        .attr("stroke", color).attr("stroke-width", 2).attr("stroke-linecap", "round");
+    } else if (icono === "veneracion") {
+      g.append("circle").attr("cy", yOff).attr("r", 7).attr("fill", "none").attr("stroke", color).attr("stroke-width", 1.8);
+      g.append("circle").attr("cy", yOff).attr("r", 2.4).attr("fill", color);
+    } else if (icono === "montaje") {
+      g.append("rect").attr("x", -8).attr("y", yOff - 6).attr("width", 7).attr("height", 12).attr("fill", "none").attr("stroke", color).attr("stroke-width", 1.6);
+      g.append("rect").attr("x", 1).attr("y", yOff - 6).attr("width", 7).attr("height", 12).attr("fill", "none").attr("stroke", color).attr("stroke-width", 1.6);
+    } else if (icono === "archivo") {
+      g.append("path").attr("d", `M-7,${yOff - 5} H7 M-7,${yOff} H7 M-7,${yOff + 5} H3`)
+        .attr("stroke", color).attr("stroke-width", 1.8).attr("stroke-linecap", "round");
+    }
+  }
+
+  function asegurarModal() {
+    const escEl = document.getElementById("tax-escenario");
+    if (!escEl) return null;
+    let modal = document.getElementById("tax-modal");
+    if (!modal) {
+      modal = document.createElement("div");
+      modal.id = "tax-modal";
+      modal.className = "tax-modal";
+      modal.hidden = true;
+      modal.innerHTML = `
+        <div class="tax-modal-top">
+          <h3 id="tax-modal-titulo"></h3>
+          <div class="tax-modal-acc" id="tax-modal-acc"></div>
+        </div>
+        <div class="tax-modal-cuerpo" id="tax-modal-cuerpo"></div>
+      `;
+      escEl.appendChild(modal);
+    }
+    return modal;
+  }
+
+  function abrirVisorImagen(titulo, src, autor) {
+    const modal = asegurarModal();
+    if (!modal) return;
+    modal.hidden = false;
+    document.getElementById("tax-modal-titulo").textContent = titulo + (autor ? " · " + autor : "");
+    document.getElementById("tax-modal-acc").innerHTML = `<button type="button" id="tax-modal-cerrar">Cerrar ×</button>`;
+    document.getElementById("tax-modal-cuerpo").innerHTML = `<img class="tax-zoom-full" src="${esc(src)}" alt="${esc(titulo)}">`;
+    document.getElementById("tax-modal-cerrar").addEventListener("click", () => { modal.hidden = true; });
+  }
+
+  function abrirPanelMosaico(nodo, dispInicial = "cuadrado") {
+    const modal = asegurarModal();
+    if (!modal) return;
+    modal.hidden = false;
+    const hojas = [];
+    const recolectar = n => {
+      if (n.depth === 4) hojas.push(n);
+      else (n.children || []).forEach(recolectar);
+    };
+    recolectar(nodo);
+
+    const P = piezasMap();
+    const IMG = imgMap();
+    let disp = dispInicial;
+
+    const pintar = () => {
+      document.getElementById("tax-modal-titulo").textContent = `Panel: ${nodo.data.nombre} (${hojas.length} piezas)`;
+      document.getElementById("tax-modal-acc").innerHTML = `
+        <button type="button" data-d="vertical" aria-pressed="${disp === "vertical"}">Vertical</button>
+        <button type="button" data-d="cuadrado" aria-pressed="${disp === "cuadrado"}">Cuadrado</button>
+        <button type="button" data-d="horizontal" aria-pressed="${disp === "horizontal"}">Horizontal</button>
+        <button type="button" id="tax-modal-cerrar">Cerrar ×</button>
+      `;
+      document.getElementById("tax-modal-cuerpo").innerHTML = `
+        <div class="tax-panel-grid" data-disp="${disp}">
+          ${hojas.map(h => {
+            const p = P[h.data.pieza] || {};
+            const src = p.img && IMG[p.img] ? IMG[p.img] : null;
+            return `<figure class="tax-panel-item">
+              ${src ? `<img src="${esc(src)}" alt="${esc(p.n || h.data.nombre)}" loading="lazy">` : `<div class="tax-panel-ph">${esc(p.n || h.data.nombre)}</div>`}
+              <figcaption>${esc(p.n || h.data.nombre)}<small>${esc(p.autor || h.data.autor || "")}${(p.fecha || h.data.anio) ? " · " + esc(p.fecha || h.data.anio) : ""}</small></figcaption>
+            </figure>`;
+          }).join("")}
+        </div>
+      `;
+      document.querySelectorAll("#tax-modal-acc [data-d]").forEach(b => {
+        b.addEventListener("click", () => { disp = b.dataset.d; pintar(); });
+      });
+      document.getElementById("tax-modal-cerrar").addEventListener("click", () => { modal.hidden = true; });
+    };
+    pintar();
+  }
+
+  function actualizarTarjeta(root, dSel) {
+    const rutaEl = document.getElementById("tax-ruta");
+    const cuerpoEl = document.getElementById("tax-cuerpo");
+    if (!rutaEl || !cuerpoEl) return;
+
+    const nodo = dSel || root;
+    const cadena = nodo.ancestors().reverse().filter(n => n.depth > 0);
+    const P = piezasMap();
+    const IMG = imgMap();
+
+    if (!cadena.length) {
+      rutaEl.innerHTML = `<span class="tax-crumb activo"><b>00</b> Taxonomía general</span>`;
+      const nHojas = contarHojas(root);
+      const nOps = (root.children || []).length;
+      cuerpoEl.innerHTML = `
+        <h3>Atlas Iconoclash · Taxonomía</h3>
+        <p class="tax-desc">${esc(datosRaw.descripcion)}</p>
+        <div class="tax-meta"><span>${nOps} operaciones</span><span>${nHojas} casos documentados</span></div>
+        <p class="tax-pista">Pasa el cursor, arrastra cualquier pieza o haz clic para iluminar su cadena completa.</p>
+      `;
+      return;
+    }
+
+    rutaEl.innerHTML = `<div class="tax-timeline">${cadena.map((n, idx) => {
+      const col = colorDeNodo(n);
+      const esUltimo = idx === cadena.length - 1;
+      return `<button type="button" class="tax-step${esUltimo ? " activo" : ""}" data-id="${esc(n.data.id)}" style="--op:${col}">
+        <span class="tax-step-dot" aria-hidden="true">0${n.depth}</span>
+        <span class="tax-step-txt"><small>${NIVELES[n.depth]}</small><b>${esc(n.data.nombre)}</b></span>
+      </button>`;
+    }).join("")}</div>`;
+
+    rutaEl.querySelectorAll(".tax-step").forEach(btn => {
+      btn.addEventListener("click", () => {
+        seleccionarNodo(btn.dataset.id);
+      });
+    });
+
+    const d = nodo.data;
+    const col = colorDeNodo(nodo);
+    const nCasos = contarHojas(nodo);
+
+    const bloqueMosaico = `
+      <div class="tax-mosaico-ctrl">
+        <span class="g-rot">Armar panel con ${nodo.depth === 4 && nodo.parent ? "este mecanismo" : "esta selección"}</span>
+        <div class="tax-mosaico-btns">
+          <button type="button" data-panel="vertical">Vertical</button>
+          <button type="button" data-panel="cuadrado">Cuadrado</button>
+          <button type="button" data-panel="horizontal">Horizontal</button>
+        </div>
+      </div>
+    `;
+
+    if (nodo.depth === 4) {
+      const p = P[d.pieza] || {};
+      const src = p.img && IMG[p.img] ? IMG[p.img] : null;
+      cuerpoEl.innerHTML = `
+        <div class="tax-ficha-obra">
+          ${src ? `<img class="tax-img-grande" id="tax-img-grande" src="${esc(src)}" alt="${esc(p.n || d.nombre)}" title="Clic para ampliar imagen" loading="lazy">` : `<div class="tax-sin-img"><span>${esc(d.anio || p.fecha || "s/f")}</span></div>`}
+          <div>
+            <span class="tax-badge" style="--op:${col}">04 Ejecución</span>
+            <h3>${esc(p.n || d.nombre)}</h3>
+            <p class="tax-autor">${esc(p.autor || d.autor || "")}${(p.fecha || d.anio) ? " · " + esc(p.fecha || d.anio) : ""}</p>
+            ${p.nota ? `<p class="tax-desc">${esc(p.nota)}</p>` : ""}
+            ${p.fuente ? `<p class="tax-fuente">${esc(p.fuente)}</p>` : ""}
+            <div class="tax-acciones">
+              ${src ? `<button type="button" id="tax-ver-grande">Ampliar imagen</button>` : ""}
+              <a href="#imagenes">Ver en Imágenes →</a>
+              <a href="#constelacion">Abrir en Atlas →</a>
+            </div>
+          </div>
+        </div>
+        ${bloqueMosaico}
+      `;
+      const imgBtn = document.getElementById("tax-img-grande");
+      const verBtn = document.getElementById("tax-ver-grande");
+      if (src && imgBtn) imgBtn.addEventListener("click", () => abrirVisorImagen(p.n || d.nombre, src, p.autor || d.autor));
+      if (src && verBtn) verBtn.addEventListener("click", () => abrirVisorImagen(p.n || d.nombre, src, p.autor || d.autor));
+    } else {
+      cuerpoEl.innerHTML = `
+        <span class="tax-badge" style="--op:${col}">${NIVELES[nodo.depth]}</span>
+        <h3>${esc(d.nombre)}</h3>
+        ${d.resumen ? `<p class="tax-desc">${esc(d.resumen)}</p>` : `<p class="tax-desc">Dimensión analítica dentro de la operación <b>${esc(cadena[0].data.nombre)}</b>.</p>`}
+        <div class="tax-meta">
+          <span>${nCasos} ${nCasos === 1 ? "caso registrado" : "casos registrados"}</span>
+          ${nodo.children ? `<span>${nodo.children.length} ramas directas</span>` : ""}
+        </div>
+        ${bloqueMosaico}
+      `;
+    }
+
+    const nodoBasePanel = nodo.depth === 4 && nodo.parent ? nodo.parent : nodo;
+    cuerpoEl.querySelectorAll("[data-panel]").forEach(btn => {
+      btn.addEventListener("click", () => abrirPanelMosaico(nodoBasePanel, btn.dataset.panel));
+    });
+  }
+
+  function centrarGrafo(duracion = 350) {
+    if (!svg || !gRaiz || !zoom) return;
+    const cont = document.getElementById("tax-lienzo");
+    const bbox = gRaiz.node().getBBox();
+    if (!cont || !bbox.width || !bbox.height) return;
+
+    const W = cont.clientWidth || 900;
+    const H = cont.clientHeight || 600;
+    const reservaDer = window.innerWidth > 960 ? 364 : 0;
+    const reservaInf = window.innerWidth > 960 ? 64 : 0;
+    const wUtil = Math.max(300, W - reservaDer);
+    const hUtil = Math.max(260, H - reservaInf);
+    const pad = 28;
+    const escala = Math.min((wUtil - pad * 2) / bbox.width, (hUtil - pad * 2) / bbox.height, 1.2);
+    const tx = wUtil / 2 - escala * (bbox.x + bbox.width / 2);
+    const ty = hUtil / 2 - escala * (bbox.y + bbox.height / 2);
+    const tr = d3.zoomIdentity.translate(tx, ty).scale(escala);
+
+    if (duracion > 0 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      svg.transition().duration(duracion).call(zoom.transform, tr);
+    } else {
+      svg.call(zoom.transform, tr);
+    }
+  }
+
+  function aplicarEstadoVisual() {
+    if (!rootActual) return;
+    const focoId = seleccionId || hoverId;
+    const nodoFoco = focoId ? nodosData.find(n => n.data.id === focoId) : null;
+    const nodoTarjeta = seleccionId ? nodosData.find(n => n.data.id === seleccionId) : nodoFoco;
+
+    const activos = new Set();
+    if (nodoFoco) {
+      nodoFoco.ancestors().forEach(n => activos.add(n));
+      nodoFoco.descendants().forEach(n => activos.add(n));
+    }
+    const hayFoco = !!nodoFoco;
+
+    if (linkSel) {
+      linkSel
+        .attr("class", l => {
+          const activo = !hayFoco || (activos.has(l.source) && activos.has(l.target));
+          const esHoja = l.target.depth === 4;
+          return `tax-link${activo ? (hayFoco ? " activo flujo" : "") : " tenue"}${esHoja ? " hoja" : ""}`;
+        })
+        .attr("stroke", l => colorDeNodo(l.target));
+    }
+
+    if (nodoSelDOM) {
+      nodoSelDOM.attr("class", d => {
+        const activo = !hayFoco || activos.has(d);
+        const esSel = nodoFoco === d;
+        return `tax-nodo n-${d.depth}${activo ? " activo" : " tenue"}${esSel ? " seleccionado" : ""}`;
+      });
+    }
+
+    actualizarTarjeta(rootActual, nodoTarjeta);
+  }
+
+  function seleccionarNodo(id) {
+    seleccionId = seleccionId === id ? null : id;
+    aplicarEstadoVisual();
+  }
+
+  function calcularArquitectura(root) {
+    const ops = root.children || [];
+    const doms = [];
+    const mecs = [];
+    const obras = [];
+    ops.forEach(op => (op.children || []).forEach(dom => {
+      doms.push(dom);
+      (dom.children || []).forEach(mec => {
+        mecs.push(mec);
+        (mec.children || []).forEach(ob => obras.push(ob));
+      });
+    }));
+
+    const rnd = d3.randomLcg(42);
+    const anchoTotal = 980;
+
+    ops.forEach((op, i) => {
+      const paso = anchoTotal / Math.max(1, ops.length);
+      op.hx = -anchoTotal / 2 + paso * (i + 0.5);
+      op.hy = 65;
+    });
+
+    const segW = Math.min(130, Math.floor(anchoTotal / Math.max(1, doms.length)));
+    const barW = segW * doms.length;
+    doms.forEach((dom, i) => {
+      dom.segW = segW;
+      dom.hx = -barW / 2 + segW * (i + 0.5);
+      dom.hy = 195;
+    });
+
+    mecs.forEach((mec, i) => {
+      const paso = anchoTotal / Math.max(1, mecs.length);
+      mec.hx = -anchoTotal / 2 + paso * (i + 0.5) + (rnd() - 0.5) * 14;
+      mec.hy = (i % 2 === 0 ? 300 : 378) + (rnd() - 0.5) * 10;
+    });
+
+    // 04 Ejecución: distribución orgánica fluida (sin cuadrícula rígida)
+    const cols = Math.min(12, Math.max(4, Math.ceil(obras.length / 2)));
+    const cw = 76;
+    const ch = 92;
+    obras.forEach((ob, i) => {
+      const col = i % cols;
+      const row = Math.floor(i / cols);
+      const itemsEnFila = row === Math.floor((obras.length - 1) / cols) ? ((obras.length - 1) % cols) + 1 : cols;
+      const rowW = itemsEnFila * cw;
+      ob.hx = -rowW / 2 + cw * (col + 0.5) + (rnd() - 0.5) * 16;
+      ob.hy = 496 + row * ch + (rnd() - 0.5) * 22;
+      ob.wCard = Math.round(48 + rnd() * 14);
+      ob.hCard = Math.round(58 + rnd() * 16);
+    });
+  }
+
+  function calcularRadial(root) {
+    const rnd = d3.randomLcg(19);
+    const radios = [0, 108, 200, 290, 382];
+    const cluster = d3.cluster().size([2 * Math.PI, 382]).separation((a, b) => (a.parent === b.parent ? 1 : 1.55) / a.depth);
+    cluster(root);
+    root.each(d => {
+      const rBase = radios[d.depth] !== undefined ? radios[d.depth] : 382;
+      const r = d.depth === 4 ? rBase + (rnd() - 0.5) * 34 : rBase;
+      const ang = d.x - Math.PI / 2;
+      d.hx = Math.cos(ang) * r;
+      d.hy = Math.sin(ang) * r;
+      d.wCard = 44;
+      d.hCard = 52;
+    });
+  }
+
+  function asignarCoordenadasEsfera(root) {
+    const dirsOp = [
+      [1, 1, 1],
+      [1, -1, -1],
+      [-1, 1, -1],
+      [-1, -1, 1]
+    ].map(v => {
+      const m = Math.hypot(v[0], v[1], v[2]);
+      return [v[0] / m, v[1] / m, v[2] / m];
+    });
+    const radios = [0, 115, 210, 300, 390];
+    const rnd = d3.randomLcg(91);
+
+    function norm(x, y, z) {
+      const m = Math.hypot(x, y, z) || 1;
+      return [x / m, y / m, z / m];
+    }
+
+    function asignarHijos(nodo, dir, spread) {
+      const hijos = nodo.children || [];
+      hijos.forEach((h, i) => {
+        const phi = (i / Math.max(1, hijos.length)) * Math.PI * 2 + rnd() * 0.6;
+        const dx = Math.cos(phi) * spread + (rnd() - 0.5) * spread * 0.5;
+        const dy = Math.sin(phi) * spread + (rnd() - 0.5) * spread * 0.5;
+        const dz = (rnd() - 0.5) * spread;
+        const nd = norm(dir[0] + dx, dir[1] + dy, dir[2] + dz);
+        h.vx = nd[0];
+        h.vy = nd[1];
+        h.vz = nd[2];
+        const r = radios[h.depth] || 390;
+        h.sx3 = nd[0] * r;
+        h.sy3 = nd[1] * r;
+        h.sz3 = nd[2] * r;
+        asignarHijos(h, nd, spread * 0.68);
+      });
+    }
+
+    (root.children || []).forEach((op, i) => {
+      const d = dirsOp[i % dirsOp.length];
+      op.vx = d[0];
+      op.vy = d[1];
+      op.vz = d[2];
+      op.sx3 = d[0] * radios[1];
+      op.sy3 = d[1] * radios[1];
+      op.sz3 = d[2] * radios[1];
+      asignarHijos(op, d, 0.72);
+    });
+  }
+
+  function proyectarEsfera3D() {
+    if (!rootActual) return;
+    const cont = document.getElementById("tax-lienzo");
+    if (!cont) return;
+    const W = cont.clientWidth || 900;
+    const H = cont.clientHeight || 600;
+    const reservaDer = window.innerWidth > 960 ? 356 : 0;
+    const cx = Math.max(180, (W - reservaDer) / 2);
+    const cy = H / 2 - (window.innerWidth > 960 ? 18 : 0);
+    const FOCAL = 980;
+    const cosY = Math.cos(rotY), sinY = Math.sin(rotY);
+    const cosX = Math.cos(rotX), sinX = Math.sin(rotX);
+
+    nodosData.forEach(d => {
+      const x1 = d.sx3 * cosY - d.sz3 * sinY;
+      const z1 = d.sx3 * sinY + d.sz3 * cosY;
+      const y2 = d.sy3 * cosX - z1 * sinX;
+      const z2 = d.sy3 * sinX + z1 * cosX;
+      const f = (FOCAL / Math.max(220, FOCAL - z2)) * camScale3D;
+      d.px = cx + x1 * f;
+      d.py = cy + y2 * f;
+      d.pz = z2 + (hoverId === d.data.id ? 1000 : 0);
+      d.ps = f;
+      d.profOpac = Math.max(0.38, Math.min(1, 0.72 + z2 / 650));
+    });
+
+    if (linkSel) {
+      linkSel.attr("d", l => {
+        const x1 = l.source.px, y1 = l.source.py;
+        const x2 = l.target.px, y2 = l.target.py;
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        return `M${x1.toFixed(1)},${y1.toFixed(1)} Q${((mx + cx) / 2).toFixed(1)},${((my + cy) / 2).toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}`;
+      });
+    }
+
+    if (nodoSelDOM) {
+      const orden = nodosData.slice().sort((a, b) => a.pz - b.pz).map(d => d.data.id).join(",");
+      if (orden !== ultimoOrden) {
+        ultimoOrden = orden;
+        nodoSelDOM.sort((a, b) => a.pz - b.pz);
+      }
+      nodoSelDOM
+        .attr("transform", d => `translate(${d.px.toFixed(1)},${d.py.toFixed(1)}) scale(${d.ps.toFixed(3)})`)
+        .style("opacity", d => (seleccionId || hoverId) ? null : d.profOpac);
+    }
+  }
+
+  function actualizarPosicionesFluidas() {
+    if (!rootActual) return;
+    if (esfera3D) {
+      proyectarEsfera3D();
+      return;
+    }
+    const reducir = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    nodosData.forEach(d => {
+      const bx = d.x !== undefined ? d.x : d.hx;
+      const by = d.y !== undefined ? d.y : d.hy;
+      const amp = d.fx != null || reducir ? 0 : (d.depth === 4 ? 3.5 : d.depth === 3 ? 2.2 : 1.2);
+      const fx = amp ? Math.sin(tiempo * 0.9 + d.fase) * amp : 0;
+      const fy = amp ? Math.cos(tiempo * 0.75 + d.fase * 1.3) * amp : 0;
+      d.px = bx + fx;
+      d.py = by + fy;
+    });
+
+    if (linkSel) {
+      linkSel.attr("d", l => {
+        const x1 = l.source.px, y1 = l.source.py;
+        const x2 = l.target.px, y2 = l.target.py;
+        if (modo === "arquitectura") {
+          const yStart = l.source.depth === 1 ? y1 + 36 : l.source.depth === 2 ? y1 + 14 : y1 + 16;
+          const yEnd = l.target.depth === 2 ? y2 - 14 : l.target.depth === 3 ? y2 - 16 : y2 - (l.target.hCard || 60) / 2;
+          const my = (yStart + yEnd) / 2;
+          return `M${x1.toFixed(1)},${yStart.toFixed(1)} C${x1.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${yEnd.toFixed(1)}`;
+        }
+        return `M${x1.toFixed(1)},${y1.toFixed(1)} Q0,0 ${x2.toFixed(1)},${y2.toFixed(1)}`;
+      });
+    }
+
+    if (nodoSelDOM) {
+      nodoSelDOM.attr("transform", d => `translate(${d.px.toFixed(1)},${d.py.toFixed(1)})`);
+    }
+  }
+
+  function animar() {
+    const vistaEl = document.querySelector('[data-vista="taxonomia"]');
+    if (vistaEl && !vistaEl.hidden && rootActual) {
+      tiempo += 0.022;
+      if (esfera3D && !arrastrandoEsfera && !hoverId && !seleccionId && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        rotY += 0.0045;
+      }
+      actualizarPosicionesFluidas();
+    }
+    rafId = requestAnimationFrame(animar);
+  }
+
+  function construirGrafo(reajustar = true) {
+    if (!datosRaw || !gRaiz) return;
+    const dataFiltrada = filtrarDatos(datosRaw, filtroOp);
+    const root = d3.hierarchy(dataFiltrada);
+    rootActual = root;
+
+    if (modo === "radial") calcularRadial(root);
+    else calcularArquitectura(root);
+    asignarCoordenadasEsfera(root);
+
+    nodosData = root.descendants().filter(d => d.depth > 0);
+    nodosData.forEach((d, i) => {
+      d.fase = i * 0.73;
+      d.x = d.hx;
+      d.y = d.hy;
+      d.px = d.hx;
+      d.py = d.hy;
+      d.fx = null;
+      d.fy = null;
+    });
+    linksData = root.links().filter(l => l.source.depth > 0);
+
+    if (sim) sim.stop();
+    sim = d3.forceSimulation(nodosData)
+      .force("link", d3.forceLink(linksData).distance(l => l.target.depth === 4 ? 78 : 102).strength(0.45))
+      .force("charge", d3.forceManyBody().strength(d => d.depth === 1 ? -160 : d.depth === 4 ? -75 : -110))
+      .force("collide", d3.forceCollide(d => d.depth === 1 ? 42 : d.depth === 2 ? 48 : d.depth === 3 ? 28 : 34).strength(0.8))
+      .force("x", d3.forceX(0).strength(0.025))
+      .force("y", d3.forceY(modo === "arquitectura" ? 280 : 0).strength(0.025))
+      .alpha(0.45)
+      .alphaDecay(0.022)
+      .on("tick", actualizarPosicionesFluidas);
+
+    gGuias.selectAll("*").remove();
+    gLinks.selectAll("*").remove();
+    gNodos.selectAll("*").remove();
+
+    if (modo === "arquitectura") {
+      [
+        { y: 20, txt: "01 OPERACIÓN" },
+        { y: 162, txt: "02 DOMINIO" },
+        { y: 266, txt: "03 MECANISMO" },
+        { y: 444, txt: "04 EJECUCIÓN" }
+      ].forEach(g => {
+        gGuias.append("text").attr("x", -500).attr("y", g.y).attr("class", "tax-guia-txt").text(g.txt);
+      });
+    }
+
+    const defs = svg.select("defs").empty() ? svg.append("defs") : svg.select("defs");
+    if (defs.select("#tax-clip-thumb").empty()) {
+      defs.append("clipPath").attr("id", "tax-clip-thumb").attr("clipPathUnits", "objectBoundingBox")
+        .append("rect").attr("width", 1).attr("height", 1).attr("rx", 0.05);
+    }
+
+    linkSel = gLinks.selectAll("path")
+      .data(linksData)
+      .join("path");
+
+    const P = piezasMap();
+    const IMG = imgMap();
+
+    const drag = d3.drag()
+      .on("start", (e, d) => {
+        dragMoved = false;
+        if (!e.active && sim) sim.alphaTarget(0.32).restart();
+        d.fx = d.x;
+        d.fy = d.y;
+      })
+      .on("drag", (e, d) => {
+        if (Math.hypot(e.x - d.fx, e.y - d.fy) > 3) dragMoved = true;
+        d.fx = e.x;
+        d.fy = e.y;
+      })
+      .on("end", (e, d) => {
+        if (!e.active && sim) sim.alphaTarget(0);
+        if (dragMoved) {
+          d.fx = e.x;
+          d.fy = e.y;
+        } else {
+          d.fx = null;
+          d.fy = null;
+        }
+        setTimeout(() => { dragMoved = false; }, 30);
+      });
+
+    nodoSelDOM = gNodos.selectAll("g.tax-nodo")
+      .data(nodosData)
+      .join("g")
+      .attr("transform", d => `translate(${d.px},${d.py})`)
+      .attr("tabindex", 0)
+      .attr("role", "button")
+      .attr("aria-label", d => `${NIVELES[d.depth]}: ${d.data.nombre}`)
+      .call(drag)
+      .on("mouseenter", function (e, d) {
+        if (d.depth === 4) d3.select(this).raise();
+        hoverId = d.data.id;
+        aplicarEstadoVisual();
+      })
+      .on("mouseleave", (e, d) => {
+        if (hoverId === d.data.id) {
+          hoverId = null;
+          aplicarEstadoVisual();
+        }
+      })
+      .on("dblclick", (e, d) => {
+        e.stopPropagation();
+        d.fx = null;
+        d.fy = null;
+        if (sim) sim.alpha(0.35).restart();
+      })
+      .on("click", (e, d) => {
+        e.stopPropagation();
+        if (dragMoved) return;
+        detenerTour();
+        seleccionarNodo(d.data.id);
+      })
+      .on("keydown", (e, d) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          detenerTour();
+          seleccionarNodo(d.data.id);
+        }
+      });
+
+    nodoSelDOM.each(function (d) {
+      const g = d3.select(this);
+      const col = colorDeNodo(d);
+
+      if (d.depth === 1) {
+        const r = modo === "arquitectura" ? 36 : 24;
+        g.append("circle").attr("r", r).attr("class", "tax-op-circ").attr("stroke", col);
+        pictogramaOperacion(g, d.data.icono, col, modo === "arquitectura" ? -10 : 0);
+        if (modo === "arquitectura") {
+          g.append("text").attr("y", 14).attr("text-anchor", "middle").attr("class", "tax-lbl-op")
+            .text(nombreCorto(d.data.nombre.split(" / ")[0], 14));
+        } else {
+          g.append("text").attr("y", 36).attr("text-anchor", "middle").attr("class", "tax-lbl-op")
+            .text(d.data.nombre.split(" / ")[0]);
+        }
+        return;
+      }
+
+      if (d.depth === 2) {
+        if (modo === "arquitectura") {
+          const w = d.segW || 118;
+          g.append("rect").attr("x", -w / 2).attr("y", -14).attr("width", w).attr("height", 28).attr("class", "tax-seg");
+          g.append("text").attr("text-anchor", "middle").attr("dy", "0.35em").attr("class", "tax-lbl-dom")
+            .text(nombreCorto(d.data.nombre.split(" / ")[0], 14));
+        } else {
+          const txt = d.data.nombre.split(" / ")[0];
+          const w = Math.max(66, txt.length * 6.5 + 16);
+          g.append("rect").attr("x", -w / 2).attr("y", -12).attr("width", w).attr("height", 24).attr("rx", 12).attr("class", "tax-pill").attr("stroke", col);
+          g.append("text").attr("text-anchor", "middle").attr("dy", "0.35em").attr("class", "tax-lbl-dom").text(txt);
+        }
+        return;
+      }
+
+      if (d.depth === 3) {
+        g.append("circle").attr("r", 15).attr("class", "tax-mec-circ").attr("stroke", "#9ca09a");
+        g.append("circle").attr("r", 4).attr("fill", col);
+        if (modo === "arquitectura") {
+          g.append("text").attr("y", 27).attr("text-anchor", "middle").attr("class", "tax-lbl-mec")
+            .text(nombreCorto(d.data.nombre, 18));
+        }
+        return;
+      }
+
+      // Nivel 4: Láminas sin marco ni bordes de color
+      const p = P[d.data.pieza] || {};
+      const src = p.img && IMG[p.img] ? IMG[p.img] : null;
+      const w = d.wCard || 50;
+      const h = d.hCard || 62;
+      const gObra = g.append("g").attr("class", "tax-obra-grupo");
+      gObra.append("rect")
+        .attr("x", -w / 2).attr("y", -h / 2)
+        .attr("width", w).attr("height", h)
+        .attr("rx", 2)
+        .attr("class", src ? "tax-obra-marco" : "tax-obra-ficha");
+
+      if (src) {
+        gObra.append("image")
+          .attr("href", src)
+          .attr("x", -w / 2).attr("y", -h / 2)
+          .attr("width", w).attr("height", h)
+          .attr("preserveAspectRatio", "xMidYMid slice")
+          .attr("clip-path", "url(#tax-clip-thumb)");
+      } else {
+        gObra.append("text").attr("y", -5).attr("text-anchor", "middle").attr("class", "tax-obra-sigla")
+          .text(nombreCorto(d.data.nombre, 9));
+        gObra.append("text").attr("y", 10).attr("text-anchor", "middle").attr("class", "tax-obra-sigla")
+          .text((d.data.anio || "s/f").slice(0, 7));
+      }
+    });
+
+    if (modo === "cronologia" || modo === "gestos" || modo === "dominio") aplicarLogica(modo);
+    actualizarPosicionesFluidas();
+    aplicarEstadoVisual();
+    if (reajustar) centrarGrafo(0);
+    if (!rafId) animar();
+  }
+
+  function iniciarTour() {
+    const hojas = nodosData.filter(n => n.depth === 4);
+    if (!hojas.length) return;
+    tourActivo = true;
+    const bTour = document.getElementById("tax-tour");
+    if (bTour) bTour.setAttribute("aria-pressed", "true");
+
+    const paso = () => {
+      if (!tourActivo) return;
+      const hoja = hojas[tourIdx % hojas.length];
+      tourIdx++;
+      seleccionId = hoja.data.id;
+      aplicarEstadoVisual();
+      tourTimer = setTimeout(paso, 2600);
+    };
+    paso();
+  }
+
+  function detenerTour() {
+    tourActivo = false;
+    clearTimeout(tourTimer);
+    const bTour = document.getElementById("tax-tour");
+    if (bTour) bTour.setAttribute("aria-pressed", "false");
+  }
+
+  function extraerAnio(str) {
+    const s = String(str || "");
+    const m = s.match(/\d{4}/);
+    if (m) return +m[0];
+    if (/XV\b/i.test(s)) return 1450;
+    if (/XVIII/i.test(s)) return 1750;
+    return 1950;
+  }
+
+  function calcularPorDominio(root) {
+    calcularArquitectura(root);
+    const obras = nodosData.filter(d => d.depth === 4);
+    const grupos = {};
+    obras.forEach(ob => {
+      const dom = ob.parent && ob.parent.parent ? ob.parent.parent.data.nombre.split(" / ")[0] : "Otro";
+      (grupos[dom] = grupos[dom] || []).push(ob);
+    });
+    const keys = Object.keys(grupos);
+    const colsG = Math.min(4, keys.length);
+    const rnd = d3.randomLcg(77);
+    keys.forEach((k, gi) => {
+      const col = gi % colsG;
+      const row = Math.floor(gi / colsG);
+      const cx = -330 + col * 220;
+      const cy = 505 + row * 185;
+      grupos[k].forEach((ob, oi) => {
+        const oc = oi % 3;
+        const orow = Math.floor(oi / 3);
+        ob.hx = cx + (oc - 1) * 58 + (rnd() - 0.5) * 10;
+        ob.hy = cy + orow * 70 + (rnd() - 0.5) * 10;
+      });
+    });
+    return { grupos, keys, colsG };
+  }
+
+  function calcularCronologia(root) {
+    calcularArquitectura(root);
+    const obras = nodosData.filter(d => d.depth === 4);
+    const P = piezasMap();
+    const minA = 1450, maxA = 2015;
+    obras.forEach(ob => {
+      const p = P[ob.data.pieza] || {};
+      const anio = extraerAnio(p.fecha || ob.data.anio);
+      const t = Math.max(0, Math.min(1, (anio - minA) / (maxA - minA)));
+      ob.hx = -450 + t * 900;
+      ob.hy = 485 + ((ob.fase * 17) % 3) * 44;
+    });
+  }
+
+  function calcularGestos(root) {
+    calcularArquitectura(root);
+    const obras = nodosData.filter(d => d.depth === 4);
+    const P = piezasMap();
+    const cols = { A: -380, B: -190, C: 0, D: 190, E: 380, X: 0 };
+    const counts = { A: 0, B: 0, C: 0, D: 0, E: 0, X: 0 };
+    obras.forEach(ob => {
+      const p = P[ob.data.pieza] || {};
+      const g = p.gesto && cols[p.gesto] !== undefined ? p.gesto : "X";
+      const k = counts[g]++;
+      ob.hx = cols[g] + ((k % 2) - 0.5) * 62;
+      ob.hy = 475 + Math.floor(k / 2) * 74;
+    });
+  }
+
+  function aplicarLogica(logica) {
+    modo = logica;
+    if (!rootActual) return;
+    let domInfo = null;
+    if (logica === "arquitectura") calcularArquitectura(rootActual);
+    else if (logica === "radial") calcularRadial(rootActual);
+    else if (logica === "dominio") domInfo = calcularPorDominio(rootActual);
+    else if (logica === "cronologia") calcularCronologia(rootActual);
+    else if (logica === "gestos") calcularGestos(rootActual);
+
+    nodosData.forEach(d => {
+      d.fx = null;
+      d.fy = null;
+    });
+
+    gGuias.selectAll("*").remove();
+    if (logica === "dominio" && domInfo) {
+      domInfo.keys.forEach((k, gi) => {
+        const col = gi % domInfo.colsG;
+        const row = Math.floor(gi / domInfo.colsG);
+        const cx = -330 + col * 220;
+        const cy = 432 + row * 185;
+        gGuias.append("text").attr("x", cx).attr("y", cy).attr("text-anchor", "middle").attr("class", "tax-guia-txt")
+          .text(`${k} · ${domInfo.grupos[k].length}`);
+      });
+    } else if (logica === "cronologia") {
+      [
+        { x: -450, txt: "SIGLO XV–XVII" },
+        { x: -120, txt: "1800–1930" },
+        { x: 200, txt: "1960–1995" },
+        { x: 420, txt: "2000–HOY" }
+      ].forEach(m => {
+        gGuias.append("text").attr("x", m.x).attr("y", 448).attr("text-anchor", "middle").attr("class", "tax-guia-txt").text(m.txt);
+      });
+      gGuias.append("line").attr("x1", -470).attr("x2", 470).attr("y1", 456).attr("y2", 456).attr("stroke", "var(--tax-anillo)");
+    } else if (logica === "gestos") {
+      [
+        { x: -380, txt: "A · CONTRA TODAS" },
+        { x: -190, txt: "B · NO CONGELAR" },
+        { x: 0, txt: "C / ARCHIVO" },
+        { x: 190, txt: "D · RESCATE" },
+        { x: 380, txt: "E · BURLA" }
+      ].forEach(m => {
+        gGuias.append("text").attr("x", m.x).attr("y", 446).attr("text-anchor", "middle").attr("class", "tax-guia-txt").text(m.txt);
+      });
+    } else if (logica === "arquitectura") {
+      [
+        { y: 20, txt: "01 OPERACIÓN" },
+        { y: 162, txt: "02 DOMINIO" },
+        { y: 266, txt: "03 MECANISMO" },
+        { y: 444, txt: "04 EJECUCIÓN" }
+      ].forEach(g => {
+        gGuias.append("text").attr("x", -500).attr("y", g.y).attr("class", "tax-guia-txt").text(g.txt);
+      });
+    }
+
+    const esCluster = logica === "cronologia" || logica === "gestos" || logica === "dominio";
+    if (sim) {
+      sim
+        .force("x", d3.forceX(d => esCluster && d.depth === 4 ? d.hx : 0).strength(d => esCluster && d.depth === 4 ? 0.28 : 0.025))
+        .force("y", d3.forceY(d => esCluster && d.depth === 4 ? d.hy : (logica === "radial" ? 0 : 280)).strength(d => esCluster && d.depth === 4 ? 0.28 : 0.025))
+        .alpha(0.65)
+        .restart();
+    }
+  }
+
+  function enlazarControles() {
+    document.querySelectorAll(".tax-logicas button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const nueva = btn.dataset.logica;
+        document.querySelectorAll(".tax-logicas button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        if ((modo === "radial") !== (nueva === "radial")) {
+          modo = nueva;
+          construirGrafo(true);
+        } else {
+          aplicarLogica(nueva);
+        }
+      });
+    });
+
+    const bCla = document.getElementById("tax-tema-claro");
+    const bOsc = document.getElementById("tax-tema-oscuro");
+    const b3d = document.getElementById("tax-orbita");
+    const bTour = document.getElementById("tax-tour");
+    const escEl = document.getElementById("tax-escenario");
+
+    if (bCla && bOsc && escEl) {
+      bCla.addEventListener("click", () => {
+        escEl.dataset.tema = "claro";
+        bCla.setAttribute("aria-pressed", "true");
+        bOsc.setAttribute("aria-pressed", "false");
+      });
+      bOsc.addEventListener("click", () => {
+        escEl.dataset.tema = "oscuro";
+        bCla.setAttribute("aria-pressed", "false");
+        bOsc.setAttribute("aria-pressed", "true");
+      });
+    }
+
+    if (b3d && escEl) {
+      b3d.addEventListener("click", () => {
+        esfera3D = !esfera3D;
+        escEl.classList.toggle("con-3d", esfera3D);
+        b3d.setAttribute("aria-pressed", String(esfera3D));
+        if (esfera3D) {
+          if (sim) sim.stop();
+          gGuias.selectAll("*").remove();
+          gRaiz.attr("transform", null);
+          svg.on(".zoom", null);
+          proyectarEsfera3D();
+        } else {
+          nodoSelDOM && nodoSelDOM.style("opacity", null);
+          svg.call(zoom);
+          construirGrafo(true);
+        }
+      });
+    }
+
+    if (bTour) {
+      bTour.addEventListener("click", () => {
+        if (tourActivo) detenerTour();
+        else iniciarTour();
+      });
+    }
+
+    document.querySelectorAll(".tax-filtros button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        detenerTour();
+        filtroOp = btn.dataset.op;
+        seleccionId = null;
+        document.querySelectorAll(".tax-filtros button").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+        construirGrafo(true);
+      });
+    });
+
+    const bCen = document.getElementById("tax-centrar");
+    if (bCen) bCen.addEventListener("click", () => centrarGrafo(350));
+
+    const bLim = document.getElementById("tax-limpiar");
+    if (bLim) bLim.addEventListener("click", () => {
+      detenerTour();
+      seleccionId = null;
+      hoverId = null;
+      nodosData.forEach(d => { d.fx = null; d.fy = null; });
+      if (sim) sim.alpha(0.45).restart();
+      aplicarEstadoVisual();
+      centrarGrafo(350);
+    });
+
+    const bAmp = document.getElementById("tax-ampliar");
+    if (bAmp && escEl) {
+      const actualizarEstadoFS = () => {
+        const activo = document.fullscreenElement === escEl || escEl.classList.contains("ampliado");
+        bAmp.setAttribute("aria-pressed", String(activo));
+        bAmp.innerHTML = activo ? '<span aria-hidden="true">⤡</span> Salir' : '<span aria-hidden="true">⤢</span> Pantalla completa';
+        setTimeout(() => centrarGrafo(200), 60);
+      };
+      bAmp.addEventListener("click", async () => {
+        if (document.fullscreenElement === escEl) {
+          await document.exitFullscreen().catch(() => {});
+          escEl.classList.remove("ampliado");
+          actualizarEstadoFS();
+        } else if (escEl.classList.contains("ampliado")) {
+          escEl.classList.remove("ampliado");
+          actualizarEstadoFS();
+        } else {
+          escEl.classList.add("ampliado");
+          actualizarEstadoFS();
+          if (escEl.requestFullscreen) {
+            try { await escEl.requestFullscreen(); } catch (_) {}
+          }
+        }
+      });
+      document.addEventListener("fullscreenchange", actualizarEstadoFS);
+      window.addEventListener("keydown", e => {
+        if (e.key === "Escape" && escEl.classList.contains("ampliado")) {
+          escEl.classList.remove("ampliado");
+          actualizarEstadoFS();
+        }
+      });
+    }
+  }
+
+  async function iniciar() {
+    if (iniciado) return;
+    iniciado = true;
+    const svgEl = document.getElementById("svg-taxonomia");
+    if (!svgEl || typeof d3 === "undefined") return;
+
+    svg = d3.select(svgEl);
+    gRaiz = svg.append("g").attr("class", "tax-raiz");
+    gGuias = gRaiz.append("g").attr("class", "tax-guias").attr("aria-hidden", "true");
+    gLinks = gRaiz.append("g").attr("class", "tax-links");
+    gNodos = gRaiz.append("g").attr("class", "tax-nodos");
+
+    zoom = d3.zoom().scaleExtent([0.25, 3]).on("zoom", e => gRaiz.attr("transform", e.transform));
+    svg.call(zoom);
+    svg.on("click", () => {
+      if (seleccionId) {
+        detenerTour();
+        seleccionId = null;
+        aplicarEstadoVisual();
+      }
+    });
+
+    svgEl.addEventListener("pointerdown", e => {
+      if (!esfera3D) return;
+      arrastrandoEsfera = true;
+      dragMoved = false;
+      ultX = e.clientX;
+      ultY = e.clientY;
+    });
+    window.addEventListener("pointermove", e => {
+      if (!esfera3D || !arrastrandoEsfera) return;
+      const dx = e.clientX - ultX, dy = e.clientY - ultY;
+      if (Math.abs(dx) + Math.abs(dy) > 3) dragMoved = true;
+      ultX = e.clientX;
+      ultY = e.clientY;
+      rotY += dx * 0.007;
+      rotX = Math.max(-1.25, Math.min(1.25, rotX + dy * 0.006));
+      proyectarEsfera3D();
+    });
+    window.addEventListener("pointerup", () => {
+      arrastrandoEsfera = false;
+    });
+    svgEl.addEventListener("wheel", e => {
+      if (!esfera3D) return;
+      e.preventDefault();
+      camScale3D = Math.max(0.45, Math.min(2.2, camScale3D * (e.deltaY < 0 ? 1.08 : 0.92)));
+      proyectarEsfera3D();
+    }, { passive: false });
+
+    enlazarControles();
+
+    try {
+      const resp = await fetch("data/mecanismos.json");
+      datosRaw = await resp.json();
+      construirGrafo(true);
+    } catch (err) {
+      const cuerpo = document.getElementById("tax-cuerpo");
+      if (cuerpo) cuerpo.innerHTML = `<p class="tax-desc">No se pudo cargar <code>data/mecanismos.json</code>.</p>`;
+    }
+  }
+
+  addEventListener("atlas:vista", e => {
+    if (e.detail && e.detail.vista === "taxonomia") iniciar();
+  });
+
+  if (location.hash === "#taxonomia") iniciar();
+})();
