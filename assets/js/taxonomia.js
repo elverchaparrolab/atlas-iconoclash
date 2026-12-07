@@ -234,7 +234,7 @@
       el("modal-cuerpo").innerHTML = `
         <div class="tax-form" style="max-width:440px">
           <p class="tax-desc" style="margin:0">La función <b>${esc(accion)}</b> y la gestión del banco de tableros forman parte de la versión para suscriptores e investigadores invitados.</p>
-          <p class="tax-fuente" style="margin:0">Si ya tienes enlace de suscripción, ábrelo desde tu correo o solicita acceso a <a href="mailto:elvervisual@gmail.com">elvervisual@gmail.com</a>.</p>
+          <p class="tax-fuente" style="margin:0">Si ya tienes enlace de suscripción, ábrelo desde tu correo o solicita acceso a <a href="mailto:investigium.lab@gmail.com">investigium.lab@gmail.com</a>.</p>
           <div class="tax-form-acc">
             <button type="button" class="tax-btn-ok" id="${PFX}-sub-ok">Entendido</button>
           </div>
