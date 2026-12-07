@@ -49,4 +49,6 @@ Fichas de análisis para los ejemplos con que Panofsky explica los tres niveles 
 | `maffei-judit.jpg`, `maffei-judit-fuente.jpg`, `maffei-judit-espada.jpg` | Francesco Maffei, *Judit con la cabeza de Holofernes*, siglo XVII. Colección no indicada en la fuente. | fig. 3. | [Commons: Maffei Judith.jpg](https://commons.wikimedia.org/wiki/File:Maffei_Judith.jpg) | CC BY-SA 4.0, Bigoldnance. Baja resolución (866 × 1039 px). |
 | `johannesschussel-munich.jpg` | Cabeza de san Juan Bautista en una fuente, Múnich, c. 1330, arenisca. | Ejemplo del tipo de la fig. 4; no es la misma pieza. | [Commons: Johannesschüssel c1330.jpg](https://commons.wikimedia.org/wiki/File:Johannessch%C3%BCssel_c1330.jpg) | Dominio público (foto de Andreas Praefcke). |
 
-Sin imagen: fig. 2, miniatura de la resurrección del joven de Naím del Evangeliario de Otón III (Múnich, BSB, Clm 4453). No está en Commons; queda solo citada en la guía del nivel 01 de los Magos.
+| `oton3-naim.jpg`, `oton3-naim-ciudad.jpg` | Evangeliario de Otón III, *Resurrección del joven de Naím*, c. 1000. BSB Múnich, Clm 4453, fol. 155v. | fig. 2 | [BSB, bsb00096593, imagen 66](https://www.digitale-sammlungen.de/view/bsb00096593?page=66) | Dominio público (Public Domain Mark, BSB). |
+
+Pendiente: la fig. 4 del libro es la cabeza de san Juan del Museum für Kunst und Gewerbe de Hamburgo (h. 1500); la del Atlas (Múnich, c. 1330) es otro ejemplo del mismo tipo. La colección de la *Judit* de Maffei sigue sin confirmar.
