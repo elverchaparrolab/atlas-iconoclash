@@ -32,6 +32,19 @@
     return 1950;
   }
 
+  const EDITOR_KEY = "atlas_modo_editor";
+  function esModoEditor() {
+    try {
+      const q = new URLSearchParams(location.search);
+      if (q.get("editar") === "1" || q.get("suscripcion") === "1") {
+        sessionStorage.setItem(EDITOR_KEY, "1");
+      } else if (q.get("editar") === "0") {
+        sessionStorage.removeItem(EDITOR_KEY);
+      }
+      return sessionStorage.getItem(EDITOR_KEY) === "1";
+    } catch (_) { return false; }
+  }
+
   function crearTablero(cfg) {
     const PFX = cfg.prefijo;
     const NIVELES = cfg.niveles;
@@ -960,11 +973,12 @@
         centrarGrafo(350);
       });
 
+      const modoEd = esModoEditor();
       const bAgr = el("agregar");
-      if (bAgr) bAgr.addEventListener("click", abrirModalAgregar);
+      if (bAgr) { bAgr.hidden = !modoEd; bAgr.addEventListener("click", abrirModalAgregar); }
 
       const bExp = el("exportar");
-      if (bExp) bExp.addEventListener("click", exportarJSON);
+      if (bExp) { bExp.hidden = !modoEd; bExp.addEventListener("click", exportarJSON); }
 
       const bAmp = el("ampliar");
       if (bAmp) {
