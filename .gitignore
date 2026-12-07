@@ -1,1 +1,4 @@
 fuentes/*.pdf
+
+# Enlace privado del modo editor
+.enlace-editor.txt

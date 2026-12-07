@@ -32,17 +32,30 @@
     return 1950;
   }
 
+  // Modo editor: se activa con ?clave=<clave privada>. Aquí solo se guarda la
+  // huella SHA-256 de la clave, no la clave. Sale con ?editar=0.
+  // Es una barrera de interfaz: las ediciones se guardan solo en el navegador.
   const EDITOR_KEY = "atlas_modo_editor";
-  function esModoEditor() {
+  const EDITOR_HASH = "eeb57919dd72eeb4eb965f01b2bf8b6679b874ea0dd2f4713aec4534c6b88db8";
+  (async function verificarClaveEditor() {
     try {
-      const q = new URLSearchParams(location.search);
-      if (q.get("editar") === "1" || q.get("suscripcion") === "1") {
-        sessionStorage.setItem(EDITOR_KEY, "1");
-      } else if (q.get("editar") === "0") {
-        sessionStorage.removeItem(EDITOR_KEY);
+      const url = new URL(location.href);
+      const q = url.searchParams;
+      if (q.get("editar") === "0") sessionStorage.removeItem(EDITOR_KEY);
+      const clave = q.get("clave");
+      if (clave && window.crypto && crypto.subtle) {
+        const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(clave));
+        const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, "0")).join("");
+        if (hex === EDITOR_HASH) sessionStorage.setItem(EDITOR_KEY, "1");
       }
-      return sessionStorage.getItem(EDITOR_KEY) === "1";
-    } catch (_) { return false; }
+      if (q.has("clave") || q.has("editar")) {
+        q.delete("clave"); q.delete("editar");
+        history.replaceState(null, "", url.pathname + (q.toString() ? "?" + q : "") + url.hash);
+      }
+    } catch (_) {}
+  })();
+  function esModoEditor() {
+    try { return sessionStorage.getItem(EDITOR_KEY) === "1"; } catch (_) { return false; }
   }
 
   function crearTablero(cfg) {
@@ -288,6 +301,7 @@
             <label>O subir archivo local<input type="file" name="imgFile" id="${PFX}-tf-file" accept="image/*"></label>
           </div>
           <label>Nota / lectura visual<textarea name="nota" placeholder="Descripción, contexto histórico y lectura visual de la obra...">${esc(esEdicion ? (prev.nota || "") : "")}</textarea></label>
+          <p class="tax-fuente" style="margin:0"><b>Importante:</b> los cambios se guardan solo en este navegador. Para que aparezcan en el sitio publicado, usa <b>Exportar JSON</b> y reemplaza <code>${esc(cfg.jsonUrl)}</code> en el repositorio.</p>
           <div class="tax-form-acc">
             <button type="button" id="${PFX}-tf-cancelar">Cancelar</button>
             <button type="submit" class="tax-btn-ok">${esEdicion ? "Guardar cambios" : "Agregar al mapa"}</button>
