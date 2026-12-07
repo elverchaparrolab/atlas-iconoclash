@@ -855,6 +855,19 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .tax-fuente{font-size:12px;line-height:1.4;color:var(--tax-tenue);margin-bottom:10px}
 .tax-meta{display:flex;flex-wrap:wrap;gap:8px 14px;font-family:var(--mono);font-size:11px;color:var(--tax-tenue);margin-bottom:6px}
 .tax-pista{font-size:12px;color:var(--tax-tenue);margin-top:6px}
+/* ejemplo guiado (Panofsky): guía por nivel y detalles de la obra */
+.tax-guia{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:6px 0 10px;padding:8px 10px;border-left:2px solid var(--op,var(--tax-tenue));background:var(--tax-anillo);font-size:12.5px;line-height:1.4;color:var(--tax-fg)}
+.tax-guia dt{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--tax-tenue);padding-top:2px}
+.tax-guia dd{margin:0}
+.tax-detalles{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px;margin:4px 0 10px}
+.tax-detalles figure{margin:0}
+.tax-detalles figure.ancho{grid-column:1/-1}
+.tax-detalles figure.ancho img{aspect-ratio:auto;max-height:96px;object-fit:cover;object-position:center 12%}
+.tax-detalles button{display:block;width:100%;padding:0;border:1px solid var(--tax-card-borde);background:none;cursor:zoom-in;border-radius:4px;overflow:hidden}
+.tax-detalles img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.tax-detalles figcaption{font-size:10.5px;line-height:1.25;color:var(--tax-tenue);margin-top:3px}
+.tax-siguiente{font:inherit;font-size:12.5px;padding:6px 10px;border:1px solid var(--op,var(--tax-fg));color:var(--tax-fg);background:none;border-radius:4px;cursor:pointer;margin-bottom:10px}
+.tax-siguiente:hover{background:var(--tax-anillo)}
 .tax-ficha-obra{display:grid;gap:10px}
 .tax-img-grande{width:100%;max-height:220px;object-fit:contain;background:var(--panel);border-radius:6px;cursor:zoom-in;display:block}
 .tax-escenario[data-tema="oscuro"] .tax-img-grande{background:#181a22}

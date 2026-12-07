@@ -114,6 +114,9 @@
       } else if (icono === "montaje") {
         g.append("rect").attr("x", -8).attr("y", yOff - 6).attr("width", 7).attr("height", 12).attr("fill", "none").attr("stroke", color).attr("stroke-width", 1.6);
         g.append("rect").attr("x", 1).attr("y", yOff - 6).attr("width", 7).attr("height", 12).attr("fill", "none").attr("stroke", color).attr("stroke-width", 1.6);
+      } else if (icono === "lupa") {
+        g.append("circle").attr("cx", -2).attr("cy", yOff - 2).attr("r", 5.5).attr("fill", "none").attr("stroke", color).attr("stroke-width", 1.8);
+        g.append("path").attr("d", `M2,${yOff + 2} L7,${yOff + 7}`).attr("stroke", color).attr("stroke-width", 2).attr("stroke-linecap", "round");
       } else if (icono === "archivo") {
         g.append("path").attr("d", `M-7,${yOff - 5} H7 M-7,${yOff} H7 M-7,${yOff + 5} H3`)
           .attr("stroke", color).attr("stroke-width", 1.8).attr("stroke-linecap", "round");
@@ -387,6 +390,8 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
+    function esEjemplo(n) { return n.ancestors().some(a => a.data && a.data.ejemplo); }
+
     function actualizarTarjeta(root, dSel) {
       const rutaEl = el("ruta"), cuerpoEl = el("cuerpo");
       if (!rutaEl || !cuerpoEl) return;
@@ -463,10 +468,19 @@
         if (src && verBtn) verBtn.addEventListener("click", () => abrirVisorImagen(p.n || d.nombre, src, p.autor || d.autor));
         if (edBtn) edBtn.addEventListener("click", () => abrirModalAgregar(nodo));
       } else {
+        const guia = Array.isArray(d.guia) && d.guia.length
+          ? `<dl class="tax-guia">${d.guia.map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(v)}</dd>`).join("")}</dl>` : "";
+        const detalles = Array.isArray(d.detalles) && d.detalles.length
+          ? `<div class="tax-detalles">${d.detalles.map(([src, pie, forma]) => `<figure${forma === "ancho" ? ' class="ancho"' : ""}><button type="button" data-ampliar="${esc(src)}" data-pie="${esc(pie)}" title="Ampliar detalle"><img src="${esc(src)}" alt="Detalle: ${esc(pie)}" loading="lazy"></button><figcaption>${esc(pie)}</figcaption></figure>`).join("")}</div>` : "";
+        const siguiente = nodo.children && nodo.children.length === 1 && esEjemplo(nodo)
+          ? `<button type="button" class="tax-siguiente" data-id="${esc(nodo.children[0].data.id)}">Siguiente nivel: ${esc(NIVELES[nodo.depth + 1])} →</button>` : "";
         cuerpoEl.innerHTML = `
           <span class="tax-badge" style="--op:${col}">${esc(NIVELES[nodo.depth])}</span>
           <h3>${esc(d.nombre)}</h3>
           ${d.resumen ? `<p class="tax-desc">${esc(d.resumen)}</p>` : `<p class="tax-desc">Categoría dentro de <b>${esc(cadena[0].data.nombre)}</b>.</p>`}
+          ${detalles}${guia}
+          ${d.fuente ? `<p class="tax-fuente">${esc(d.fuente)}</p>` : ""}
+          ${siguiente}
           <div class="tax-meta">
             <span>${nCasos} ${nCasos === 1 ? "caso registrado" : "casos registrados"}</span>
             ${nodo.children ? `<span>${nodo.children.length} ramas directas</span>` : ""}
@@ -474,6 +488,9 @@
           ${bloqueMosaico}
         `;
       }
+
+      cuerpoEl.querySelectorAll("[data-ampliar]").forEach(b => b.addEventListener("click", () => abrirVisorImagen(b.dataset.pie, b.dataset.ampliar, "")));
+      cuerpoEl.querySelectorAll(".tax-siguiente").forEach(b => b.addEventListener("click", () => { seleccionId = null; seleccionarNodo(b.dataset.id); }));
 
       const nodoBasePanel = nodo.depth === 4 && nodo.parent ? nodo.parent : nodo;
       cuerpoEl.querySelectorAll("[data-panel]").forEach(btn => {
@@ -1138,6 +1155,7 @@
         datosRaw = await resp.json();
         cargarPersonalizadas();
         construirGrafo(true);
+        if (cfg.seleccionInicial && nodosData.some(n => n.data.id === cfg.seleccionInicial)) seleccionarNodo(cfg.seleccionInicial);
       } catch (err) {
         const cuerpo = el("cuerpo");
         if (cuerpo) cuerpo.innerHTML = `<p class="tax-desc">No se pudo cargar <code>${esc(cfg.jsonUrl)}</code>.</p>`;
@@ -1163,6 +1181,7 @@
     prefijo: "ico",
     svgId: "svg-iconologia",
     jsonUrl: "data/panofsky.json",
+    seleccionInicial: "pre-prudencia",
     storageKey: "atlas_panofsky_custom_v1",
     tituloGeneral: "Iconografía e iconología",
     niveles: ["00 Raíz", "01 Preiconografía", "02 Iconografía", "03 Iconología", "04 Obra"]

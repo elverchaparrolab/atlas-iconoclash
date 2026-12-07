@@ -1,7 +1,7 @@
 {
   "version": "1.0",
   "nombre": "Iconografía e iconología (Erwin Panofsky)",
-  "descripcion": "Taxonomía en tres fases según El significado en las artes visuales (1955/1979): 01 Preiconografía (motivos) → 02 Iconografía (imágenes y alegorías) → 03 Iconología (síntomas culturales) → 04 Obra.",
+  "descripcion": "Taxonomía en tres fases según El significado en las artes visuales (1955/1979): 01 Preiconografía (motivos) → 02 Iconografía (imágenes y alegorías) → 03 Iconología (síntomas culturales) → 04 Obra. La primera rama es un ejemplo guiado: la Alegoría de la Prudencia de Tiziano, que Panofsky analiza en el capítulo 4.",
   "niveles": [
     "01 Preiconografía",
     "02 Iconografía",
@@ -13,6 +13,145 @@
     "nombre": "Panofsky",
     "nivel": 0,
     "children": [
+      {
+        "id": "pre-prudencia",
+        "nombre": "Ejemplo · Tres rostros y tres animales",
+        "nivel": 1,
+        "color": "#2F5D8A",
+        "icono": "lupa",
+        "ejemplo": true,
+        "resumen": "Nivel 01 · Preiconográfico. Se describe solo lo que se ve, sin nombrar todavía el tema. Sobre un fondo oscuro hay tres cabezas humanas de distinta edad: a la izquierda, un anciano de perfil con gorro rojo; en el centro, un hombre maduro de frente y barba negra; a la derecha, un joven sin barba, de perfil. Debajo, en el mismo orden, tres cabezas de animal: un lobo, un león y un perro. Arriba corre una inscripción en latín, partida en tres tramos.",
+        "guia": [
+          [
+            "Qué se mira",
+            "Formas, figuras, objetos y gestos: el mundo de los motivos (significación primaria o natural)."
+          ],
+          [
+            "Con qué se mira",
+            "La experiencia práctica: reconocer un rostro viejo, un león o una luz que cae sobre una cara."
+          ],
+          [
+            "Cómo se controla",
+            "La historia del estilo: cómo pintaba Tiziano rostros y animales en su etapa tardía."
+          ]
+        ],
+        "detalles": [
+          [
+            "assets/img/panofsky/prudencia-anciano.jpg",
+            "Anciano de perfil"
+          ],
+          [
+            "assets/img/panofsky/prudencia-maduro.jpg",
+            "Hombre maduro, de frente"
+          ],
+          [
+            "assets/img/panofsky/prudencia-joven.jpg",
+            "Joven de perfil"
+          ],
+          [
+            "assets/img/panofsky/prudencia-lobo.jpg",
+            "Cabeza de lobo"
+          ],
+          [
+            "assets/img/panofsky/prudencia-leon.jpg",
+            "Cabeza de león"
+          ],
+          [
+            "assets/img/panofsky/prudencia-perro.jpg",
+            "Cabeza de perro"
+          ]
+        ],
+        "fuente": "Panofsky, El significado en las artes visuales (Alianza, 1979), cap. 1 (los tres niveles) y cap. 4, pp. 171-173.",
+        "children": [
+          {
+            "id": "ico-prudencia",
+            "nombre": "La Prudencia de tres cabezas",
+            "nivel": 2,
+            "resumen": "Nivel 02 · Iconográfico. Con ayuda de textos y de otras imágenes, los motivos se reconocen como un tema. Los tres rostros son las tres edades y los tres tiempos: pasado, presente y futuro. La inscripción lo dice: «Por la experiencia del pasado, obra con prudencia el presente para no malograr la acción futura». Juntos forman la Prudencia, virtud de tres facultades: memoria, inteligencia y previsión. Los animales vienen del monstruo que acompañaba al dios Serapis en Alejandría. Según Macrobio, el león es el presente, fuerte y ardiente; el lobo, el pasado que devora el recuerdo; el perro, el futuro, la esperanza que halaga. Tiziano superpone dos imágenes de la misma idea: la vieja Prudencia de tres caras y el «monstruo de Serapis», que los Hieroglyphica de Pierio Valeriano (1556) ya asociaban a la prudencia.",
+            "guia": [
+              [
+                "Qué se mira",
+                "Temas, alegorías, atributos e inscripciones (significación secundaria o convencional)."
+              ],
+              [
+                "Con qué se mira",
+                "Las fuentes literarias: Macrobio (Saturnales), Petrarca, Horapolo, Pierio Valeriano."
+              ],
+              [
+                "Cómo se controla",
+                "La historia de los tipos: otras Prudencias de tres cabezas, como el relieve del taller de Rossellino (Victoria and Albert Museum) o el pavimento de la catedral de Siena (Panofsky, figs. 29-31)."
+              ]
+            ],
+            "detalles": [
+              [
+                "assets/img/panofsky/prudencia-inscripcion.jpg",
+                "Lema: EX PRAETERITO / PRAESENS PRVDENTER AGIT / NI FVTVRA ACTIONE DETVRPET",
+                "ancho"
+              ],
+              [
+                "assets/img/panofsky/prudencia-lobo.jpg",
+                "Lobo: el pasado"
+              ],
+              [
+                "assets/img/panofsky/prudencia-leon.jpg",
+                "León: el presente"
+              ],
+              [
+                "assets/img/panofsky/prudencia-perro.jpg",
+                "Perro: el futuro"
+              ]
+            ],
+            "fuente": "Panofsky (1979), cap. 4, pp. 173-184.",
+            "children": [
+              {
+                "id": "icol-prudencia",
+                "nombre": "Tiziano ordena su herencia",
+                "nivel": 3,
+                "resumen": "Nivel 03 · Iconológico. Se pregunta por qué la obra es así y qué revela de su autor y de su tiempo. Panofsky reconoce en el anciano el perfil del propio Tiziano (compárese con su autorretrato del Prado). En el centro estaría su hijo Orazio, declarado formalmente su «sucesor» en 1569. El joven sería, probablemente, Marco Vecellio, un pariente nacido en 1545 a quien el pintor formó en su taller. La alegoría se vuelve así un documento humano: el viejo maestro pone en orden su casa y su herencia. Por eso el rostro del presente es el más sólido, y el del futuro aparece velado por la luz. Panofsky concluye que en una obra de arte la forma no puede separarse del contenido.",
+                "guia": [
+                  [
+                    "Qué se busca",
+                    "El contenido: la actitud de una persona, una época o una clase que la obra condensa sin proponérselo (valores simbólicos)."
+                  ],
+                  [
+                    "Con qué se busca",
+                    "La intuición sintética, apoyada en documentos: el traspaso de la patente de Tiziano a Orazio en 1569, el autorretrato del Prado y la Mater Misericordiae del Palazzo Pitti (figs. 44-45)."
+                  ],
+                  [
+                    "Cómo se controla",
+                    "La historia de los síntomas culturales. La lectura es una conjetura bien argumentada, no un dato."
+                  ]
+                ],
+                "detalles": [
+                  [
+                    "assets/img/panofsky/prudencia-anciano.jpg",
+                    "Pasado: Tiziano"
+                  ],
+                  [
+                    "assets/img/panofsky/prudencia-maduro.jpg",
+                    "Presente: Orazio, su hijo"
+                  ],
+                  [
+                    "assets/img/panofsky/prudencia-joven.jpg",
+                    "Futuro: Marco Vecellio (probable)"
+                  ]
+                ],
+                "fuente": "Panofsky (1979), cap. 4, pp. 184-187.",
+                "children": [
+                  {
+                    "id": "p-prudencia",
+                    "nombre": "Alegoría de la Prudencia",
+                    "nivel": 4,
+                    "pieza": "prudencia",
+                    "anio": "c. 1550-1565",
+                    "autor": "Tiziano y taller"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
       {
         "id": "pre-forma-cuerpo",
         "nombre": "Motivos corporales y gesto",
@@ -32,9 +171,30 @@
                 "nivel": 3,
                 "resumen": "Interpretación iconológica: pervivencia de energías afectivas clásicas como síntoma cultural de la memoria occidental (Warburg / Panofsky).",
                 "children": [
-                  { "id": "p-mn5", "nombre": "Panel 5 · Magna Mater", "nivel": 4, "pieza": "mn5", "anio": "1929", "autor": "Aby Warburg" },
-                  { "id": "p-mn41", "nombre": "Panel 41 · Destrucción", "nivel": 4, "pieza": "mn41", "anio": "1929", "autor": "Aby Warburg" },
-                  { "id": "p-mn46", "nombre": "Panel 46 · La Ninfa", "nivel": 4, "pieza": "mn46", "anio": "1929", "autor": "Aby Warburg" }
+                  {
+                    "id": "p-mn5",
+                    "nombre": "Panel 5 · Magna Mater",
+                    "nivel": 4,
+                    "pieza": "mn5",
+                    "anio": "1929",
+                    "autor": "Aby Warburg"
+                  },
+                  {
+                    "id": "p-mn41",
+                    "nombre": "Panel 41 · Destrucción",
+                    "nivel": 4,
+                    "pieza": "mn41",
+                    "anio": "1929",
+                    "autor": "Aby Warburg"
+                  },
+                  {
+                    "id": "p-mn46",
+                    "nombre": "Panel 46 · La Ninfa",
+                    "nivel": 4,
+                    "pieza": "mn46",
+                    "anio": "1929",
+                    "autor": "Aby Warburg"
+                  }
                 ]
               },
               {
@@ -43,9 +203,30 @@
                 "nivel": 3,
                 "resumen": "Interpretación iconológica: la imagen rota o velada como síntoma político-religioso de disputa sobre el cuerpo sagrado o desaparecido.",
                 "children": [
-                  { "id": "p-pieta", "nombre": "Piedad decapitada", "nivel": 4, "pieza": "pieta", "anio": "s. XV", "autor": "Anónimo" },
-                  { "id": "p-salcedo", "nombre": "Atrabiliarios", "nivel": 4, "pieza": "salcedo", "anio": "1992-2004", "autor": "Doris Salcedo" },
-                  { "id": "p-nepolengua", "nombre": "La lengua cercenada", "nivel": 4, "pieza": "nepolengua", "anio": "s. XVIII", "autor": "Detalle de talla" }
+                  {
+                    "id": "p-pieta",
+                    "nombre": "Piedad decapitada",
+                    "nivel": 4,
+                    "pieza": "pieta",
+                    "anio": "s. XV",
+                    "autor": "Anónimo"
+                  },
+                  {
+                    "id": "p-salcedo",
+                    "nombre": "Atrabiliarios",
+                    "nivel": 4,
+                    "pieza": "salcedo",
+                    "anio": "1992-2004",
+                    "autor": "Doris Salcedo"
+                  },
+                  {
+                    "id": "p-nepolengua",
+                    "nombre": "La lengua cercenada",
+                    "nivel": 4,
+                    "pieza": "nepolengua",
+                    "anio": "s. XVIII",
+                    "autor": "Detalle de talla"
+                  }
                 ]
               }
             ]
@@ -61,9 +242,30 @@
                 "nivel": 3,
                 "resumen": "Interpretación iconológica: crisis de la unidad anatómica clásica ante la técnica, la guerra y el deseo inconsciente.",
                 "children": [
-                  { "id": "p-bellmer", "nombre": "La Poupée", "nivel": 4, "pieza": "bellmer", "anio": "1934-1936", "autor": "Hans Bellmer" },
-                  { "id": "p-sherman", "nombre": "Sex Pictures", "nivel": 4, "pieza": "sherman", "anio": "1992", "autor": "Cindy Sherman" },
-                  { "id": "p-munoz", "nombre": "Aliento", "nivel": 4, "pieza": "munoz", "anio": "1995", "autor": "Óscar Muñoz" }
+                  {
+                    "id": "p-bellmer",
+                    "nombre": "La Poupée",
+                    "nivel": 4,
+                    "pieza": "bellmer",
+                    "anio": "1934-1936",
+                    "autor": "Hans Bellmer"
+                  },
+                  {
+                    "id": "p-sherman",
+                    "nombre": "Sex Pictures",
+                    "nivel": 4,
+                    "pieza": "sherman",
+                    "anio": "1992",
+                    "autor": "Cindy Sherman"
+                  },
+                  {
+                    "id": "p-munoz",
+                    "nombre": "Aliento",
+                    "nivel": 4,
+                    "pieza": "munoz",
+                    "anio": "1995",
+                    "autor": "Óscar Muñoz"
+                  }
                 ]
               }
             ]
@@ -89,9 +291,30 @@
                 "nivel": 3,
                 "resumen": "Interpretación iconológica: la duda moderna entre destruir un ídolo o preservar una imagen mediadora (Latour / Panofsky).",
                 "children": [
-                  { "id": "p-bamiyan", "nombre": "Budas de Bamiyán", "nivel": 4, "pieza": "bamiyan", "anio": "2001", "autor": "Talibanes" },
-                  { "id": "p-sudario", "nombre": "Rescate del Sudario", "nivel": 4, "pieza": "sudario", "anio": "1997", "autor": "Turín / S. Pia" },
-                  { "id": "p-abraham", "nombre": "Abraham y los ídolos", "nivel": 4, "pieza": "abraham", "anio": "Trad. rabínica", "autor": "Sol Aronson" }
+                  {
+                    "id": "p-bamiyan",
+                    "nombre": "Budas de Bamiyán",
+                    "nivel": 4,
+                    "pieza": "bamiyan",
+                    "anio": "2001",
+                    "autor": "Talibanes"
+                  },
+                  {
+                    "id": "p-sudario",
+                    "nombre": "Rescate del Sudario",
+                    "nivel": 4,
+                    "pieza": "sudario",
+                    "anio": "1997",
+                    "autor": "Turín / S. Pia"
+                  },
+                  {
+                    "id": "p-abraham",
+                    "nombre": "Abraham y los ídolos",
+                    "nivel": 4,
+                    "pieza": "abraham",
+                    "anio": "Trad. rabínica",
+                    "autor": "Sol Aronson"
+                  }
                 ]
               },
               {
@@ -100,9 +323,30 @@
                 "nivel": 3,
                 "resumen": "Interpretación iconológica: tensión entre la devoción institucional, el milagro eucarístico y la sátira contemporánea.",
                 "children": [
-                  { "id": "p-nepomuceno", "nombre": "Capilla de Nepomuceno", "nivel": 4, "pieza": "nepomuceno", "anio": "1730 / s. XVIII", "autor": "Catedral de Bogotá" },
-                  { "id": "p-mn79", "nombre": "Panel 79 · Misa", "nivel": 4, "pieza": "mn79", "anio": "1929", "autor": "Aby Warburg" },
-                  { "id": "p-nonaora", "nombre": "La Nona Ora", "nivel": 4, "pieza": "nonaora", "anio": "1999", "autor": "Maurizio Cattelan" }
+                  {
+                    "id": "p-nepomuceno",
+                    "nombre": "Capilla de Nepomuceno",
+                    "nivel": 4,
+                    "pieza": "nepomuceno",
+                    "anio": "1730 / s. XVIII",
+                    "autor": "Catedral de Bogotá"
+                  },
+                  {
+                    "id": "p-mn79",
+                    "nombre": "Panel 79 · Misa",
+                    "nivel": 4,
+                    "pieza": "mn79",
+                    "anio": "1929",
+                    "autor": "Aby Warburg"
+                  },
+                  {
+                    "id": "p-nonaora",
+                    "nombre": "La Nona Ora",
+                    "nivel": 4,
+                    "pieza": "nonaora",
+                    "anio": "1999",
+                    "autor": "Maurizio Cattelan"
+                  }
                 ]
               }
             ]
@@ -128,8 +372,22 @@
                 "nivel": 3,
                 "resumen": "Interpretación iconológica: renuncia a la mímesis como forma simbólica de la espiritualidad o del archivo negativo.",
                 "children": [
-                  { "id": "p-malevich", "nombre": "Cuadrado negro", "nivel": 4, "pieza": "malevich", "anio": "1915", "autor": "Kazimir Malévich" },
-                  { "id": "p-renno", "nombre": "Arquivo Universal", "nivel": 4, "pieza": "renno", "anio": "1992-", "autor": "Rosângela Rennó" }
+                  {
+                    "id": "p-malevich",
+                    "nombre": "Cuadrado negro",
+                    "nivel": 4,
+                    "pieza": "malevich",
+                    "anio": "1915",
+                    "autor": "Kazimir Malévich"
+                  },
+                  {
+                    "id": "p-renno",
+                    "nombre": "Arquivo Universal",
+                    "nivel": 4,
+                    "pieza": "renno",
+                    "anio": "1992-",
+                    "autor": "Rosângela Rennó"
+                  }
                 ]
               }
             ]
@@ -145,8 +403,22 @@
                 "nivel": 3,
                 "resumen": "Interpretación iconológica: el atlas y el montaje como síntomas de una época saturada de prensa e historia.",
                 "children": [
-                  { "id": "p-richter", "nombre": "Atlas (paneles)", "nivel": 4, "pieza": "richter", "anio": "1962-", "autor": "Gerhard Richter" },
-                  { "id": "p-atlasdh", "nombre": "Atlas ¿Cómo llevar el mundo?", "nivel": 4, "pieza": "atlasdh", "anio": "2010-2011", "autor": "G. Didi-Huberman" }
+                  {
+                    "id": "p-richter",
+                    "nombre": "Atlas (paneles)",
+                    "nivel": 4,
+                    "pieza": "richter",
+                    "anio": "1962-",
+                    "autor": "Gerhard Richter"
+                  },
+                  {
+                    "id": "p-atlasdh",
+                    "nombre": "Atlas ¿Cómo llevar el mundo?",
+                    "nivel": 4,
+                    "pieza": "atlasdh",
+                    "anio": "2010-2011",
+                    "autor": "G. Didi-Huberman"
+                  }
                 ]
               }
             ]
@@ -172,10 +444,38 @@
                 "nivel": 3,
                 "resumen": "Interpretación iconológica: cómo una época ordena lo visible mediante libros ilustrados, óptica e historia de los tipos.",
                 "children": [
-                  { "id": "p-orbis", "nombre": "Orbis Sensualium Pictus", "nivel": 4, "pieza": "orbis", "anio": "1658", "autor": "J. A. Comenio" },
-                  { "id": "p-orbis-sensus", "nombre": "XLII. Los sentidos", "nivel": 4, "pieza": "orbis-sensus", "anio": "1658", "autor": "J. A. Comenio" },
-                  { "id": "p-orbis-specularia", "nombre": "LXXIX. Espejos y lentes", "nivel": 4, "pieza": "orbis-specularia", "anio": "1658", "autor": "J. A. Comenio" },
-                  { "id": "p-orbis-anima", "nombre": "XLIII. El alma del hombre", "nivel": 4, "pieza": "orbis-anima", "anio": "1658", "autor": "J. A. Comenio" }
+                  {
+                    "id": "p-orbis",
+                    "nombre": "Orbis Sensualium Pictus",
+                    "nivel": 4,
+                    "pieza": "orbis",
+                    "anio": "1658",
+                    "autor": "J. A. Comenio"
+                  },
+                  {
+                    "id": "p-orbis-sensus",
+                    "nombre": "XLII. Los sentidos",
+                    "nivel": 4,
+                    "pieza": "orbis-sensus",
+                    "anio": "1658",
+                    "autor": "J. A. Comenio"
+                  },
+                  {
+                    "id": "p-orbis-specularia",
+                    "nombre": "LXXIX. Espejos y lentes",
+                    "nivel": 4,
+                    "pieza": "orbis-specularia",
+                    "anio": "1658",
+                    "autor": "J. A. Comenio"
+                  },
+                  {
+                    "id": "p-orbis-anima",
+                    "nombre": "XLIII. El alma del hombre",
+                    "nivel": 4,
+                    "pieza": "orbis-anima",
+                    "anio": "1658",
+                    "autor": "J. A. Comenio"
+                  }
                 ]
               },
               {
@@ -184,8 +484,22 @@
                 "nivel": 3,
                 "resumen": "Interpretación iconológica: el tesauro y el archivo ficticio como crítica de la historia oficial.",
                 "children": [
-                  { "id": "p-fx", "nombre": "Archivo F.X.", "nivel": 4, "pieza": "fx", "anio": "1999-", "autor": "Pedro G. Romero" },
-                  { "id": "p-atlasgroup", "nombre": "The Atlas Group", "nivel": 4, "pieza": "atlasgroup", "anio": "1989-2004", "autor": "Walid Raad" }
+                  {
+                    "id": "p-fx",
+                    "nombre": "Archivo F.X.",
+                    "nivel": 4,
+                    "pieza": "fx",
+                    "anio": "1999-",
+                    "autor": "Pedro G. Romero"
+                  },
+                  {
+                    "id": "p-atlasgroup",
+                    "nombre": "The Atlas Group",
+                    "nivel": 4,
+                    "pieza": "atlasgroup",
+                    "anio": "1989-2004",
+                    "autor": "Walid Raad"
+                  }
                 ]
               }
             ]

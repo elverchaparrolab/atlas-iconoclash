@@ -81,6 +81,9 @@ const P={
  manos:{t:"obra",n:"Ensamblaje",autor:"Proceso con estudiantes",fecha:"por completar",fuente:"Archivo propio",nota:"Manos que arman un cuerpo con objetos encontrados.",propio:true}
 };
 if(typeof ORBIS!=="undefined")Object.assign(P,ORBIS.p);
+/* ejemplo guiado de Panofsky (tablero Iconografía e iconología) */
+IMG.prudencia="assets/img/panofsky/prudencia-obra.jpg";
+P.prudencia={t:"obra",n:"Alegoría de la Prudencia",autor:"Tiziano y taller",fecha:"c. 1550-1565",fuente:"Óleo sobre lienzo, 76,2 × 68,6 cm. National Gallery, Londres. Panofsky la analiza en El significado en las artes visuales (Alianza, 1979), cap. 4, fig. 28, y la fecha entre 1560 y 1570.",nota:"Ejemplo guiado del tablero Iconografía e iconología: arriba, en la ruta, recorre los pasos 01, 02 y 03 para leer la obra en los tres niveles de Panofsky.",img:"prudencia",libre:true,ico:true,ver:"https://commons.wikimedia.org/wiki/File:Titian_-_Allegorie_der_Zeit.jpg",museo:"Wikimedia Commons",lic:"Dominio público · foto: National Gallery, Londres, vía Wikimedia Commons",cred:"Imagen en dominio público: reproducción fotográfica fiel de una pintura del siglo XVI (criterio PD-Art de Wikimedia Commons), tomada de la National Gallery, Londres, vía Wikimedia Commons. Los detalles son recortes de esa misma imagen. Las láminas del libro de Panofsky no se reproducen porque tienen derechos de la edición."};
 Object.keys(P).forEach(k=>P[k].id=k);
 const E=(arr)=>arr.map(([s,t,d,tipo,lit,nota])=>({source:s,target:t,dir:d,tipo,lit:!!lit,nota:nota||""}));
 const MAPAS=[
@@ -651,8 +654,9 @@ function pintarRejilla(){
     const verOk=p.ver&&/^https?:\/\//i.test(p.ver);
     return `<article class="pieza">${p.img?`<img loading="lazy" width="320" height="240" src="${IMG[p.img]}" alt="${esc(altDe(p))}">`:`<div class="ph ficha-der"><span class="fd-aut">${esc(p.autor)}</span><em class="fd-tit">${esc(p.n)}</em><span class="fd-der">${p.pend?TXT_PENDIENTE:(p.libre?"imagen libre por cargar":"© "+esc(p.der||p.autor.replace(/ \(.*\)$/,""))+" · imagen con derechos")}</span>${verOk?`<a class="fd-ver" href="${esc(p.ver)}" target="_blank" rel="noopener noreferrer">ver en ${esc(p.museo||"el museo")} ↗</a>`:""}</div>`}
     <span class="meta">${esc(TIPOS[p.t])} · ${esc(p.fecha)}${p.gesto?" · gesto "+p.gesto:""}</span><h2>${esc(p.n)}</h2><span class="meta">${esc(p.autor)}</span>
-    <div class="enmapas">${(MAPA_DE[p.id]||[]).map(m=>`<button data-ver="${m.id}" data-p="${p.id}" aria-label="Abrir ${esc(p.n)} en el montaje ${esc(m.nombre)}">${esc(m.nombre)}</button>`).join("")}</div></article>`;
+    ${p.lic?`<span class="meta">${esc(p.lic)}${p.ver?` · <a href="${esc(p.ver)}" target="_blank" rel="noopener noreferrer">fuente ↗</a>`:""}</span>`:""}<div class="enmapas">${(MAPA_DE[p.id]||[]).map(m=>`<button data-ver="${m.id}" data-p="${p.id}" aria-label="Abrir ${esc(p.n)} en el montaje ${esc(m.nombre)}">${esc(m.nombre)}</button>`).join("")}${p.ico?`<button data-ico="1" aria-label="Abrir ${esc(p.n)} en el tablero Iconografía e iconología">Iconografía e iconología</button>`:""}</div></article>`;
   }).join("");
+  document.querySelectorAll("#rejilla [data-ico]").forEach(b=>b.addEventListener("click",()=>{location.hash="#iconologia";}));
   document.querySelectorAll("#rejilla [data-ver]").forEach(b=>b.addEventListener("click",()=>{location.hash="#constelacion";setTimeout(()=>cambiarMapa(b.dataset.ver,b.dataset.p),30);}));
 }
 (function(){const c=document.getElementById("f-tipo");["Todas","Obras","Exposiciones y proyectos"].forEach(v=>{const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",v===fTipo);b.addEventListener("click",()=>{fTipo=v;c.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x.textContent===v));pintarRejilla();});c.appendChild(b);});
