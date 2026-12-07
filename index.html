@@ -242,31 +242,25 @@
     <button type="button" class="tax-btn-fs" id="tax-ampliar" aria-pressed="false" title="Pantalla completa"><span aria-hidden="true">⤢</span> Pantalla completa</button>
     <div class="tax-hud" role="toolbar" aria-label="Controles de la taxonomía visual">
       <div class="tax-grupo tax-logicas" role="group" aria-label="Lógica de organización">
-        <span class="g-rot">Lógica</span>
         <button type="button" data-logica="arquitectura" aria-pressed="true">Arquitectura</button>
         <button type="button" data-logica="radial" aria-pressed="false">Radial</button>
         <button type="button" data-logica="dominio" aria-pressed="false">Por dominio</button>
         <button type="button" data-logica="cronologia" aria-pressed="false">Cronología</button>
-        <button type="button" data-logica="gestos" aria-pressed="false">Gestos Latour</button>
+        <button type="button" data-logica="gestos" aria-pressed="false">Gestos</button>
       </div>
-      <div class="tax-grupo" role="group" aria-label="Tema del lienzo">
-        <button type="button" id="tax-tema-claro" aria-pressed="true">Claro</button>
-        <button type="button" id="tax-tema-oscuro" aria-pressed="false">Oscuro</button>
+      <div class="tax-grupo" role="group" aria-label="Modo y tema">
+        <button type="button" id="tax-orbita" aria-pressed="false" title="Proyección esférica 3D">3D</button>
+        <button type="button" id="tax-tour" aria-pressed="false" title="Recorrido automático">▶ Recorrido</button>
+        <button type="button" id="tax-tema-toggle" aria-pressed="false" title="Cambiar entre fondo claro y oscuro">Oscuro</button>
       </div>
-      <div class="tax-grupo tax-filtros" role="group" aria-label="Filtrar por operación">
-        <button type="button" data-op="todas" aria-pressed="true">Todas</button>
-        <button type="button" data-op="op-ruptura" aria-pressed="false">Ruptura</button>
-        <button type="button" data-op="op-veneracion" aria-pressed="false">Veneración</button>
-        <button type="button" data-op="op-montaje" aria-pressed="false">Montaje</button>
-        <button type="button" data-op="op-archivo" aria-pressed="false">Archivo</button>
-      </div>
-      <div class="tax-grupo">
-        <button type="button" id="tax-orbita" aria-pressed="false" title="Inclinación espacial 3D">3D</button>
-        <button type="button" id="tax-tour" aria-pressed="false" title="Recorrido automático por los mecanismos">▶ Recorrido</button>
-        <button type="button" id="tax-centrar" title="Ajustar el grafo a la pantalla">Centrar</button>
-        <button type="button" id="tax-limpiar" title="Quitar selección activa">Limpiar</button>
-        <button type="button" id="tax-agregar" title="Añadir una pieza nueva al tablero">+ Añadir pieza</button>
-        <button type="button" id="tax-exportar" title="Descargar el JSON actualizado del tablero">Exportar JSON</button>
+      <div class="tax-grupo tax-mas-wrap">
+        <button type="button" id="tax-agregar" title="Añadir una pieza nueva al tablero">+ Añadir</button>
+        <button type="button" id="tax-mas-btn" aria-expanded="false" aria-controls="tax-mas-menu" title="Más opciones">Más ▾</button>
+        <div class="tax-mas-menu" id="tax-mas-menu" hidden>
+          <button type="button" id="tax-centrar">Centrar vista</button>
+          <button type="button" id="tax-limpiar">Restablecer nodos</button>
+          <button type="button" id="tax-exportar">Exportar JSON</button>
+        </div>
       </div>
     </div>
     <div class="tax-lienzo" id="tax-lienzo">

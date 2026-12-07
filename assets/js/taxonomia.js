@@ -359,9 +359,9 @@
       <div class="tax-mosaico-ctrl">
         <span class="g-rot">Armar panel con ${nodo.depth === 4 && nodo.parent ? "este mecanismo" : "esta selección"}</span>
         <div class="tax-mosaico-btns">
-          <button type="button" data-panel="vertical">Vertical</button>
-          <button type="button" data-panel="cuadrado">Cuadrado</button>
-          <button type="button" data-panel="horizontal">Horizontal</button>
+          <button type="button" data-panel="vertical"><svg width="10" height="12" viewBox="0 0 10 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="2" y="1" width="6" height="4"/><rect x="2" y="7" width="6" height="4"/></svg>Vertical</button>
+          <button type="button" data-panel="cuadrado"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="1" width="4" height="4"/><rect x="7" y="1" width="4" height="4"/><rect x="1" y="7" width="4" height="4"/><rect x="7" y="7" width="4" height="4"/></svg>Cuadrado</button>
+          <button type="button" data-panel="horizontal"><svg width="14" height="10" viewBox="0 0 14 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><rect x="1" y="2" width="5" height="6"/><rect x="8" y="2" width="5" height="6"/></svg>Horizontal</button>
         </div>
       </div>
     `;
@@ -1057,22 +1057,33 @@
       });
     });
 
-    const bCla = document.getElementById("tax-tema-claro");
-    const bOsc = document.getElementById("tax-tema-oscuro");
+    const bTema = document.getElementById("tax-tema-toggle");
     const b3d = document.getElementById("tax-orbita");
     const bTour = document.getElementById("tax-tour");
     const escEl = document.getElementById("tax-escenario");
 
-    if (bCla && bOsc && escEl) {
-      bCla.addEventListener("click", () => {
-        escEl.dataset.tema = "claro";
-        bCla.setAttribute("aria-pressed", "true");
-        bOsc.setAttribute("aria-pressed", "false");
+    if (bTema && escEl) {
+      bTema.addEventListener("click", () => {
+        const osc = escEl.dataset.tema !== "oscuro";
+        escEl.dataset.tema = osc ? "oscuro" : "claro";
+        bTema.setAttribute("aria-pressed", String(osc));
       });
-      bOsc.addEventListener("click", () => {
-        escEl.dataset.tema = "oscuro";
-        bCla.setAttribute("aria-pressed", "false");
-        bOsc.setAttribute("aria-pressed", "true");
+    }
+
+    const bMas = document.getElementById("tax-mas-btn");
+    const menuMas = document.getElementById("tax-mas-menu");
+    if (bMas && menuMas) {
+      bMas.addEventListener("click", e => {
+        e.stopPropagation();
+        const abierto = menuMas.hidden;
+        menuMas.hidden = !abierto;
+        bMas.setAttribute("aria-expanded", String(abierto));
+      });
+      document.addEventListener("click", () => {
+        if (!menuMas.hidden) {
+          menuMas.hidden = true;
+          bMas.setAttribute("aria-expanded", "false");
+        }
       });
     }
 
