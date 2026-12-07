@@ -188,14 +188,6 @@
       } catch (_) {}
     }
 
-    function guardarPersonalizada(item) {
-      try {
-        const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
-        lista.push(item);
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
-      } catch (_) {}
-    }
-
     function insertarPiezaEnDatos(item, guardar = true) {
       if (!datosRaw || !item || !item.mecanismoId) return;
       let mecObj = null;
@@ -204,35 +196,66 @@
       })));
       if (!mecObj) return;
       mecObj.children = mecObj.children || [];
-      if (mecObj.children.some(c => c.id === item.id)) return;
-      mecObj.children.push({
+      const idxExist = mecObj.children.findIndex(c => c.id === item.id);
+      const hojaData = {
         id: item.id, nombre: item.nombre, nivel: 4, pieza: item.id,
         anio: item.anio || "2026", autor: item.autor || "Archivo propio"
-      });
+      };
+      if (idxExist >= 0) mecObj.children[idxExist] = hojaData;
+      else mecObj.children.push(hojaData);
+
       const P = piezasMap(), IMG = imgMap();
       P[item.id] = {
         t: "obra", n: item.nombre, autor: item.autor || "Archivo propio",
         fecha: item.anio || "2026", fuente: item.fuente || "", nota: item.nota || "",
-        img: item.imgSrc ? item.id : undefined
+        cred: item.cred || "", gesto: item.gesto || "",
+        img: item.imgSrc ? item.id : (P[item.id] && P[item.id].img)
       };
       if (item.imgSrc) IMG[item.id] = item.imgSrc;
       if (guardar) guardarPersonalizada(item);
     }
 
-    function abrirModalAgregar() {
+    function guardarPersonalizada(item) {
+      try {
+        const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+        const i = lista.findIndex(x => x.id === item.id);
+        if (i >= 0) lista[i] = item;
+        else lista.push(item);
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+      } catch (_) {}
+    }
+
+    function abrirModalAgregar(piezaEditar = null) {
       const modal = asegurarModal();
       if (!modal || !datosRaw) return;
       modal.hidden = false;
       const ops = datosRaw.datos.children || [];
+      const P = piezasMap(), IMG = imgMap();
+      const prev = piezaEditar ? (P[piezaEditar.data.pieza] || {}) : {};
+      const esEdicion = !!piezaEditar;
 
-      el("modal-titulo").textContent = "Añadir nueva pieza al tablero";
+      el("modal-titulo").textContent = esEdicion ? "Editar ficha de la pieza" : "Añadir nueva pieza al tablero";
       el("modal-acc").innerHTML = `<button type="button" id="${PFX}-modal-cerrar">Cerrar ×</button>`;
       el("modal-cuerpo").innerHTML = `
         <form class="tax-form" id="${PFX}-form-nueva">
-          <label>Título de la pieza *<input type="text" name="nombre" required placeholder="Ej. La persistencia de la huella"></label>
+          <label>Título de la pieza *<input type="text" name="nombre" required value="${esc(esEdicion ? (prev.n || piezaEditar.data.nombre) : "")}" placeholder="Ej. San Miguel Arcángel"></label>
           <div class="tax-form-grid">
-            <label>Autor / Fuente<input type="text" name="autor" placeholder="Autor o archivo"></label>
-            <label>Año<input type="text" name="anio" placeholder="2026"></label>
+            <label>Autor / Creador<input type="text" name="autor" value="${esc(esEdicion ? (prev.autor || piezaEditar.data.autor || "") : "")}" placeholder="Ej. Guido Reni"></label>
+            <label>Año / Época<input type="text" name="anio" value="${esc(esEdicion ? (prev.fecha || piezaEditar.data.anio || "") : "")}" placeholder="Ej. 1636 · siglo XVII"></label>
+          </div>
+          <label>Fuente / Museo / Archivo<input type="text" name="fuente" value="${esc(esEdicion ? (prev.fuente || "") : "")}" placeholder="Ej. Óleo sobre lienzo, Roma. Colección..."></label>
+          <div class="tax-form-grid">
+            <label>Crédito / Derechos<input type="text" name="cred" value="${esc(esEdicion ? (prev.cred || "") : "")}" placeholder="Ej. Dominio público / Archivo propio"></label>
+            <label>Gesto (Latour)
+              <select name="gesto">
+                <option value="">Sin asignar</option>
+                <option value="A"${prev.gesto === "A" ? " selected" : ""}>A · Contra todas las imágenes</option>
+                <option value="B"${prev.gesto === "B" ? " selected" : ""}>B · Contra congelarlas</option>
+                <option value="C"${prev.gesto === "C" ? " selected" : ""}>C · Ataca al adversario</option>
+                <option value="D"${prev.gesto === "D" ? " selected" : ""}>D · Rompe sin saberlo</option>
+                <option value="E"${prev.gesto === "E" ? " selected" : ""}>E · Burla / ambigüedad</option>
+              </select>
+            </label>
           </div>
           <div class="tax-form-grid">
             <label>${esc(NIVELES[1])}<select name="op" id="${PFX}-tf-op">${ops.map(o => `<option value="${esc(o.id)}">${esc(o.nombre)}</option>`).join("")}</select></label>
@@ -240,33 +263,44 @@
           </div>
           <label>${esc(NIVELES[3])}<select name="mec" id="${PFX}-tf-mec"></select></label>
           <div class="tax-form-grid">
-            <label>URL de imagen (opcional)<input type="url" name="imgUrl" placeholder="https://..."></label>
+            <label>URL de imagen (opcional)<input type="url" name="imgUrl" value="${esc(esEdicion && prev.img && IMG[prev.img] && !IMG[prev.img].startsWith("data:") ? IMG[prev.img] : "")}" placeholder="https://..."></label>
             <label>O subir archivo local<input type="file" name="imgFile" id="${PFX}-tf-file" accept="image/*"></label>
           </div>
-          <label>Nota / lectura visual<textarea name="nota" placeholder="Qué lectura activa esta pieza..."></textarea></label>
+          <label>Nota / lectura visual<textarea name="nota" placeholder="Descripción, contexto histórico y lectura visual de la obra...">${esc(esEdicion ? (prev.nota || "") : "")}</textarea></label>
           <div class="tax-form-acc">
             <button type="button" id="${PFX}-tf-cancelar">Cancelar</button>
-            <button type="submit" class="tax-btn-ok">Agregar al mapa</button>
+            <button type="submit" class="tax-btn-ok">${esEdicion ? "Guardar cambios" : "Agregar al mapa"}</button>
           </div>
         </form>
       `;
 
       const selOp = el("tf-op"), selDom = el("tf-dom"), selMec = el("tf-mec");
-      const actualizarMecs = () => {
+      const actualizarMecs = (mecSelId = null) => {
         const op = ops.find(o => o.id === selOp.value) || ops[0];
         const dom = (op.children || []).find(d => d.id === selDom.value) || (op.children || [])[0];
         selMec.innerHTML = (dom && dom.children ? dom.children : []).map(m => `<option value="${esc(m.id)}">${esc(m.nombre)}</option>`).join("");
+        if (mecSelId) selMec.value = mecSelId;
       };
-      const actualizarDoms = () => {
+      const actualizarDoms = (domSelId = null, mecSelId = null) => {
         const op = ops.find(o => o.id === selOp.value) || ops[0];
         selDom.innerHTML = (op && op.children ? op.children : []).map(d => `<option value="${esc(d.id)}">${esc(d.nombre)}</option>`).join("");
-        actualizarMecs();
+        if (domSelId) selDom.value = domSelId;
+        actualizarMecs(mecSelId);
       };
-      selOp.addEventListener("change", actualizarDoms);
-      selDom.addEventListener("change", actualizarMecs);
-      actualizarDoms();
+      selOp.addEventListener("change", () => actualizarDoms());
+      selDom.addEventListener("change", () => actualizarMecs());
 
-      let dataUrlLocal = "";
+      if (esEdicion && piezaEditar.parent) {
+        const mecId = piezaEditar.parent.data.id;
+        const domId = piezaEditar.parent.parent ? piezaEditar.parent.parent.data.id : null;
+        const opId = piezaEditar.parent.parent && piezaEditar.parent.parent.parent ? piezaEditar.parent.parent.parent.data.id : null;
+        if (opId) selOp.value = opId;
+        actualizarDoms(domId, mecId);
+      } else {
+        actualizarDoms();
+      }
+
+      let dataUrlLocal = esEdicion && prev.img && IMG[prev.img] ? IMG[prev.img] : "";
       el("tf-file").addEventListener("change", e => {
         const f = e.target.files && e.target.files[0];
         if (!f) return;
@@ -282,13 +316,20 @@
       el("form-nueva").addEventListener("submit", e => {
         e.preventDefault();
         const fd = new FormData(e.target);
+        const nuevaMec = String(fd.get("mec") || "");
+        if (esEdicion && piezaEditar.parent && piezaEditar.parent.data.id !== nuevaMec) {
+          piezaEditar.parent.data.children = (piezaEditar.parent.data.children || []).filter(c => c.id !== piezaEditar.data.id);
+        }
         const item = {
-          id: PFX + "-custom-" + Date.now(),
+          id: esEdicion ? piezaEditar.data.id : (PFX + "-custom-" + Date.now()),
           nombre: String(fd.get("nombre") || "").trim(),
           autor: String(fd.get("autor") || "").trim(),
           anio: String(fd.get("anio") || "").trim() || "2026",
-          mecanismoId: String(fd.get("mec") || ""),
-          imgSrc: dataUrlLocal || String(fd.get("imgUrl") || "").trim(),
+          fuente: String(fd.get("fuente") || "").trim(),
+          cred: String(fd.get("cred") || "").trim(),
+          gesto: String(fd.get("gesto") || "").trim(),
+          mecanismoId: nuevaMec,
+          imgSrc: String(fd.get("imgUrl") || "").trim() || dataUrlLocal,
           nota: String(fd.get("nota") || "").trim()
         };
         if (!item.nombre || !item.mecanismoId) return;
@@ -360,6 +401,7 @@
       if (nodo.depth === 4) {
         const p = P[d.pieza] || {};
         const src = p.img && IMG[p.img] ? IMG[p.img] : null;
+        const puedeEditar = esModoEditor();
         cuerpoEl.innerHTML = `
           <div class="tax-ficha-obra">
             ${src ? `<img class="tax-img-grande" id="${PFX}-img-grande" src="${esc(src)}" alt="${esc(p.n || d.nombre)}" title="Clic para ampliar imagen" loading="lazy">` : `<div class="tax-sin-img"><span>${esc(d.anio || p.fecha || "s/f")}</span></div>`}
@@ -369,8 +411,11 @@
               <p class="tax-autor">${esc(p.autor || d.autor || "")}${(p.fecha || d.anio) ? " · " + esc(p.fecha || d.anio) : ""}</p>
               ${p.nota ? `<p class="tax-desc">${esc(p.nota)}</p>` : ""}
               ${p.fuente ? `<p class="tax-fuente">${esc(p.fuente)}</p>` : ""}
+              ${p.cred ? `<p class="tax-fuente">${esc(p.cred)}</p>` : ""}
+              ${p.gesto ? `<p class="tax-fuente">Gesto Latour: ${esc(p.gesto)}</p>` : ""}
               <div class="tax-acciones">
                 ${src ? `<button type="button" id="${PFX}-ver-grande">Ampliar imagen</button>` : ""}
+                ${puedeEditar ? `<button type="button" id="${PFX}-editar-ficha">Editar ficha</button>` : ""}
                 <a href="#imagenes">Ver en Imágenes →</a>
                 <a href="#constelacion">Abrir en Atlas →</a>
               </div>
@@ -378,9 +423,10 @@
           </div>
           ${bloqueMosaico}
         `;
-        const imgBtn = el("img-grande"), verBtn = el("ver-grande");
+        const imgBtn = el("img-grande"), verBtn = el("ver-grande"), edBtn = el("editar-ficha");
         if (src && imgBtn) imgBtn.addEventListener("click", () => abrirVisorImagen(p.n || d.nombre, src, p.autor || d.autor));
         if (src && verBtn) verBtn.addEventListener("click", () => abrirVisorImagen(p.n || d.nombre, src, p.autor || d.autor));
+        if (edBtn) edBtn.addEventListener("click", () => abrirModalAgregar(nodo));
       } else {
         cuerpoEl.innerHTML = `
           <span class="tax-badge" style="--op:${col}">${esc(NIVELES[nodo.depth])}</span>
@@ -975,7 +1021,7 @@
 
       const modoEd = esModoEditor();
       const bAgr = el("agregar");
-      if (bAgr) { bAgr.hidden = !modoEd; bAgr.addEventListener("click", abrirModalAgregar); }
+      if (bAgr) { bAgr.hidden = !modoEd; bAgr.addEventListener("click", () => abrirModalAgregar(null)); }
 
       const bExp = el("exportar");
       if (bExp) { bExp.hidden = !modoEd; bExp.addEventListener("click", exportarJSON); }
