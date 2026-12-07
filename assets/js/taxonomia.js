@@ -93,6 +93,152 @@
     }
   }
 
+  const STORAGE_KEY = "atlas_tax_custom_v1";
+
+  function cargarPersonalizadas() {
+    try {
+      const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      if (!Array.isArray(lista)) return;
+      lista.forEach(item => insertarPiezaEnDatos(item, false));
+    } catch (_) {}
+  }
+
+  function guardarPersonalizada(item) {
+    try {
+      const lista = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+      lista.push(item);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+    } catch (_) {}
+  }
+
+  function insertarPiezaEnDatos(item, guardar = true) {
+    if (!datosRaw || !item || !item.mecanismoId) return;
+    const ops = datosRaw.datos.children || [];
+    let mecObj = null;
+    ops.forEach(op => (op.children || []).forEach(dom => (dom.children || []).forEach(mec => {
+      if (mec.id === item.mecanismoId) mecObj = mec;
+    })));
+    if (!mecObj) return;
+    mecObj.children = mecObj.children || [];
+    if (mecObj.children.some(c => c.id === item.id)) return;
+    mecObj.children.push({
+      id: item.id,
+      nombre: item.nombre,
+      nivel: 4,
+      pieza: item.id,
+      anio: item.anio || "2026",
+      autor: item.autor || "Archivo propio"
+    });
+    const P = piezasMap();
+    const IMG = imgMap();
+    P[item.id] = {
+      t: "obra",
+      n: item.nombre,
+      autor: item.autor || "Archivo propio",
+      fecha: item.anio || "2026",
+      fuente: item.fuente || "",
+      nota: item.nota || "",
+      img: item.imgSrc ? item.id : undefined
+    };
+    if (item.imgSrc) IMG[item.id] = item.imgSrc;
+    if (guardar) guardarPersonalizada(item);
+  }
+
+  function abrirModalAgregar() {
+    const modal = asegurarModal();
+    if (!modal || !datosRaw) return;
+    modal.hidden = false;
+    const ops = datosRaw.datos.children || [];
+
+    document.getElementById("tax-modal-titulo").textContent = "Añadir nueva pieza al tablero";
+    document.getElementById("tax-modal-acc").innerHTML = `<button type="button" id="tax-modal-cerrar">Cerrar ×</button>`;
+    document.getElementById("tax-modal-cuerpo").innerHTML = `
+      <form class="tax-form" id="tax-form-nueva">
+        <label>Título de la pieza *<input type="text" name="nombre" required placeholder="Ej. La persistencia de la huella"></label>
+        <div class="tax-form-grid">
+          <label>Autor / Fuente<input type="text" name="autor" placeholder="Autor o archivo"></label>
+          <label>Año<input type="text" name="anio" placeholder="2026"></label>
+        </div>
+        <div class="tax-form-grid">
+          <label>01 Operación<select name="op" id="tf-op">${ops.map(o => `<option value="${esc(o.id)}">${esc(o.nombre)}</option>`).join("")}</select></label>
+          <label>02 Dominio<select name="dom" id="tf-dom"></select></label>
+        </div>
+        <label>03 Mecanismo<select name="mec" id="tf-mec"></select></label>
+        <div class="tax-form-grid">
+          <label>URL de imagen (opcional)<input type="url" name="imgUrl" placeholder="https://..."></label>
+          <label>O subir archivo local<input type="file" name="imgFile" id="tf-file" accept="image/*"></label>
+        </div>
+        <label>Nota / lectura visual<textarea name="nota" placeholder="Qué mecanismo visual activa esta pieza..."></textarea></label>
+        <div class="tax-form-acc">
+          <button type="button" id="tf-cancelar">Cancelar</button>
+          <button type="submit" class="tax-btn-ok">Agregar al mapa</button>
+        </div>
+      </form>
+    `;
+
+    const selOp = document.getElementById("tf-op");
+    const selDom = document.getElementById("tf-dom");
+    const selMec = document.getElementById("tf-mec");
+
+    const actualizarMecs = () => {
+      const op = ops.find(o => o.id === selOp.value) || ops[0];
+      const dom = (op.children || []).find(d => d.id === selDom.value) || (op.children || [])[0];
+      selMec.innerHTML = (dom && dom.children ? dom.children : []).map(m => `<option value="${esc(m.id)}">${esc(m.nombre)}</option>`).join("");
+    };
+    const actualizarDoms = () => {
+      const op = ops.find(o => o.id === selOp.value) || ops[0];
+      selDom.innerHTML = (op && op.children ? op.children : []).map(d => `<option value="${esc(d.id)}">${esc(d.nombre)}</option>`).join("");
+      actualizarMecs();
+    };
+    selOp.addEventListener("change", actualizarDoms);
+    selDom.addEventListener("change", actualizarMecs);
+    actualizarDoms();
+
+    let dataUrlLocal = "";
+    document.getElementById("tf-file").addEventListener("change", e => {
+      const f = e.target.files && e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => { dataUrlLocal = String(r.result || ""); };
+      r.readAsDataURL(f);
+    });
+
+    const cerrar = () => { modal.hidden = true; };
+    document.getElementById("tax-modal-cerrar").addEventListener("click", cerrar);
+    document.getElementById("tf-cancelar").addEventListener("click", cerrar);
+
+    document.getElementById("tax-form-nueva").addEventListener("submit", e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const id = "custom-" + Date.now();
+      const item = {
+        id,
+        nombre: String(fd.get("nombre") || "").trim(),
+        autor: String(fd.get("autor") || "").trim(),
+        anio: String(fd.get("anio") || "").trim() || "2026",
+        mecanismoId: String(fd.get("mec") || ""),
+        imgSrc: dataUrlLocal || String(fd.get("imgUrl") || "").trim(),
+        nota: String(fd.get("nota") || "").trim()
+      };
+      if (!item.nombre || !item.mecanismoId) return;
+      insertarPiezaEnDatos(item, true);
+      seleccionId = item.id;
+      cerrar();
+      construirGrafo(true);
+    });
+  }
+
+  function exportarJSON() {
+    if (!datosRaw) return;
+    const blob = new Blob([JSON.stringify(datosRaw, null, 2)], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "mecanismos.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
   function asegurarModal() {
     const escEl = document.getElementById("tax-escenario");
     if (!escEl) return null;
@@ -980,6 +1126,12 @@
       centrarGrafo(350);
     });
 
+    const bAgr = document.getElementById("tax-agregar");
+    if (bAgr) bAgr.addEventListener("click", abrirModalAgregar);
+
+    const bExp = document.getElementById("tax-exportar");
+    if (bExp) bExp.addEventListener("click", exportarJSON);
+
     const bAmp = document.getElementById("tax-ampliar");
     if (bAmp && escEl) {
       const actualizarEstadoFS = () => {
@@ -1068,6 +1220,7 @@
     try {
       const resp = await fetch("data/mecanismos.json");
       datosRaw = await resp.json();
+      cargarPersonalizadas();
       construirGrafo(true);
     } catch (err) {
       const cuerpo = document.getElementById("tax-cuerpo");
