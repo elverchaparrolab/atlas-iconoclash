@@ -47,6 +47,7 @@
     <a href="#entrada">Inicio</a>
     <a href="#constelacion">Atlas</a>
     <a href="#taxonomia">Taxonomía</a>
+    <a href="#iconologia">Iconografía e iconología</a>
     <a href="#imagenes">Imágenes</a>
     <a href="#investigaciones">Investigaciones y proyectos afines</a>
     <a href="#conceptos">Conceptos</a>
@@ -70,7 +71,7 @@
         <a class="entrada e-inv" href="#investigaciones"><span class="e-rot">Investigar</span><b>Investigaciones y proyectos afines</b><span class="e-txt">Proyectos, tesis y artículos en dos líneas: arte y archivo, y arte, estética y política.</span><span class="e-ir">Ver las investigaciones <span aria-hidden="true">→</span></span></a>
         <a class="entrada e-con" href="#conceptos"><span class="e-rot">Pensar</span><b>Conceptos</b><span class="e-txt">El vocabulario con que se lee el atlas: espectro, Pathosformel, estratos, fallas.</span><span class="e-ir">Ver los conceptos <span aria-hidden="true">→</span></span></a>
       </nav>
-      <p class="entradas-mas">También: <a href="#taxonomia">Taxonomía visual</a> · <a href="#palimpsesto">Palimpsesto</a> · <a href="#arquitectura">Cómo está hecho</a> · <a href="#mapa-sitio">Mapa del sitio</a></p>
+      <p class="entradas-mas">También: <a href="#taxonomia">Taxonomía visual</a> · <a href="#iconologia">Iconografía e iconología</a> · <a href="#palimpsesto">Palimpsesto</a> · <a href="#arquitectura">Cómo está hecho</a> · <a href="#mapa-sitio">Mapa del sitio</a></p>
       <div class="intro-cols">
       <p>El atlas reúne imágenes, ideas y conceptos que se expanden en el tiempo y ante el tiempo. Junta lo material y lo inmaterial de la imagen, su naturaleza reproductible y su capacidad óntica que la hace superviviente tanto en un archivo físico (material) como en su copia gastada que viaja por la red. A este fenómeno, Hito Steyerl lo denomina “imagen pobre”: “las imágenes pobres son los condenados de la pantalla contemporáneos” (Steyerl, 2014, p. 34). Como plataforma y método de conocimiento están Aby Warburg con su <em>Atlas Mnemosyne</em> y Walter Benjamin con la noción de montaje, quienes pensaron el archivo como una forma de conocer y crear.</p>
       <p>En los montajes, la entrada no sigue una línea de tiempo fija. Obras, fotogramas, prensa, mapas y registros se juntan por procesos y reaparecen luego en los cinco estratos del Palimpsesto. Recorrerlas es hacer arqueología de la imagen: las relaciones que aparecen son ambiguas, a veces ilógicas, y no siempre se dejan resolver. En el centro queda un gesto sobre la imagen que puede destruirla o volver a crearla, sin que se sepa de antemano cuál de las dos cosas ocurre.</p>
@@ -269,6 +270,47 @@
     <aside class="tax-tarjeta" id="tax-tarjeta" aria-live="polite">
       <div class="tax-ruta" id="tax-ruta"></div>
       <div class="tax-cuerpo" id="tax-cuerpo"></div>
+    </aside>
+  </div>
+</section>
+
+<section class="vista" data-vista="iconologia" hidden>
+  <div class="cab-vista">
+    <div class="rot">Erwin Panofsky (1955 / 1979) · 01 Preiconografía → 02 Iconografía → 03 Iconología → 04 Obra</div>
+    <h2>Iconografía e iconología</h2>
+    <p>Lectura en tres fases según <em>El significado en las artes visuales</em>: descripción preiconográfica (significación primaria o natural), análisis iconográfico (imágenes, historias y alegorías) e interpretación iconológica (valores simbólicos y síntomas culturales) aplicada a la tradición, la cultura visual contemporánea y las estéticas posthumanas.</p>
+  </div>
+  <div class="tax-escenario" id="ico-escenario" data-tema="claro">
+    <button type="button" class="tax-btn-fs" id="ico-ampliar" aria-pressed="false" title="Pantalla completa"><span aria-hidden="true">⤢</span> Pantalla completa</button>
+    <div class="tax-hud" role="toolbar" aria-label="Controles de iconografía e iconología">
+      <div class="tax-grupo tax-logicas" role="group" aria-label="Lógica de organización">
+        <button type="button" data-logica="arquitectura" aria-pressed="true">Arquitectura</button>
+        <button type="button" data-logica="radial" aria-pressed="false">Radial</button>
+        <button type="button" data-logica="dominio" aria-pressed="false">Por iconografía</button>
+        <button type="button" data-logica="cronologia" aria-pressed="false">Cronología</button>
+        <button type="button" data-logica="gestos" aria-pressed="false">Gestos</button>
+      </div>
+      <div class="tax-grupo" role="group" aria-label="Modo y tema">
+        <button type="button" id="ico-orbita" aria-pressed="false" title="Proyección esférica 3D">3D</button>
+        <button type="button" id="ico-tour" aria-pressed="false" title="Recorrido automático">▶ Recorrido</button>
+        <button type="button" id="ico-tema-toggle" aria-pressed="false" title="Cambiar entre fondo claro y oscuro">Oscuro</button>
+      </div>
+      <div class="tax-grupo tax-mas-wrap">
+        <button type="button" id="ico-agregar" title="Añadir una pieza nueva al tablero">+ Añadir</button>
+        <button type="button" id="ico-mas-btn" aria-expanded="false" aria-controls="ico-mas-menu" title="Más opciones">Más ▾</button>
+        <div class="tax-mas-menu" id="ico-mas-menu" hidden>
+          <button type="button" id="ico-centrar">Centrar vista</button>
+          <button type="button" id="ico-limpiar">Restablecer nodos</button>
+          <button type="button" id="ico-exportar">Exportar JSON</button>
+        </div>
+      </div>
+    </div>
+    <div class="tax-lienzo" id="ico-lienzo">
+      <svg id="svg-iconologia" role="img" aria-label="Grafo taxonómico en tres fases de Erwin Panofsky"></svg>
+    </div>
+    <aside class="tax-tarjeta" id="ico-tarjeta" aria-live="polite">
+      <div class="tax-ruta" id="ico-ruta"></div>
+      <div class="tax-cuerpo" id="ico-cuerpo"></div>
     </aside>
   </div>
 </section>

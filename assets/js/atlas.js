@@ -222,8 +222,8 @@ function marcadores(svg,sufijo){
     defs.append("marker").attr("id",id+sufijo).attr("viewBox","0 -5 8 10").attr("refX",id.startsWith("ini")?0:8).attr("refY",0).attr("markerWidth",7).attr("markerHeight",7).attr("orient","auto").append("path").attr("d",p).style("fill",c);});
 }
 function estiloEnlace(sel,sufijo){
-  sel.style("stroke",l=>l.lit?"var(--litigio)":(l.contiene?"var(--tenue)":"var(--texto)")).attr("stroke-opacity",l=>l.contiene?.7:.75).attr("stroke-width",l=>l.contiene?.8:1.1)
-   .attr("stroke-dasharray",l=>l.lit?"5 4":(l.contiene?"1 3":null))
+  sel.style("stroke",l=>l.lit?"var(--litigio)":(l.contiene?"var(--tenue)":COLOR_T[l.source.t]||"var(--texto)")).attr("stroke-opacity",l=>l.contiene?.55:.6).attr("stroke-width",l=>l.contiene?.75:.95)
+   .attr("stroke-dasharray",l=>l.lit?"5 4":null)
    .attr("marker-end",l=>l.contiene?null:(l.lit?`url(#finL${sufijo})`:`url(#fin${sufijo})`)).attr("marker-start",l=>l.dir==="bi"?(l.lit?`url(#iniL${sufijo})`:`url(#ini${sufijo})`):null);
 }
 const radio=n=>n.centro?30:(n.t==="termino"?20:(n.frag?16:24));
@@ -241,19 +241,22 @@ function formaFoto(sel,k=1){sel.each(function(d){const s=d3.select(this);s.selec
     f.append("rect").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",h/2).attr("fill",d.centro?"var(--texto)":"#fffdf8").attr("stroke",c).attr("stroke-width",d.centro?0:1.2);
     f.append("text").attr("class","tagtxt").attr("y",fs*.36).attr("text-anchor","middle").style("font-size",fs+"px").style("fill",d.centro?"#f4f2ed":"var(--texto)").text(d.n);
     d._w=w/2;d._h=h/2;return;}
-  const base=(d.frag?46:54+Math.min(30,(GRADO[d.id]||0)*3))*k,w=base,h=base*.8,b=4*k;
-  const giro=s.append("g").attr("transform",`rotate(${hashGiro(d.id)})`);const f=giro.append("g").attr("class","foto");
-  f.append("rect").attr("class","marco").attr("x",-w/2-b).attr("y",-h/2-b).attr("width",w+2*b).attr("height",h+2*b).attr("fill","#fffdf8").attr("stroke",d.t==="proyecto"?c:"#d9d3c7").attr("stroke-width",d.t==="proyecto"?1.6:.8);
-  f.append("rect").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("fill","#ebe6dc");
-  const t=d.n.length>22?d.n.slice(0,20)+"…":d.n;f.append("text").attr("class","phtxt").attr("y",3).attr("text-anchor","middle").style("font-size",(10*k)+"px").style("fill","#5f5c57").text(t);
-  if(d.img&&IMG[d.img])f.append("image").attr("href",IMG[d.img]).attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("preserveAspectRatio","xMidYMid meet");
-  else if(d.pend)f.append("text").attr("class","phtxt").attr("y",3+10*k).attr("text-anchor","middle").style("font-size",(8*k)+"px").style("fill","#5f5c57").text("pendiente de permiso");
-  if(d.frag)f.select(".marco").attr("stroke-dasharray","3 2");
-  s.append("text").attr("class","cap").attr("y",h/2+b+13*k).attr("text-anchor","middle").text(d.n);
-  d._w=w/2+b;d._h=h/2+b;});}
+  const base=(d.frag?46:54+Math.min(30,(GRADO[d.id]||0)*3))*k,w=base,h=base*.82,b=0;
+  const f=s.append("g").attr("class","foto");
+  if(d.img&&IMG[d.img]){
+    f.append("rect").attr("class","marco sin-marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","transparent").attr("stroke","none");
+    f.append("image").attr("href",IMG[d.img]).attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("preserveAspectRatio","xMidYMid slice");
+  }else{
+    f.append("rect").attr("class","marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","#ebe6dc").attr("stroke",d.t==="proyecto"?c:"none").attr("stroke-width",d.t==="proyecto"?1.2:0);
+    const t=d.n.length>22?d.n.slice(0,20)+"…":d.n;f.append("text").attr("class","phtxt").attr("y",3).attr("text-anchor","middle").style("font-size",(10*k)+"px").style("fill","#5f5c57").text(t);
+    if(d.pend)f.append("text").attr("class","phtxt").attr("y",3+10*k).attr("text-anchor","middle").style("font-size",(8*k)+"px").style("fill","#5f5c57").text("pendiente de permiso");
+  }
+  s.append("text").attr("class","cap").attr("y",h/2+13*k).attr("text-anchor","middle").text(d.n);
+  d._w=w/2;d._h=h/2;});}
 function lineaFoto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y;
   const cut=(n,sg)=>{const hw=(n._w||14)+3,hh=(n._h||14)+3;const t=Math.min(Math.abs(dx)>1e-6?hw/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hh/Math.abs(dy):1e9);return [n.x+sg*dx*t,n.y+sg*dy*t];};
-  const [x1,y1]=cut(a,1),[x2,y2]=cut(b,-1);return `M${x1},${y1}L${x2},${y2}`;}
+  const [x1,y1]=cut(a,1),[x2,y2]=cut(b,-1),mx=(x1+x2)/2-(y2-y1)*.1,my=(y1+y2)/2+(x2-x1)*.1;
+  return `M${x1},${y1}Q${mx},${my} ${x2},${y2}`;}
 function formaPunto(sel){sel.each(function(d){const s=d3.select(this);s.selectAll("*").remove();const c=COLOR_T[d.t]||"#888",r=rPunto(d);
   s.classed("centro",!!d.centro);
   s.append("circle").attr("class","brillo").attr("r",r*2).attr("fill",c);
@@ -290,9 +293,12 @@ function dibujar(){
       e.each(function(d){if(d.frag&&d.x==null){const p=D.byId[d.frag];d.x=(p.x||W()/2)+20;d.y=(p.y||H()/2)+20;}});return e;})
     .call(formaFoto,1).attr("aria-label",d=>d.n).on("mouseenter",function(){d3.select(this).raise();})
     .on("click",(e,d)=>elegir(d.id)).on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(d.id);}})
-    .call(d3.drag().on("drag",(e,d)=>{d.x=e.x;d.y=e.y;if(d.centro){d.fx=e.x;d.fy=e.y;}tick();}));
+    .call(d3.drag()
+      .on("start",(e,d)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(.22).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;d.x=e.x;d.y=e.y;tick();})
+      .on("end",(e)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(0);}));
   if(mapa.radial){layoutRadial(nodes,links);return;}
-  sim.nodes(nodes).on("tick",null); sim.force("link").links(links); sim.alpha(nuevoMapa?1:.35); sim.stop(); for(let i=0;i<(nuevoMapa?320:160);i++)sim.tick(); nuevoMapa=false; tick(); resaltar();
+  sim.nodes(nodes).on("tick",tick); sim.force("link").links(links); sim.alpha(nuevoMapa?.85:.35).restart(); nuevoMapa=false; resaltar();
 }
 /* lámina grande: los conceptos en un óvalo alrededor del centro y sus piezas en anillos alrededor de cada concepto */
 function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries(nodes.map(n=>[n.id,n]));
@@ -721,7 +727,7 @@ document.getElementById("b-volver").addEventListener("click",verPortada);
 /* change 6: Esc vuelve a la vista completa */
 addEventListener("keydown",e=>{if(e.key==="Escape"&&location.hash==="#constelacion"&&modo==="mapa"&&!document.getElementById("area-mapa").hidden){elegir(mapa.centro);}});
 /* ---------- rutas ---------- */
-const VISTAS=["entrada","constelacion","taxonomia","mesa","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos","mapa-sitio"];const PADRE={espectro:"conceptos",pathosformel:"conceptos",mesa:"constelacion"};let iniciado=false;
+const VISTAS=["entrada","constelacion","taxonomia","iconologia","mesa","imagenes","investigaciones","conceptos","espectro","pathosformel","arquitectura","creditos","mapa-sitio"];const PADRE={espectro:"conceptos",pathosformel:"conceptos",mesa:"constelacion"};let iniciado=false;
 function ruta(forzar){
   let h=(location.hash||"#entrada").slice(1),mid=null;
   if(h==="palimpsesto"){const id=document.getElementById("area-mapa").hidden?"m3":mapa.id;history.replaceState(null,"","#constelacion/"+id);ruta();if(modo!=="pila")document.getElementById("b-palimpsesto").click();return;}if(h.startsWith("constelacion/")){mid=h.slice(13);h="constelacion";}
@@ -736,7 +742,7 @@ function ruta(forzar){
   vistaPrev=v;
   dispatchEvent(new CustomEvent("atlas:vista",{detail:{vista:v}}));
 }
-const TITULOS={constelacion:"Atlas",taxonomia:"Taxonomía visual",mesa:"Mesa de montaje",imagenes:"Imágenes",investigaciones:"Investigaciones y proyectos afines",conceptos:"Conceptos",espectro:"Espectro",pathosformel:"Pathosformel",arquitectura:"Cómo está hecho",creditos:"Créditos","mapa-sitio":"Mapa del sitio"};
+const TITULOS={constelacion:"Atlas",taxonomia:"Taxonomía visual",iconologia:"Iconografía e iconología",mesa:"Mesa de montaje",imagenes:"Imágenes",investigaciones:"Investigaciones y proyectos afines",conceptos:"Conceptos",espectro:"Espectro",pathosformel:"Pathosformel",arquitectura:"Cómo está hecho",creditos:"Créditos","mapa-sitio":"Mapa del sitio"};
 let vistaPrev=null;
 (function(){const ul=document.getElementById("ms-montajes");if(!ul)return;ul.innerHTML=MAPAS.map(m=>`<li><button type="button" class="ms-lam" data-m="${m.id}"><i style="background:${COLOR_LAM[m.id]||"var(--linea)"}"></i>${esc(m.nombre)}</button></li>`).join("");ul.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>abrirLamina(b.dataset.m)));})();
 window.ATLAS_PIEZAS=P;window.ATLAS_IMG=IMG;

@@ -801,7 +801,7 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .tax-grupo .g-rot{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tax-tenue);margin-right:2px}
 .tax-lienzo{width:100%;height:min(82vh,760px);min-height:540px;background-color:var(--tax-bg);cursor:grab;transition:background-color .25s ease;perspective:1400px;overflow:hidden}
 .tax-lienzo:active{cursor:grabbing}
-#svg-taxonomia{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
+.tax-lienzo > svg{width:100%;height:100%;display:block;user-select:none;-webkit-user-select:none}
 .tax-anillo{fill:none;stroke:var(--tax-anillo);stroke-dasharray:3 5}
 .tax-guia-txt{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;fill:var(--tax-tenue);opacity:.85}
 .tax-link{fill:none;stroke-width:0.95;stroke-opacity:.48;transition:opacity .2s ease,stroke-width .2s ease,stroke-opacity .2s ease}
@@ -888,6 +888,9 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:600px){.tax-form-grid{grid-template-columns:1fr}}
 .tax-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .tax-acciones a{font-family:var(--mono);font-size:11px;color:var(--tax-fg)}
+.nodo .foto{transform-box:fill-box;transform-origin:center;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+.nodo:hover .foto{transform:scale(1.16)}
+.nodo .foto image{filter:drop-shadow(0 4px 10px rgba(0,0,0,.28))}
 @media (max-width:960px){
   .tax-escenario{display:flex;flex-direction:column}
   .tax-btn-fs{position:static;align-self:flex-start;margin:10px 10px 6px}
