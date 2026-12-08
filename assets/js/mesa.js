@@ -8,6 +8,7 @@ const lista=document.getElementById("mesa-lista"),busca=document.getElementById(
   edit=document.getElementById("mesa-rel"),titulo=document.getElementById("mesa-titulo"),estado=document.getElementById("mesa-estado"),vacio=document.getElementById("mesa-vacio");
 let M={titulo:"",cartas:[],rels:[]},relSel=null,unirDesde=null,nId=1;
 const piezas=()=>Object.keys(P).filter(id=>!P[id].frag);
+function imgMin(id){const p=P[id];if(!p||!p.img)return null;const u=IMG[p.img];return typeof window.ATLAS_MINI==="function"?window.ATLAS_MINI(u):u;}
 function img(id){const p=P[id];return p&&p.img?(typeof IMG_G!=="undefined"&&IMG_G[p.img])||IMG[p.img]:null;}
 function laminasDe(id){return MAPAS.filter(m=>m.nodos&&m.nodos.includes(id));}
 /* ---------- lista del archivo ---------- */
@@ -16,7 +17,7 @@ const sinTilde=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase(
 function pintarLista(){const q=sinTilde(busca.value.trim()),lm=fLam.value;
   const ids=piezas().filter(id=>{const p=P[id];if(lm&&!laminasDe(id).some(m=>m.id===lm))return false;return !q||sinTilde(p.n+" "+(p.autor||"")+" "+(p.fecha||"")).includes(q);})
     .sort((a,b)=>P[a].n.localeCompare(P[b].n,"es"));
-  lista.innerHTML=ids.length?(ids.slice(0,400).map(id=>{const p=P[id],u=img(id);return `<li><button class="m-pieza" data-id="${esc(id)}" title="Arrastra a la mesa o haz clic para añadir">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:`<span class="m-ph${p.t==="termino"?" term":""}"></span>`}<span class="m-txt"><b>${esc(p.n)}</b><em>${esc([p.autor,p.fecha].filter(Boolean).join(" · ")||TIPOS[p.t]||"")}</em></span></button></li>`;}).join("")
+  lista.innerHTML=ids.length?(ids.slice(0,400).map(id=>{const p=P[id],u=imgMin(id);return `<li><button class="m-pieza" data-id="${esc(id)}" title="Arrastra a la mesa o haz clic para añadir">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:`<span class="m-ph${p.t==="termino"?" term":""}"></span>`}<span class="m-txt"><b>${esc(p.n)}</b><em>${esc([p.autor,p.fecha].filter(Boolean).join(" · ")||TIPOS[p.t]||"")}</em></span></button></li>`;}).join("")
     +(ids.length>400?`<li class="m-mas">${ids.length-400} más: afina la búsqueda</li>`:"")):`<li class="m-mas">No hay piezas que coincidan con tu búsqueda. <button type="button" class="btn-mesa" id="mesa-limpiar" style="margin-top:6px">Limpiar filtros</button></li>`;
   const bl=document.getElementById("mesa-limpiar");if(bl)bl.addEventListener("click",()=>{busca.value="";fLam.value="";pintarLista();});
   document.getElementById("mesa-cuenta").textContent=ids.length+" "+(ids.length===1?"pieza":"piezas");}
@@ -38,7 +39,7 @@ function añadir(id,x,y){if(M.cartas.some(c=>c.id===id)){aviso("Esa pieza ya est
   M.cartas.push({k:"c"+(nId++),id,x:Math.max(0,Math.round(x)),y:Math.max(0,Math.round(y))});guardar();pintar();}
 function carta(k){return M.cartas.find(c=>c.k===k);}
 function pintar(){
-  capa.innerHTML=M.cartas.map(c=>{const p=P[c.id]||{n:c.id},u=img(c.id);return `<div class="m-carta${unirDesde===c.k?" uniendo":""}${p.t==="termino"?" term":""}" data-k="${c.k}" style="left:${c.x}px;top:${c.y}px" tabindex="0" aria-label="${esc(p.n)}">
+  capa.innerHTML=M.cartas.map(c=>{const p=P[c.id]||{n:c.id},u=imgMin(c.id);return `<div class="m-carta${unirDesde===c.k?" uniendo":""}${p.t==="termino"?" term":""}" data-k="${c.k}" style="left:${c.x}px;top:${c.y}px" tabindex="0" aria-label="${esc(p.n)}">
     ${u?`<img src="${esc(u)}" alt="" draggable="false">`:`<div class="m-ph">${p.t!=="termino"?"<span>Pendiente de permiso</span>":""}</div>`}<span class="m-nom">${esc(p.n)}</span>
     <button class="m-unir" data-unir="${c.k}" title="Unir con otra pieza: haz clic aquí y luego en la otra pieza, o arrastra desde aquí" aria-label="Unir ${esc(p.n)} con otra pieza">+</button>
     <button class="m-quitar" data-quitar="${c.k}" title="Quitar de la mesa" aria-label="Quitar ${esc(p.n)} de la mesa">×</button></div>`;}).join("");

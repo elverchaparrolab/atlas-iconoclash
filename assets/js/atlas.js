@@ -277,7 +277,7 @@ function formaFoto(sel,k=1){sel.each(function(d){const s=d3.select(this);s.selec
   const f=s.append("g").attr("class","foto");
   if(d.img&&IMG[d.img]){
     f.append("rect").attr("class","marco sin-marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","transparent").attr("stroke","none");
-    f.append("image").attr("href",IMG[d.img]).attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("preserveAspectRatio","xMidYMid slice");
+    f.append("image").attr("href",mini(IMG[d.img])).attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("preserveAspectRatio","xMidYMid slice");
   }else{
     f.append("rect").attr("class","marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","#ebe6dc").attr("stroke",d.t==="proyecto"?c:"none").attr("stroke-width",d.t==="proyecto"?1.2:0);
     const t=d.n.length>22?d.n.slice(0,20)+"…":d.n;f.append("text").attr("class","phtxt").attr("y",3).attr("text-anchor","middle").style("font-size",(10*k)+"px").style("fill","#5f5c57").text(t);
@@ -293,7 +293,7 @@ function formaPunto(sel){sel.each(function(d){const s=d3.select(this);s.selectAl
   s.classed("centro",!!d.centro);
   s.append("circle").attr("class","brillo").attr("r",r*2).attr("fill",c);
   if(d.img&&IMG[d.img]&&!d.centro){const R=Math.max(13,r*1.9);s.select(".brillo").attr("r",R*1.5);
-    s.append("image").attr("href",IMG[d.img]).attr("x",-R).attr("y",-R).attr("width",2*R).attr("height",2*R).attr("preserveAspectRatio","xMidYMid slice").attr("clip-path","url(#clip-redondo)");
+    s.append("image").attr("href",mini(IMG[d.img])).attr("x",-R).attr("y",-R).attr("width",2*R).attr("height",2*R).attr("preserveAspectRatio","xMidYMid slice").attr("clip-path","url(#clip-redondo)");
     s.append("circle").attr("class","punto").attr("r",R).attr("fill","none").attr("stroke",c).attr("stroke-width",2);d._R=R;}
   else{s.append("circle").attr("class","punto").attr("r",r).attr("fill",d.centro?"var(--texto)":c).attr("stroke","var(--hoja)").attr("stroke-width",1.2);d._R=r;}
   s.append("text").attr("y",-d._R-7).attr("text-anchor","middle").text(d.n);});}
@@ -329,7 +329,7 @@ function dibujar(){
       .on("start",(e,d)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(.22).restart();d.fx=d.x;d.fy=d.y;})
       .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;d.x=e.x;d.y=e.y;tick();})
       .on("end",(e)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(0);}));
-  if(mapa.radial){layoutRadial(nodes,links);return;}
+  if(mapa.radial){sim.stop();sim.on("tick",null);layoutRadial(nodes,links);return;}
   sim.nodes(nodes).on("tick",tick); sim.force("link").links(links); sim.alpha(nuevoMapa?.85:.35).restart(); nuevoMapa=false; resaltar();
 }
 /* lámina grande: los conceptos en un óvalo alrededor del centro y sus piezas en anillos alrededor de cada concepto */
@@ -405,7 +405,7 @@ function ponerModo(m){if(m==="pila"&&modo!=="pila")sel=null;modo=m;document.getE
 /* ---------- palimpsesto ---------- */
 const PW=900, PH=600; let fantasmas=false, posGlobal=null, ax=56, az=-28, sep=105, opac=.35, visiblesCapa=new Set(ESTRATOS.map(m=>m.id)), densidad=false, soloLam=false, foco=null;
 function calcularGlobal(){
-  const ids=[...new Set(MAPAS.flatMap(m=>m.nodos))].filter(id=>!P[id].frag);
+  const ids=[...new Set([...MAPAS.flatMap(m=>m.nodos),...ESTRATOS.flatMap(m=>m.nodos),...CRUCES.flatMap(c=>[c.de&&c.de[1],c.a&&c.a[1]].filter(Boolean))])].filter(id=>P[id]&&!P[id].frag);
   const nodos=ids.map(id=>({id}));const byId=Object.fromEntries(nodos.map(n=>[n.id,n]));
   const fijos={cuerpo:[300,330],archivo:[620,220],iconoclashT:[610,450],lengua:[170,140]};
   Object.entries(fijos).forEach(([id,[x,y]])=>{byId[id].fx=x;byId[id].fy=y;});
@@ -431,7 +431,7 @@ function construirPila(){
     const etq=document.createElement("div");etq.className="etq";etq.textContent=`Estrato ${ROM[i]} · ${m.nombre} · ${nodos.length} piezas`;capa.appendChild(etq);
   });
   const cuenta={};ESTRATOS.forEach((m,i)=>m.nodos.forEach(id=>{if(!P[id].frag&&(!soloLam||mapa.nodos.includes(id)))(cuenta[id]=cuenta[id]||[]).push(i);}));
-  Object.entries(cuenta).filter(([id,ls])=>ls.length>1).forEach(([id,ls])=>{const h=document.createElement("div");h.className="hilo";h.dataset.id=id;h.dataset.capas=ls.join(",");h.style.left=posGlobal[id].x+"px";h.style.top=posGlobal[id].y+"px";esc3.appendChild(h);});
+  Object.entries(cuenta).filter(([id,ls])=>ls.length>1&&posGlobal[id]).forEach(([id,ls])=>{const h=document.createElement("div");h.className="hilo";h.dataset.id=id;h.dataset.capas=ls.join(",");h.style.left=posGlobal[id].x+"px";h.style.top=posGlobal[id].y+"px";esc3.appendChild(h);});
   CRUCES.forEach((c,i)=>{const el=document.createElement("div");el.className="cruce"+(c.lit?" lit":"");el.dataset.i=i;el.title="Ver la relación";el.innerHTML='<span class="alto"></span>';
     el.addEventListener("pointerdown",e=>e.stopPropagation());el.addEventListener("click",e=>{e.stopPropagation();const n=nodoEn(e.clientX,e.clientY);if(n)elegir(n);else mostrarCruce(i);});esc3.appendChild(el);
     for(const k of [0,1]){const a=document.createElement("div");a.className="ancla";a.dataset.i=i;a.dataset.k=k;esc3.appendChild(a);}});
@@ -596,7 +596,7 @@ function construirBandas(){
   gn.each(function(d){const g=d3.select(this),p=P[d.id];
     g.append("circle").attr("class","b-halo").attr("r",26);
     if(p.t==="termino"){g.append("rect").attr("class","b-term").attr("x",-7).attr("y",-7).attr("width",14).attr("height",14).attr("rx",7);}
-    else if(p.img){g.append("rect").attr("class","b-marco").attr("x",-15).attr("y",-11).attr("width",30).attr("height",22);g.append("image").attr("href",IMG[p.img]).attr("x",-14).attr("y",-10).attr("width",28).attr("height",20).attr("preserveAspectRatio","xMidYMid slice");}
+    else if(p.img){g.append("rect").attr("class","b-marco").attr("x",-15).attr("y",-11).attr("width",30).attr("height",22);g.append("image").attr("href",mini(IMG[p.img])).attr("x",-14).attr("y",-10).attr("width",28).attr("height",20).attr("preserveAspectRatio","xMidYMid slice");}
     else{g.append("rect").attr("class","b-marco vacio"+(p.t==="proyecto"?" proy":"")).attr("x",-15).attr("y",-11).attr("width",30).attr("height",22);}
     g.append("text").attr("class","b-et").attr("y",24).attr("text-anchor","middle").text(p.n.length>30?p.n.slice(0,29)+"…":p.n);});
   gn.on("click",(e,d)=>elegir(d.id)).on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(d.id);}})
@@ -888,3 +888,5 @@ const COLOR_AREA=["#2f5d8a","#b23a2e","#2a8a7e","#b8731a","#7a5fc8","#c2477a","#
   if(chips.length)h.insertAdjacentHTML("afterend",`<div class="fi-chips">${chips.join("")}</div>`);
   if(!d.img&&d.t!=="termino"){const ph=el.querySelector(".ph");if(ph)ph.outerHTML=`<div class="ph ficha-der fi-sinimg"><span class="fd-aut">${esc(d.autor||"")}</span><em class="fd-tit">${esc(d.n)}</em><span>${esc(d.fecha||"")}</span><span class="fd-nota">${der&&der.k==="dp"?"Obra en dominio público: imagen pendiente de cargar.":d.objeto?"Objeto científico: el archivo no conserva su imagen.":"Imagen con derechos de autor: no se reproduce aquí."}${d.ver?` <a href="${esc(d.ver)}" target="_blank" rel="noopener noreferrer">Ver en la fuente ↗</a>`:""}</span></div>`;}};}
 barraColores();
+/* la primera ruta se ejecutó antes de envolver ficha y cambiarMapa: rehacer solo en el Atlas */
+if(/^#constelacion/.test(location.hash))ruta();

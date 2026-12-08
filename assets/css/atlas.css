@@ -1070,3 +1070,4 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:600px){.gb-fila .g-rot{display:none}.gestos-bar{padding:8px;margin:8px 0}}
 [data-vista="constelacion"] .ficha .rel button{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-family:var(--cuerpo)!important;font-size:13px!important;padding:4px 12px!important}
 @media (max-width:1024px){[data-vista="constelacion"] .cons:not(.ampliado) .lienzo .ctrl{top:56px}}
+.ficha .fi-sinimg{aspect-ratio:auto!important;height:auto}
