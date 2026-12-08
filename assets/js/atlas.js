@@ -303,7 +303,7 @@ function lineaPunto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y,d=Math.
 let mapa=MAPAS[0], abiertos=new Set(), soloLit=false, sel=null, modo="mapa";
 const svg=d3.select("#grafo"), W=()=>svg.node().clientWidth||800, H=()=>svg.node().clientHeight||600;
 marcadores(svg,"");
-const g=svg.append("g"); const zoom=d3.zoom().scaleExtent([.25,4]).on("zoom",e=>g.attr("transform",e.transform)); svg.call(zoom);
+const g=svg.append("g"); const zoom=d3.zoom().scaleExtent([.12,4]).clickDistance(8).on("zoom",e=>g.attr("transform",e.transform)); svg.call(zoom);
 svg.append("defs").html('<clipPath id="clip-redondo" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>');const gS=g.append("g");{const rnd=d3.randomLcg(7);for(let i=0;i<140;i++)gS.append("circle").attr("class","estrella").attr("cx",rnd()*1400-200).attr("cy",rnd()*900-150).attr("r",rnd()*1.1+.2).attr("opacity",rnd()*.35+.08);}
 const gL=g.append("g"), gN=g.append("g");
 const sim=d3.forceSimulation().force("charge",d3.forceManyBody().strength(-520)).force("link",d3.forceLink().id(d=>d.id).distance(l=>l.contiene?60:130).strength(.5)).force("col",d3.forceCollide(d=>Math.hypot(d._w||14,d._h||14)*.85+8)).force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));
@@ -325,7 +325,7 @@ function dibujar(){
       e.each(function(d){if(d.frag&&d.x==null){const p=D.byId[d.frag];d.x=(p.x||W()/2)+20;d.y=(p.y||H()/2)+20;}});return e;})
     .call(formaFoto,1).attr("aria-label",d=>d.n).on("mouseenter",function(){d3.select(this).raise();})
     .on("click",(e,d)=>elegir(d.id)).on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(d.id);}})
-    .call(d3.drag()
+    .call(d3.drag().clickDistance(8).filter(e=>!(mapa.radial&&e.pointerType&&e.pointerType!=="mouse")&&!e.button)
       .on("start",(e,d)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(.22).restart();d.fx=d.x;d.fy=d.y;})
       .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;d.x=e.x;d.y=e.y;tick();})
       .on("end",(e)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(0);}));
@@ -345,7 +345,7 @@ function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries
   nodes.filter(n=>n.x==null||isNaN(n.x)).forEach((n,i)=>{n.x=n.fx=cx+(i-.5)*140;n.y=n.fy=cy+120;});
   nuevoMapa=false;tick();resaltar();
   const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-90,y1=Math.max(...ys)+95;
-  const k=Math.max(.25,Math.min(1,Math.min(W()/(x1-x0),H()/(y1-y0))));
+  const k=Math.max(.12,Math.min(1,Math.min(W()/(x1-x0),H()/(y1-y0))));
   svg.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,H()/2-k*(y0+y1)/2).scale(k));}
 function tick(){const w=W();if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(100,Math.min(H()-78,d.y));});
   linkSel.attr("d",lineaFoto);
@@ -835,8 +835,10 @@ document.querySelectorAll('.tabs a[href="#constelacion"]').forEach(a=>a.addEvent
  const cons=document.getElementById("cons"),fi=document.getElementById("ficha"),lz=document.getElementById("lienzo");
  if(!cons||!fi)return;
  let porUsuario=0;
- const aplicar=()=>{cons.classList.toggle("hoja-movil",mq.matches);if(!mq.matches)cons.classList.remove("hoja-plegada","hoja-fuera");};
- mq.addEventListener("change",aplicar);aplicar();
+ /* la ficha sube como hoja también en tabletas en vertical: por debajo de 900 px va debajo del grafo (2026-12-08) */
+ const mqH=matchMedia("(max-width:900px)");
+ const aplicar=()=>{cons.classList.toggle("hoja-movil",mqH.matches);if(!mqH.matches)cons.classList.remove("hoja-plegada","hoja-fuera");};
+ mqH.addEventListener("change",aplicar);aplicar();
  cons.classList.add("hoja-plegada");
  addEventListener("hashchange",()=>cons.classList.add("hoja-plegada"));
  document.getElementById("grafo")?.addEventListener("click",()=>{porUsuario=Date.now();},true);
@@ -857,11 +859,13 @@ const COLOR_GESTO={A:"#b23a2e",B:"#2f5d8a",C:"#b8731a",D:"#2a8a7e",E:"#7a5fc8"};
 const NOMBRE_GESTO={A:"contra todas las imágenes",B:"contra congelar",C:"contra las del adversario",D:"rompe por cuidar",E:"se burla de todos"};
 let gestoFoco=null, areaFoco=null;
 function derechosDe(d){if(!d||d.t==="termino")return null;
-  const txt=[d.cred,d.fuente,d.der,d.lic].filter(Boolean).join(" ").toLowerCase();
+  /* el crédito habla de la imagen; solo vale para la obra si la imagen es la obra (no "de referencia") */
+  const credObra=d.cred&&!/imagen de referencia|no es el fotograma/i.test(d.cred)?d.cred:"";
+  const txt=[credObra,d.fuente,d.der,d.lic].filter(Boolean).join(" ").toLowerCase();
   if(d.objeto)return {k:"ref",t:"Objeto científico"};
   if(d.der||/©|adagp|vg bild|derechos reservados/.test(txt))return {k:"der",t:"Con derechos de autor"};
-  if(/cc by|cc0|creative commons/.test(txt))return {k:"cc",t:"Licencia libre (CC)"};
-  if(d.libre||/dominio público/.test(txt))return {k:"dp",t:"Dominio público"};
+  if(d.libre||/dominio público|cc0/.test(txt))return {k:"dp",t:"Dominio público"};
+  if(/cc by|creative commons/.test(txt))return {k:"cc",t:"Licencia libre (CC)"};
   if(d.objeto)return {k:"ref",t:"Objeto científico"};
   if(d.img)return {k:"ref",t:"Imagen de referencia"};
   return {k:"der",t:"Imagen con derechos: sin reproducir"};}

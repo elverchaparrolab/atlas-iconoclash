@@ -1071,3 +1071,10 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 [data-vista="constelacion"] .ficha .rel button{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-family:var(--cuerpo)!important;font-size:13px!important;padding:4px 12px!important}
 @media (max-width:1024px){[data-vista="constelacion"] .cons:not(.ampliado) .lienzo .ctrl{top:56px}}
 .ficha .fi-sinimg{aspect-ratio:auto!important;height:auto}
+/* móvil: controles en una sola fila desplazable y leyenda fuera del grafo (2026-12-08) */
+@media (max-width:600px){
+  [data-vista="constelacion"] .cons:not(.ampliado) .lienzo .ctrl{flex-wrap:nowrap;overflow-x:auto;max-width:calc(100% - 24px);scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+  [data-vista="constelacion"] .cons:not(.ampliado) .lienzo .ctrl::-webkit-scrollbar{display:none}
+  [data-vista="constelacion"] .cons:not(.ampliado) .lienzo .ctrl button{flex:0 0 auto;white-space:nowrap}
+  [data-vista="constelacion"] .cons:not(.ampliado) #lienzo:not(.en-pila) .ley{position:static;margin:8px 0 0;font-size:11px;display:flex;flex-wrap:wrap;gap:4px 14px;background:transparent!important;border:0;padding:6px 2px}
+}
