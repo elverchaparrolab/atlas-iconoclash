@@ -1,5 +1,5 @@
 const IMG={orbis_inv:"assets/img/orbis_01_invitatio.jpg",orbis_sen:"assets/img/orbis_42_sensus.jpg",orbis_ani:"assets/img/orbis_43_anima.jpg",orbis_spe:"assets/img/orbis_79_specularia.jpg",orbis_lib:"assets/img/orbis_96_liber.jpg",orbis_lun:"assets/img/orbis_105_phases_lunae.jpg",c_bamiyan:"assets/img/c_bamiyan.jpg",c_malevich:"assets/img/c_malevich.jpg",c_abraham:"assets/img/c_abraham.jpg",c_sudario:"assets/img/c_sudario.jpg",nepomuceno:"assets/img/nepomuceno.jpg",nepolengua:"assets/img/nepolengua.jpg"};
-const IMG_G={};if(typeof ORBIS!=="undefined"){for(const k in ORBIS.img){IMG[k]=HF_BANCO+ORBIS.img[k];IMG_G[k]=HF_BANCO+ORBIS.grande[k];}}
+const IMG_G={};if(typeof ORBIS!=="undefined"){for(const k in ORBIS.img){IMG[k]="assets/img/orbis/min/"+ORBIS.img[k].split("/").pop();/* miniaturas servidas desde el sitio (2026-12-08); la grande sigue en Hugging Face */IMG_G[k]=HF_BANCO+ORBIS.grande[k];}}
 const P={
  cuerpo:{t:"termino",n:"Cuerpo",ref:"Centro del mapa 1",nota:"El cuerpo como lugar donde se cruzan el saber, el miedo y la imagen."},
  ominoso:{t:"termino",n:"Ominoso",ref:"Sigmund Freud, Das Unheimliche, 1919",nota:"Lo familiar que se vuelve extraño. Es la traducción de Unheimliche en la edición de Amorrortu (José L. Etcheverry); otras traducciones dicen “lo siniestro”."},
@@ -663,7 +663,7 @@ document.getElementById("r-op").addEventListener("input",e=>{opac=+e.target.valu
 
 /* ---------- imágenes ---------- */
 /* miniatura de 320 px para las imágenes de Panofsky (árbol, detalles, rejilla); el original queda para ampliar */
-function mini(s){const m=/^assets\/img\/(panofsky|iconoclash)\/[^/]+\.jpg$/.exec(s||"");return m?s.replace(`assets/img/${m[1]}/`,`assets/img/${m[1]}/min/`):s;}
+function mini(s){if(/^assets\/img\/orbis\/min\/[^/]+\.jpg$/.test(s||""))return s.replace("/orbis/min/","/orbis/nodo/");const m=/^assets\/img\/(panofsky|iconoclash)\/[^/]+\.jpg$/.exec(s||"");return m?s.replace(`assets/img/${m[1]}/`,`assets/img/${m[1]}/min/`):s;}
 /* obra central de cada análisis en tres niveles */
 const OBRA_ANALISIS={prudencia:"prudencia",saludo:"courbet_encuentro","ultima-cena":"leonardo_cena",magos:"weyden_magos",judit:"maffei_judit"};
 let fTipo="Todas",fGesto="Todos";

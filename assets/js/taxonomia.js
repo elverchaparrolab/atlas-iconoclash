@@ -911,17 +911,25 @@
       }
     }
 
-    function animar() {
+    /* Bucle de animación: solo corre con la vista visible, la pestaña activa y el grafo en pantalla,
+       a ~30 fps; con movimiento reducido no hay bucle continuo (2026-12-08). */
+    let ultimoCuadro = 0, grafoEnPantalla = true;
+    function animar(t = 0) {
+      rafId = null;
       const vistaEl = document.querySelector(`[data-vista="${cfg.vista}"]`);
-      if (vistaEl && !vistaEl.hidden && rootActual) {
-        tiempo += 0.022;
-        if (esfera3D && !arrastrandoEsfera && !hoverId && !seleccionId && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          rotY += 0.0045;
-        }
+      if (!vistaEl || vistaEl.hidden || !rootActual || document.hidden || !grafoEnPantalla) return;
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) { actualizarPosicionesFluidas(); return; }
+      if (t - ultimoCuadro >= 32) {
+        ultimoCuadro = t;
+        tiempo += 0.044;
+        if (esfera3D && !arrastrandoEsfera && !hoverId && !seleccionId) rotY += 0.009;
         actualizarPosicionesFluidas();
       }
       rafId = requestAnimationFrame(animar);
     }
+    function reanudar() { if (!rafId) rafId = requestAnimationFrame(animar); }
+    document.addEventListener("visibilitychange", reanudar);
+    addEventListener("hashchange", reanudar);
 
     function construirGrafo(reajustar = true) {
       if (!datosRaw || !gRaiz) return;
@@ -1092,7 +1100,7 @@
       actualizarPosicionesFluidas();
       aplicarEstadoVisual();
       if (reajustar) centrarGrafo(0);
-      if (!rafId) animar();
+      reanudar();
     }
 
     function calcularPorDominio(root) {
@@ -1326,6 +1334,8 @@
       if (!svgEl || typeof d3 === "undefined") return;
 
       svg = d3.select(svgEl);
+      if ("IntersectionObserver" in window) new IntersectionObserver(es => { grafoEnPantalla = es[0].isIntersecting; if (grafoEnPantalla) reanudar(); }).observe(svgEl);
+      ["pointerdown", "pointermove", "wheel"].forEach(ev => svgEl.addEventListener(ev, reanudar, { passive: true }));
       gRaiz = svg.append("g").attr("class", "tax-raiz");
       gGuias = gRaiz.append("g").attr("class", "tax-guias").attr("aria-hidden", "true");
       gRel = gRaiz.append("g").attr("class", "tax-relaciones");
@@ -1373,7 +1383,7 @@
       }
     }
 
-    addEventListener("atlas:vista", e => { if (e.detail && e.detail.vista === cfg.vista) iniciar(); });
+    addEventListener("atlas:vista", e => { if (e.detail && e.detail.vista === cfg.vista) { iniciar(); reanudar(); } });
     if (location.hash === "#" + cfg.vista) iniciar();
   }
 
