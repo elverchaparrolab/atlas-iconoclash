@@ -663,7 +663,7 @@ document.getElementById("r-op").addEventListener("input",e=>{opac=+e.target.valu
 
 /* ---------- imágenes ---------- */
 /* miniatura de 320 px para las imágenes de Panofsky (árbol, detalles, rejilla); el original queda para ampliar */
-function mini(s){return /^assets\/img\/panofsky\/[^/]+\.jpg$/.test(s||"")?s.replace("assets/img/panofsky/","assets/img/panofsky/min/"):s;}
+function mini(s){const m=/^assets\/img\/(panofsky|iconoclash)\/[^/]+\.jpg$/.exec(s||"");return m?s.replace(`assets/img/${m[1]}/`,`assets/img/${m[1]}/min/`):s;}
 /* obra central de cada análisis en tres niveles */
 const OBRA_ANALISIS={prudencia:"prudencia",saludo:"courbet_encuentro","ultima-cena":"leonardo_cena",magos:"weyden_magos",judit:"maffei_judit"};
 let fTipo="Todas",fGesto="Todos";
