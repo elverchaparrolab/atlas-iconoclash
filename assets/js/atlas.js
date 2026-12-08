@@ -81,6 +81,7 @@ const P={
  manos:{t:"obra",n:"Ensamblaje",autor:"Proceso con estudiantes",fecha:"por completar",fuente:"Archivo propio",nota:"Manos que arman un cuerpo con objetos encontrados.",propio:true}
 };
 if(typeof ORBIS!=="undefined")Object.assign(P,ORBIS.p);
+if(typeof ICZ!=="undefined"){Object.assign(P,ICZ.p);if(ICZ.img)Object.assign(IMG,ICZ.img);for(const k in (ICZ.extra||{}))if(P[k])Object.assign(P[k],ICZ.extra[k]);}
 /* ejemplo guiado de Panofsky (tablero Iconografía e iconología) */
 IMG.prudencia="assets/img/panofsky/prudencia-obra.jpg";
 IMG.tiz_autorretrato="assets/img/panofsky/tiziano-autorretrato-prado.jpg";
@@ -190,6 +191,10 @@ const MAPAS=[
    ["mn41","lengua","uni","expresión",1,"Warburg ve en el sacrificio la liberación de la expresión; el corte de corbata busca lo contrario, callarla."]])}
 ];
 if(typeof ORBIS!=="undefined")MAPAS.push({...ORBIS.lamina,radial:true,enlaces:E(ORBIS.lamina.enlaces)});
+/* Iconoclash, ZKM 2002: el montaje se arma con las obras documentadas de la exposición (assets/js/iconoclash-zkm.js), agrupadas por área curatorial */
+if(typeof ICZ!=="undefined"){const m3=MAPAS.find(m=>m.id==="m3");if(m3){m3.nombre=ICZ.nombre;m3.desc=ICZ.desc;m3.centro=ICZ.centro;m3.radial=true;
+  const fuera=new Set(ICZ.fuera||[]);m3.nodos=[...new Set([ICZ.centro,...ICZ.hubs,...m3.nodos.filter(id=>!fuera.has(id)),...Object.keys(ICZ.p)])];
+  m3.enlaces=[...m3.enlaces.filter(l=>!fuera.has(l.source)&&!fuera.has(l.target)),...E(ICZ.enlaces)];}}
 const CRUCES=[
  {de:["e0","nepomuceno"],a:["e1","mn79"],tipo:"reliquia",nota:"El cuerpo sagrado conservado como prueba: la lengua del santo y la hostia que sangra.",texto:["La lengua de San Juan Nepomuceno se guardó como reliquia: según la tradición, apareció incorrupta al abrir su tumba, y eso se tomó como prueba de su santidad. En la escultura colonial esa lengua es el centro del culto.","En el Panel 79, el último del atlas, Warburg reúne la misa, el milagro de Bolsena y la hostia sangrante. Lo llama comer a Dios. Allí el cuerpo sagrado también se vuelve prueba visible.","La constelación une dos formas de creer en la materia: un órgano que no se corrompe y un pan que sangra. Las dos ponen el cuerpo como evidencia, y las dos alimentan la lectura de la lengua en La lengua cercenada."]},
  {de:["e1","mn47"],a:["e4","caudillo"],tipo:"cabeza",lit:1,nota:"La parte del cuerpo exhibida como trofeo: Judit con la cabeza de Holofernes y el caudillo con la lengua al cuello.",texto:["En el Panel 47 Warburg muestra a la ninfa como cazadora de cabezas: Judit y Salomé llevan la cabeza cortada como trofeo. Es el transporte de la cabeza, un gesto que viene de la ménade antigua.","Rosemberg Sandoval se pone una lengua al cuello en una morgue. El órgano cortado vuelve a exhibirse, ahora sobre el cuerpo del artista.","Es una falla porque la relación está en disputa. La forma se parece, pero la violencia de la que habla Sandoval es real y cercana. Habría que preguntar si leerla con Warburg la ilumina o la estetiza."]},
@@ -330,7 +335,7 @@ function dibujar(){
 /* lámina grande: los conceptos en un óvalo alrededor del centro y sus piezas en anillos alrededor de cada concepto */
 function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries(nodes.map(n=>[n.id,n]));
   links.forEach(l=>{if(typeof l.source!=="object")l.source=by[l.source]||l.source;if(typeof l.target!=="object")l.target=by[l.target]||l.target;});
-  const hubs=nodes.filter(n=>n.t==="termino"&&!n.centro);const RX=780,RY=540;
+  const hubs=nodes.some(n=>n.hub)?nodes.filter(n=>n.hub&&!n.centro):nodes.filter(n=>n.t==="termino"&&!n.centro);const RX=780,RY=540;
   const c=nodes.find(n=>n.centro);c.x=c.fx=cx;c.y=c.fy=cy;
   hubs.forEach((h,i)=>{const a=-Math.PI/2+i*2*Math.PI/hubs.length;h.x=h.fx=cx+RX*Math.cos(a);h.y=h.fy=cy+RY*Math.sin(a);h._a=a;
     const hijos=links.filter(l=>idDe(l.source)===h.id).map(l=>by[idDe(l.target)]).filter(Boolean);
@@ -663,7 +668,7 @@ function mini(s){return /^assets\/img\/panofsky\/[^/]+\.jpg$/.test(s||"")?s.repl
 const OBRA_ANALISIS={prudencia:"prudencia",saludo:"courbet_encuentro","ultima-cena":"leonardo_cena",magos:"weyden_magos",judit:"maffei_judit"};
 let fTipo="Todas",fGesto="Todos";
 setTimeout(()=>{const bi=document.getElementById("b-img");if(bi)bi.addEventListener("input",()=>pintarRejilla());},0);
-const piezas=Object.values(P).filter(p=>p.t!=="termino"&&!p.frag&&!p.propio);
+const piezas=Object.values(P).filter(p=>p.t!=="termino"&&!p.frag&&!p.propio&&!String(p.id).startsWith("icz-"));
 function pintarRejilla(){
   let xs=piezas.filter(p=>fTipo==="Todas"||(fTipo==="Obras"&&p.t==="obra"&&!p.propio)||(fTipo==="Exposiciones y proyectos"&&p.t==="proyecto"&&!p.propio)||(fTipo==="Archivo propio"&&p.propio)).filter(p=>fGesto==="Todos"||p.gesto===fGesto);
   {const st=t=>String(t||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();const bi=document.getElementById("b-img");const q=bi?st(bi.value.trim()):"";if(q)xs=xs.filter(p=>st(p.n+" "+p.autor+" "+p.fecha).includes(q));xs=xs.map((p,i)=>[p,i]).sort((a,b)=>(!!b[0].img-!!a[0].img)||a[1]-b[1]).map(x=>x[0]);}
@@ -846,3 +851,40 @@ document.querySelectorAll('.tabs a[href="#constelacion"]').forEach(a=>a.addEvent
   if(dy>50)cons.classList.add("hoja-plegada");else if(dy<-40)cons.classList.remove("hoja-plegada");},{passive:true});
  if(lz&&"IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(en=>cons.classList.toggle("hoja-fuera",!en.isIntersecting)),{rootMargin:"0px 0px -15% 0px"}).observe(lz);
 })();
+
+/* ---------- barra de colores (gestos y áreas) y etiqueta de derechos: mismo lenguaje que Taxonomía e Iconografía ---------- */
+const COLOR_GESTO={A:"#b23a2e",B:"#2f5d8a",C:"#b8731a",D:"#2a8a7e",E:"#7a5fc8"};
+const NOMBRE_GESTO={A:"contra todas las imágenes",B:"contra congelar",C:"contra las del adversario",D:"rompe por cuidar",E:"se burla de todos"};
+let gestoFoco=null, areaFoco=null;
+function derechosDe(d){if(!d||d.t==="termino")return null;
+  const txt=[d.cred,d.fuente,d.der,d.lic].filter(Boolean).join(" ").toLowerCase();
+  if(d.objeto)return {k:"ref",t:"Objeto científico"};
+  if(d.der||/©|adagp|vg bild|derechos reservados/.test(txt))return {k:"der",t:"Con derechos de autor"};
+  if(/cc by|cc0|creative commons/.test(txt))return {k:"cc",t:"Licencia libre (CC)"};
+  if(d.libre||/dominio público/.test(txt))return {k:"dp",t:"Dominio público"};
+  if(d.objeto)return {k:"ref",t:"Objeto científico"};
+  if(d.img)return {k:"ref",t:"Imagen de referencia"};
+  return {k:"der",t:"Imagen con derechos: sin reproducir"};}
+function barraColores(){const bar=document.getElementById("gestos-bar");if(!bar||!mapa)return;
+  const ns=mapa.nodos.map(id=>P[id]).filter(Boolean);
+  const cuenta={};ns.forEach(n=>{if(n.gesto)cuenta[n.gesto]=(cuenta[n.gesto]||0)+1;});
+  const areas=[];ns.forEach(n=>{if(n.area&&!areas.includes(n.area))areas.push(n.area);});
+  const g=Object.keys(GESTOS).filter(k=>cuenta[k]);
+  if(!g.length&&!areas.length){bar.hidden=true;bar.innerHTML="";return;}
+  bar.hidden=false;
+  bar.innerHTML=(g.length?`<div class="gb-fila"><span class="g-rot">Gestos según Latour</span>${g.map(k=>`<button type="button" class="gb-chip" data-g="${k}" style="--op:${COLOR_GESTO[k]}" aria-pressed="${gestoFoco===k}" title="${esc(GESTOS[k])}"><b>${k}</b> ${esc(NOMBRE_GESTO[k])} <span class="gb-n">${cuenta[k]}</span></button>`).join("")}</div>`:"")+
+    (areas.length?`<div class="gb-fila"><span class="g-rot">Áreas curatoriales</span>${areas.map((a,i)=>`<button type="button" class="gb-chip gb-area" data-a="${esc(a)}" style="--op:${COLOR_AREA[i%COLOR_AREA.length]}" aria-pressed="${areaFoco===a}">${esc(a)} <span class="gb-n">${ns.filter(n=>n.area===a&&n.t!=="termino").length}</span></button>`).join("")}</div>`:"");
+  bar.querySelectorAll("[data-g]").forEach(b=>b.addEventListener("click",()=>{gestoFoco=gestoFoco===b.dataset.g?null:b.dataset.g;areaFoco=null;barraColores();resaltar();}));
+  bar.querySelectorAll("[data-a]").forEach(b=>b.addEventListener("click",()=>{areaFoco=areaFoco===b.dataset.a?null:b.dataset.a;gestoFoco=null;barraColores();resaltar();}));}
+const COLOR_AREA=["#2f5d8a","#b23a2e","#2a8a7e","#b8731a","#7a5fc8","#c2477a","#5b7f2c","#6b6b6b"];
+{const _res=resaltar;resaltar=function(){_res();if(!nodeSel)return;
+  if(gestoFoco||areaFoco){nodeSel.classed("atenuado",d=>gestoFoco?d.gesto!==gestoFoco:(d.area!==areaFoco&&!(d.t==="termino"&&d.n===areaFoco)));}
+  nodeSel.each(function(d){const r=d3.select(this).select(".foto:not(.tag) rect");if(!r.empty()&&d.gesto)r.style("stroke",COLOR_GESTO[d.gesto]).attr("stroke-width",2.4);});};}
+{const _cm=cambiarMapa;cambiarMapa=function(id,selId){gestoFoco=null;areaFoco=null;_cm(id,selId);barraColores();};}
+{const _fi=ficha;ficha=function(d){_fi(d);const el=document.getElementById("ficha"),h=el&&el.querySelector("h2");if(!h)return;
+  const chips=[];if(d.area)chips.push(`<span class="fi-chip" style="--op:${COLOR_AREA[Math.max(0,[...new Set(mapa.nodos.map(i=>P[i]&&P[i].area).filter(Boolean))].indexOf(d.area))%COLOR_AREA.length]}">${esc(d.area)}</span>`);
+  if(d.gesto)chips.push(`<span class="fi-chip" style="--op:${COLOR_GESTO[d.gesto]}"><b>${d.gesto}</b> ${esc(NOMBRE_GESTO[d.gesto])}</span>`);
+  const der=derechosDe(d);if(der)chips.push(`<span class="fi-der fi-der-${der.k}">${esc(der.t)}</span>`);
+  if(chips.length)h.insertAdjacentHTML("afterend",`<div class="fi-chips">${chips.join("")}</div>`);
+  if(!d.img&&d.t!=="termino"){const ph=el.querySelector(".ph");if(ph)ph.outerHTML=`<div class="ph ficha-der fi-sinimg"><span class="fd-aut">${esc(d.autor||"")}</span><em class="fd-tit">${esc(d.n)}</em><span>${esc(d.fecha||"")}</span><span class="fd-nota">${der&&der.k==="dp"?"Obra en dominio público: imagen pendiente de cargar.":d.objeto?"Objeto científico: el archivo no conserva su imagen.":"Imagen con derechos de autor: no se reproduce aquí."}${d.ver?` <a href="${esc(d.ver)}" target="_blank" rel="noopener noreferrer">Ver en la fuente ↗</a>`:""}</span></div>`;}};}
+barraColores();

@@ -1036,3 +1036,37 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .ico-pan-rel button:hover{border-bottom-color:var(--texto)}
 .ico-pan-nota{display:block;color:var(--tenue);font-size:13.5px}
 @media (max-width:1024px){.ico-pan{min-height:44px}}
+/* ---------- Atlas con el lenguaje visual de Taxonomía e Iconografía (2026-12-08) ---------- */
+[data-vista="constelacion"] .selector button,[data-vista="constelacion"] .selector .btn-mesa,[data-vista="constelacion"] .ctrl button,[data-vista="constelacion"] #b-ampliar,[data-vista="constelacion"] .enmapas button,[data-vista="constelacion"] .b-cerrar-ficha{border-radius:999px!important;text-transform:none!important;letter-spacing:.02em!important;font-family:var(--cuerpo)!important;font-size:13px!important;padding:7px 14px!important;min-height:36px;transition:background .15s ease,border-color .15s ease,color .15s ease}
+[data-vista="constelacion"] .selector button:hover,[data-vista="constelacion"] .ctrl button:hover{border-color:var(--texto)}
+[data-vista="constelacion"] .pa-acc a,[data-vista="constelacion"] .btn-sub{border-radius:999px}
+[data-vista="constelacion"] .pa-laminas button{border-radius:10px!important;overflow:hidden}
+[data-vista="constelacion"] .lienzo{border-radius:10px;overflow:hidden}
+.gestos-bar{display:grid;gap:8px;margin:10px 0 12px;padding:10px 12px;border:1px solid var(--linea);border-radius:10px;background:var(--hoja)}
+.gb-fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.gb-fila .g-rot{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--tenue);margin-right:4px}
+.gestos-bar .gb-chip{font-family:var(--cuerpo);font-size:13px;text-transform:none;letter-spacing:0;display:inline-flex;align-items:center;gap:6px;padding:5px 12px;min-height:34px;border-radius:999px;border:1.5px solid color-mix(in srgb,var(--op) 55%,transparent);background:color-mix(in srgb,var(--op) 9%,var(--hoja));color:var(--texto);cursor:pointer}
+.gb-chip b{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--op);color:#fff;font-family:var(--mono);font-size:11px}
+.gb-chip .gb-n{font-family:var(--mono);font-size:11px;color:var(--op)}
+.gestos-bar .gb-chip[aria-pressed="true"]{background:var(--op);color:#fff;border-color:var(--op)}
+.gestos-bar .gb-chip[aria-pressed="true"] b{background:#fff;color:var(--op)}
+.gestos-bar .gb-chip[aria-pressed="true"] .gb-n{color:#fff}
+.gestos-bar .gb-area{border-left-width:5px}
+#ficha{border-radius:10px}
+#ficha img,#ficha .ph{border-radius:8px}
+.fi-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:-4px}
+.fi-chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;padding:3px 10px;border-radius:999px;border:1.5px solid var(--op);color:var(--texto);background:color-mix(in srgb,var(--op) 10%,transparent)}
+.fi-chip b{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:50%;background:var(--op);color:#fff;font-family:var(--mono);font-size:10px}
+.fi-der{display:inline-flex;align-items:center;font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;padding:4px 10px;border-radius:999px}
+.fi-der-der{background:#b23a2e;color:#fff}
+.fi-der-dp{background:#2a8a7e;color:#fff}
+.fi-der-cc{background:#2f5d8a;color:#fff}
+.fi-der-ref{background:color-mix(in srgb,var(--texto) 12%,transparent);color:var(--texto)}
+.fi-sinimg{display:grid;gap:4px;align-content:center;padding:18px;min-height:160px;text-align:left;background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--texto) 5%,transparent) 0 8px,transparent 8px 16px)}
+.fi-sinimg .fd-tit{font-family:var(--display);font-size:20px;font-style:italic}
+.fi-sinimg .fd-aut{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--tenue)}
+.fi-sinimg .fd-nota{font-size:12.5px;color:var(--tenue)}
+@media (max-width:1024px){[data-vista="constelacion"] .selector button,[data-vista="constelacion"] .ctrl button,.gestos-bar .gb-chip{min-height:44px}.gestos-bar{overflow-x:auto}.gb-fila{flex-wrap:nowrap}.gb-fila .gb-chip{flex:0 0 auto;white-space:nowrap}}
+@media (max-width:600px){.gb-fila .g-rot{display:none}.gestos-bar{padding:8px;margin:8px 0}}
+[data-vista="constelacion"] .ficha .rel button{border-radius:999px!important;text-transform:none!important;letter-spacing:0!important;font-family:var(--cuerpo)!important;font-size:13px!important;padding:4px 12px!important}
+@media (max-width:1024px){[data-vista="constelacion"] .cons:not(.ampliado) .lienzo .ctrl{top:56px}}
