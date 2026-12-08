@@ -358,7 +358,7 @@
         "color": "#2F5D8A",
         "icono": "lupa",
         "ejemplo": true,
-        "resumen": "Nivel 01 · Preiconográfico. Una joven mira de frente al espectador. Sostiene una espada y una fuente sobre la que descansa la cabeza cortada de un hombre con barba, de ojos cerrados. Detrás, a la izquierda, asoman otras dos figuras. La pintura que reproduce Panofsky (fig. 3) es otra versión de la misma composición, en la que Judit mira hacia arriba; la descripción vale para ambas. Hasta aquí no hay dificultad: cualquiera reconoce una espada, una fuente y una cabeza.",
+        "resumen": "Nivel 01 · Preiconográfico. Una joven mira de frente al espectador. Sostiene una espada y una fuente sobre la que descansa la cabeza cortada de un hombre con barba, de ojos cerrados. Detrás, a la izquierda, asoman otras dos figuras. Hasta aquí no hay dificultad: cualquiera reconoce una espada, una fuente y una cabeza.",
         "guia": [
           [
             "Qué se mira",
@@ -383,7 +383,7 @@
             "La espada"
           ]
         ],
-        "fuente": "Panofsky (1979), cap. 1, p. 55, fig. 3. La imagen que muestra el Atlas es otra versión del tema pintada por Maffei, no la que reproduce el libro.",
+        "fuente": "Panofsky (1979), cap. 1, p. 55, fig. 3. El cuadro está en la Pinacoteca Comunale di Faenza (inv. 11).",
         "analisis": "judit",
         "children": [
           {
@@ -411,8 +411,8 @@
                 "La fuente: viene de Salomé"
               ],
               [
-                "assets/img/panofsky/johannesschussel-munich.jpg",
-                "Comparación: cabeza de san Juan Bautista en una fuente, Múnich, c. 1330 (ejemplo del tipo, no es la fig. 4 del libro)"
+                "assets/img/panofsky/johannesschussel-hamburgo.jpg",
+                "Comparación: cabeza de san Juan Bautista en una fuente, h. 1500, Museum für Kunst und Gewerbe, Hamburgo (fig. 4)"
               ]
             ],
             "fuente": "Panofsky (1979), cap. 1, pp. 55-56, figs. 3-4.",
@@ -442,7 +442,7 @@
                     "La espada: atributo de heroínas, mártires y virtudes"
                   ],
                   [
-                    "assets/img/panofsky/johannesschussel-munich.jpg",
+                    "assets/img/panofsky/johannesschussel-hamburgo.jpg",
                     "La cabeza en la fuente: imagen de devoción"
                   ]
                 ],
@@ -452,7 +452,7 @@
                     "id": "p-judit",
                     "nombre": "Judit con la cabeza de Holofernes",
                     "pieza": "maffei_judit",
-                    "anio": "siglo XVII",
+                    "anio": "c. 1648-1655",
                     "autor": "Francesco Maffei",
                     "nivel": 4
                   }
