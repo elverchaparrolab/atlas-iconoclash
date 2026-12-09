@@ -303,7 +303,7 @@ function lineaPunto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y,d=Math.
 let mapa=MAPAS[0], abiertos=new Set(), soloLit=false, sel=null, modo="mapa";
 const svg=d3.select("#grafo"), W=()=>svg.node().clientWidth||800, H=()=>svg.node().clientHeight||600;
 marcadores(svg,"");
-const g=svg.append("g"); const zoom=d3.zoom().scaleExtent([.12,4]).clickDistance(8).on("zoom",e=>g.attr("transform",e.transform)); svg.call(zoom);
+const g=svg.append("g"); let encuadre=d3.zoomIdentity,animTok=0;const MOV=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches;const zoom=d3.zoom().scaleExtent([.12,4]).clickDistance(8).on("zoom",e=>g.attr("transform",e.transform)); svg.call(zoom);
 svg.append("defs").html('<clipPath id="clip-redondo" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>');const gS=g.append("g");{const rnd=d3.randomLcg(7);for(let i=0;i<140;i++)gS.append("circle").attr("class","estrella").attr("cx",rnd()*1400-200).attr("cy",rnd()*900-150).attr("r",rnd()*1.1+.2).attr("opacity",rnd()*.35+.08);}
 const gL=g.append("g"), gN=g.append("g");
 const sim=d3.forceSimulation().force("charge",d3.forceManyBody().strength(-520)).force("link",d3.forceLink().id(d=>d.id).distance(l=>l.contiene?60:130).strength(.5)).force("col",d3.forceCollide(d=>Math.hypot(d._w||14,d._h||14)*.85+8)).force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));
@@ -349,15 +349,30 @@ function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries
     const hijos=links.filter(l=>idDe(l.source)===h.id).map(l=>by[idDe(l.target)]).filter(Boolean);
     let k=0,ring=0;while(k<hijos.length){const r=88+ring*74,cap=Math.floor(2*Math.PI*r/66);
       const n=Math.min(cap,hijos.length-k);for(let j=0;j<n;j++){const b=a+Math.PI/2+j*2*Math.PI/n+(ring%2?Math.PI/n:0);const d=hijos[k+j];d.x=d.fx=h.x+r*Math.cos(b);d.y=d.fy=h.y+r*Math.sin(b);}
-      k+=n;ring++;}});
+      k+=n;ring++;}h._r=88+Math.max(0,ring-1)*74;});
   nodes.filter(n=>n.x==null||isNaN(n.x)).forEach((n,i)=>{if(vert){n.x=n.fx=cx+(i+1)*150;n.y=n.fy=c.y;}else{n.x=n.fx=cx+(i-.5)*140;n.y=n.fy=cy+120;}});
-  nuevoMapa=false;tick();resaltar();
-  const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-90,y1=Math.max(...ys)+95;
+  nuevoMapa=false;
+  /* transiciones (2026-12-09): los grupos brotan desde el centro y las piezas desde su grupo; el encuadre se acerca con suavidad */
+  const tok=++animTok,dur=MOV()?900:0;
+  if(dur){const hubDe={};links.forEach(l=>{const a=by[idDe(l.source)],b=by[idDe(l.target)];if(a&&b&&hubs.includes(a))hubDe[b.id]=a;});
+    nodes.forEach(n=>{n._tx=n.x;n._ty=n.y;const o=n.centro?n:hubs.includes(n)?c:(hubDe[n.id]||c);n._ox=o===n?n.x:(o._tx??o.x);n._oy=o===n?n.y:(o._ty??o.y);});
+    nodes.forEach(n=>{n.x=n.fx=n._ox;n.y=n.fy=n._oy;});
+    const t=d3.timer(el=>{if(tok!==animTok){t.stop();return;}const p=Math.min(1,el/dur),e=d3.easeCubicOut(p);
+      nodes.forEach(n=>{const q=n.centro||hubs.includes(n)?e:d3.easeCubicOut(Math.max(0,Math.min(1,(el-dur*.25)/(dur*.75))));n.x=n.fx=n._ox+(n._tx-n._ox)*q;n.y=n.fy=n._oy+(n._ty-n._oy)*q;});
+      tick();if(p>=1&&el>=dur){nodes.forEach(n=>{n.x=n.fx=n._tx;n.y=n.fy=n._ty;});tick();t.stop();}});}
+  tick();resaltar();
+  const encuadrar=T=>{encuadre=T;(dur?svg.transition().duration(dur).ease(d3.easeCubicOut):svg).call(zoom.transform,T);};
+  const xs=nodes.map(n=>n._tx??n.x),ys=nodes.map(n=>n._ty??n.y),x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-90,y1=Math.max(...ys)+95;
   if(vert){const pad=(document.querySelector("#lienzo .ctrl")?.offsetHeight||40)+18,alto=H()-pad,port=H()>W()*1.05;
     const k=Math.max(.12,Math.min(1,port?W()/(x1-x0):Math.min(W()/(x1-x0),alto/(y1-y0))));
-    svg.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,pad-k*y0+(port?0:Math.max(0,(alto-k*(y1-y0))/2))).scale(k));return;}
+    encuadrar(d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,pad-k*y0+(port?0:Math.max(0,(alto-k*(y1-y0))/2))).scale(k));return;}
   const k=Math.max(.12,Math.min(1,Math.min(W()/(x1-x0),H()/(y1-y0))));
-  svg.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,H()/2-k*(y0+y1)/2).scale(k));}
+  encuadrar(d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,H()/2-k*(y0+y1)/2).scale(k));}
+/* al elegir un grupo en un montaje radial, el lienzo se acerca a él; el centro devuelve el encuadre completo (2026-12-09) */
+function acercar(id){if(!mapa||!mapa.radial||!nodeSel)return;const n=nodeSel.data().find(d=>d.id===id);if(!n)return;
+  const tr=MOV()?svg.transition().duration(650).ease(d3.easeCubicInOut):svg;
+  if(n.centro){tr.call(zoom.transform,encuadre);return;}if(!n._r)return;
+  const k=Math.max(.2,Math.min(1.6,Math.min(W(),H())/(2*n._r+200)));tr.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*n.x,H()/2-k*n.y).scale(k));}
 function tick(){const w=W();if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(100,Math.min(H()-78,d.y));});
   linkSel.attr("d",lineaFoto);
   nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);}
@@ -375,11 +390,11 @@ document.getElementById("b-cerrar-ficha").addEventListener("click",cerrarFicha);
 document.getElementById("ficha").addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.style.display="none";},true);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("cons").classList.contains("con-ficha"))cerrarFicha();});
 function elegir(id){sel=id;abrirFicha();
-  if(modo==="mapa"){const D=datosMapa(mapa);if(D.tieneFrag.has(id)&&!abiertos.has(id)){abiertos.add(id);dibujar();}else resaltar();}
+  if(modo==="mapa"){acercar(id);const D=datosMapa(mapa);if(D.tieneFrag.has(id)&&!abiertos.has(id)){abiertos.add(id);dibujar();}else resaltar();}
   else marcarPila();
   ficha(P[id]);}
 function cambiarMapa(id,selId){{const h="#constelacion/"+id;if(location.hash!==h)history.pushState(null,"",h);}ponerColorLam(id);document.getElementById("portada-atlas").hidden=true;document.getElementById("area-mapa").hidden=false;iniciado=true;mapa=MAPAS.find(m=>m.id===id);abiertos=new Set();soloLit=false;document.getElementById("b-litigio").setAttribute("aria-pressed",false);document.getElementById("b-frag").setAttribute("aria-pressed",false);
-  gL.selectAll("*").remove();gN.selectAll("*").remove();nuevoMapa=true;svg.call(zoom.transform,d3.zoomIdentity);
+  gL.selectAll("*").remove();gN.selectAll("*").remove();nuevoMapa=true;animTok++;encuadre=d3.zoomIdentity;svg.interrupt().call(zoom.transform,d3.zoomIdentity);
   sel=selId||mapa.centro; ponerModo("mapa"); dibujar(); ficha(P[sel]); botonesMapa();}
 function ficha(d){
   const rels=[];MAPAS.forEach(m=>m.enlaces.forEach(l=>{if(l.source===d.id||l.target===d.id)rels.push({...l,mapa:m});}));
@@ -402,7 +417,7 @@ function ficha(d){
 }
 document.getElementById("b-litigio").addEventListener("click",e=>{soloLit=!soloLit;e.currentTarget.setAttribute("aria-pressed",soloLit);dibujar();});
 document.getElementById("b-frag").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";abiertos=on?new Set(datosMapa(mapa).tieneFrag):new Set();e.currentTarget.setAttribute("aria-pressed",on);dibujar();});
-document.getElementById("b-reset").addEventListener("click",()=>{sel=mapa.centro;svg.transition().call(zoom.transform,d3.zoomIdentity);ficha(P[sel]);resaltar();});
+document.getElementById("b-reset").addEventListener("click",()=>{sel=mapa.centro;svg.transition().duration(MOV()?650:0).call(zoom.transform,mapa.radial?encuadre:d3.zoomIdentity);ficha(P[sel]);resaltar();});
 function botonesMapa(){const c=document.getElementById("botones-mapas");c.innerHTML=MAPAS.map(m=>`<button data-m="${m.id}" style="--cb:${COLOR_LAM[m.id]}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("");
   c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>cambiarMapa(b.dataset.m)));
   document.getElementById("b-palimpsesto").setAttribute("aria-pressed",modo==="pila");}

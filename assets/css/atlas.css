@@ -141,6 +141,7 @@ button[aria-pressed="true"]{background:var(--texto);color:var(--tela)}
 #grafo .nodo.etq text,#grafo .nodo:hover text,#grafo .nodo:focus text{opacity:1}
 #grafo .nodo.centro text{opacity:1;font-size:14px;font-family:var(--display);font-weight:600}
 #grafo .punto{transition:r .25s}
+#grafo .nodo,#grafo .enl{transition:opacity .35s ease,stroke-opacity .35s ease}
 #grafo .brillo{opacity:.14}
 #grafo .nodo:hover .brillo,#grafo .nodo.sel .brillo{opacity:.35}
 #grafo .enl{fill:none;stroke:#6f7880;stroke-opacity:.95;stroke-width:.8}
