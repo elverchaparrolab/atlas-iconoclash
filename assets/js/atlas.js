@@ -336,15 +336,26 @@ function dibujar(){
 function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries(nodes.map(n=>[n.id,n]));
   links.forEach(l=>{if(typeof l.source!=="object")l.source=by[l.source]||l.source;if(typeof l.target!=="object")l.target=by[l.target]||l.target;});
   const hubs=nodes.some(n=>n.hub)?nodes.filter(n=>n.hub&&!n.centro):nodes.filter(n=>n.t==="termino"&&!n.centro);const RX=780,RY=540;
-  const c=nodes.find(n=>n.centro);c.x=c.fx=cx;c.y=c.fy=cy;
-  hubs.forEach((h,i)=>{const a=-Math.PI/2+i*2*Math.PI/hubs.length;h.x=h.fx=cx+RX*Math.cos(a);h.y=h.fy=cy+RY*Math.sin(a);h._a=a;
+  /* en pantallas verticales los grupos se apilan en dos columnas, en el orden del libro, y no en una elipse horizontal (2026-12-09) */
+  /* en montajes en árbol (como el Orbis), con muchos grupos o en pantalla vertical, los grupos van en rejilla, en el orden del libro; las columnas se eligen
+     según la forma del lienzo para que todo quepa al mayor tamaño posible, en computadora o en celular (2026-12-09) */
+  const CW=430,CH=420,arbol=links.length<=nodes.length*1.05,vert=arbol&&(hubs.length>=8||(H()>W()*1.05&&hubs.length>3));let cols=1;
+  if(vert){let best=0;for(let k=1;k<=hubs.length;k++){const r=Math.ceil(hubs.length/k),s=Math.min(W()/(k*CW+140),H()/(r*CH+260));if(s>best){best=s;cols=k;}}
+    if(H()>W()*1.05)cols=Math.min(2,hubs.length);}
+  const filas=Math.ceil(hubs.length/cols);
+  const c=nodes.find(n=>n.centro);c.x=c.fx=cx;c.y=c.fy=vert?0:cy;
+  hubs.forEach((h,i)=>{const a=vert?-Math.PI/2:-Math.PI/2+i*2*Math.PI/hubs.length;
+    if(vert){const f=Math.floor(i/cols),enFila=f<filas-1?cols:hubs.length-f*cols;h.x=h.fx=cx+(i%cols-(enFila-1)/2)*CW;h.y=h.fy=260+f*CH;}else{h.x=h.fx=cx+RX*Math.cos(a);h.y=h.fy=cy+RY*Math.sin(a);}h._a=a;
     const hijos=links.filter(l=>idDe(l.source)===h.id).map(l=>by[idDe(l.target)]).filter(Boolean);
     let k=0,ring=0;while(k<hijos.length){const r=88+ring*74,cap=Math.floor(2*Math.PI*r/66);
       const n=Math.min(cap,hijos.length-k);for(let j=0;j<n;j++){const b=a+Math.PI/2+j*2*Math.PI/n+(ring%2?Math.PI/n:0);const d=hijos[k+j];d.x=d.fx=h.x+r*Math.cos(b);d.y=d.fy=h.y+r*Math.sin(b);}
       k+=n;ring++;}});
-  nodes.filter(n=>n.x==null||isNaN(n.x)).forEach((n,i)=>{n.x=n.fx=cx+(i-.5)*140;n.y=n.fy=cy+120;});
+  nodes.filter(n=>n.x==null||isNaN(n.x)).forEach((n,i)=>{if(vert){n.x=n.fx=cx+(i+1)*150;n.y=n.fy=c.y;}else{n.x=n.fx=cx+(i-.5)*140;n.y=n.fy=cy+120;}});
   nuevoMapa=false;tick();resaltar();
   const xs=nodes.map(n=>n.x),ys=nodes.map(n=>n.y),x0=Math.min(...xs)-70,x1=Math.max(...xs)+70,y0=Math.min(...ys)-90,y1=Math.max(...ys)+95;
+  if(vert){const pad=(document.querySelector("#lienzo .ctrl")?.offsetHeight||40)+18,alto=H()-pad,port=H()>W()*1.05;
+    const k=Math.max(.12,Math.min(1,port?W()/(x1-x0):Math.min(W()/(x1-x0),alto/(y1-y0))));
+    svg.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,pad-k*y0+(port?0:Math.max(0,(alto-k*(y1-y0))/2))).scale(k));return;}
   const k=Math.max(.12,Math.min(1,Math.min(W()/(x1-x0),H()/(y1-y0))));
   svg.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*(x0+x1)/2,H()/2-k*(y0+y1)/2).scale(k));}
 function tick(){const w=W();if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(100,Math.min(H()-78,d.y));});
