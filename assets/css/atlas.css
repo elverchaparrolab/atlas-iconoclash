@@ -1079,3 +1079,10 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
   [data-vista="constelacion"] .cons:not(.ampliado) .lienzo .ctrl button{flex:0 0 auto;white-space:nowrap}
   [data-vista="constelacion"] .cons:not(.ampliado) #lienzo:not(.en-pila) .ley{position:static;margin:8px 0 0;font-size:11px;display:flex;flex-wrap:wrap;gap:4px 14px;background:transparent!important;border:0;padding:6px 2px}
 }
+/* tablero horizontal en computadora (2026-12-09): la ficha larga ya no estira el lienzo hacia abajo;
+   la ficha queda fija al lado con su propio desplazamiento y el grafo toma el alto de la ventana */
+@media (min-width:901px){
+  [data-vista="constelacion"] .cons:not(.ampliado):not(.modo-pila){align-items:start}
+  [data-vista="constelacion"] .cons:not(.ampliado):not(.modo-pila) .ficha{position:sticky;top:84px;max-height:calc(100vh - 100px);overflow:auto;overscroll-behavior:contain}
+  [data-vista="constelacion"] .cons:not(.ampliado):not(.modo-pila) .lienzo svg.plano{height:clamp(540px,calc(100vh - 190px),820px)}
+}
