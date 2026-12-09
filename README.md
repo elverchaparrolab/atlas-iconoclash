@@ -31,6 +31,7 @@ robots.txt              permite indexar todo
 assets/css/atlas.css    estilos
 assets/js/atlas.js      datos de los montajes, fichas y la lógica del atlas
 assets/js/orbis-datos.js  fichas de los 154 grabados del Orbis Sensualium Pictus
+assets/js/portada.js    constelación de la portada y lámina con fundido cruzado
 assets/js/mesa.js       mesa de montaje y descarga de láminas (PNG)
 assets/js/vendor/       d3 7.8.5 (licencia ISC, en d3-LICENSE.txt)
 assets/img/             imágenes publicables (JPEG)
@@ -53,6 +54,10 @@ python3 -m http.server 8000
 ```
 
 y abrir `http://localhost:8000/`. La página `404.html` usa rutas absolutas (`/favicon.svg`, enlace a `/`), así que se ve bien en el dominio propio pero no si el sitio vive en una subcarpeta.
+
+## Cambiar la constelación de la portada
+
+Las piezas y su hilo están en `scripts/portada.json`. Después de editarlo, `python3 scripts/portada.py` (requiere Pillow) crea las miniaturas de `assets/img/portada/` y reescribe el bloque de `index.html` entre las marcas `portada:inicio` y `portada:fin`. Cada hilo debe corresponder a una relación documentada.
 
 ## Añadir imágenes
 
