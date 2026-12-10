@@ -286,6 +286,10 @@ const idDe=v=>v.id||v;
 const COLOR_T={termino:"#2a9d8f",obra:"#d9744f",proyecto:"#7a6ad8"};
 const rDib=d=>d._R||rPunto(d);const rPunto=d=>d.centro?11:Math.min(9,3.2+Math.sqrt(GRADO[d.id]||1)*1.6)*(d.frag?.75:1);
 function hashGiro(id){let h=0;for(const ch of id)h=(h*31+ch.charCodeAt(0))|0;return ((Math.abs(h)%9)-4)*.5;}
+/* títulos largos en dos o tres líneas, para que no se corten en el borde; el nombre completo queda en la ficha */
+function lineasTitulo(n){if(n.length<=24)return [n];const tope=Math.max(16,Math.min(28,Math.ceil(n.length/2)+3)),L=[""];
+  n.split(" ").forEach(p=>{const u=L[L.length-1];if(u&&(u+" "+p).length>tope)L.push(p);else L[L.length-1]=u?u+" "+p:p;});
+  return L.length>3?[L[0],L[1],L[2]+"…"]:L;}
 function formaFoto(sel,k=1){sel.each(function(d){const s=d3.select(this);s.selectAll("*").remove();const c=COLOR_T[d.t]||"#888";
   s.classed("centro",!!d.centro).classed("es-termino",d.t==="termino");
   if(d.t==="termino"){const fs=(d.centro?14:11.5)*k,w=Math.max(40,d.n.length*fs*.56+18*k),h=(d.centro?28:21)*k;
@@ -296,14 +300,14 @@ function formaFoto(sel,k=1){sel.each(function(d){const s=d3.select(this);s.selec
   const base=(d.frag?46:54+Math.min(30,(GRADO[d.id]||0)*3))*k,w=base,h=base*.82,b=0;
   const f=s.append("g").attr("class","foto");
   if(d.img&&IMG[d.img]){
-    f.append("rect").attr("class","marco sin-marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","transparent").attr("stroke","none");
+    f.append("rect").attr("class","marco sin-marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","transparent").attr("stroke",d.t==="proyecto"?c:"none").attr("stroke-width",d.t==="proyecto"?4:0);
     f.append("image").attr("href",mini(IMG[d.img])).attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("preserveAspectRatio","xMidYMid slice");
   }else{
     f.append("rect").attr("class","marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","#edeff2").attr("stroke",d.t==="proyecto"?c:"none").attr("stroke-width",d.t==="proyecto"?1.2:0);
     const t=d.n.length>22?d.n.slice(0,20)+"…":d.n;f.append("text").attr("class","phtxt").attr("y",3).attr("text-anchor","middle").style("font-size",(10*k)+"px").style("fill","#5f5c57").text(t);
     if(d.pend)f.append("text").attr("class","phtxt").attr("y",3+10*k).attr("text-anchor","middle").style("font-size",(8*k)+"px").style("fill","#5f5c57").text("pendiente de permiso");
   }
-  s.append("text").attr("class","cap").attr("y",h/2+13*k).attr("text-anchor","middle").text(d.n);
+  const cap=s.append("text").attr("class","cap").attr("y",h/2+13*k).attr("text-anchor","middle"),LT=lineasTitulo(d.n);LT.forEach((t,i)=>cap.append("tspan").attr("x",0).attr("dy",i?"1.15em":0).text(t));d._lt=LT;
   d._w=w/2;d._h=h/2;});}
 function lineaFoto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y;
   const cut=(n,sg)=>{const hw=(n._w||14)+3,hh=(n._h||14)+3;const t=Math.min(Math.abs(dx)>1e-6?hw/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hh/Math.abs(dy):1e9);return [n.x+sg*dx*t,n.y+sg*dy*t];};
@@ -321,9 +325,10 @@ function lineaPunto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y,d=Math.
   return `M${a.x+dx/d*ra},${a.y+dy/d*ra}L${b.x-dx/d*rb},${b.y-dy/d*rb}`;}
 /* ---------- modo mapa ---------- */
 let mapa=MAPAS[0], abiertos=new Set(), soloLit=false, sel=null, modo="mapa";
+let porAcomodar=null;
 const svg=d3.select("#grafo"), W=()=>svg.node().clientWidth||800, H=()=>svg.node().clientHeight||600;
 marcadores(svg,"");
-const g=svg.append("g"); let encuadre=d3.zoomIdentity,animTok=0;const MOV=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches;const zoom=d3.zoom().scaleExtent([.12,4]).clickDistance(8).on("zoom",e=>g.attr("transform",e.transform)); svg.call(zoom);
+const g=svg.append("g"); let encuadre=d3.zoomIdentity,animTok=0;const MOV=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches;const zoom=d3.zoom().scaleExtent([.12,4]).clickDistance(8).on("zoom",e=>{if(e.sourceEvent)porAcomodar=null;g.attr("transform",e.transform);}); svg.call(zoom);
 svg.append("defs").html('<clipPath id="clip-redondo" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>');const gS=g.append("g");{const rnd=d3.randomLcg(7);for(let i=0;i<140;i++)gS.append("circle").attr("class","estrella").attr("cx",rnd()*1400-200).attr("cy",rnd()*900-150).attr("r",rnd()*1.1+.2).attr("opacity",rnd()*.35+.08);}
 const gL=g.append("g"), gN=g.append("g");
 const sim=d3.forceSimulation().force("charge",d3.forceManyBody().strength(-520)).force("link",d3.forceLink().id(d=>d.id).distance(l=>l.contiene?60:130).strength(.5)).force("col",d3.forceCollide(d=>Math.hypot(d._w||14,d._h||14)*.85+8)).force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));
@@ -350,7 +355,7 @@ function dibujar(){
       .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;d.x=e.x;d.y=e.y;tick();})
       .on("end",(e)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(0);}));
   if(mapa.radial){sim.stop();sim.on("tick",null);layoutRadial(nodes,links);return;}
-  sim.nodes(nodes).on("tick",tick); sim.force("link").links(links); sim.alpha(nuevoMapa?.85:.35).restart(); nuevoMapa=false; resaltar();
+  sim.nodes(nodes).on("tick",tick).on("end",()=>acomodar()); sim.force("link").links(links); sim.alpha(nuevoMapa?.85:.35).restart(); nuevoMapa=false; resaltar();
 }
 /* lámina grande: los conceptos en un óvalo alrededor del centro y sus piezas en anillos alrededor de cada concepto */
 function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries(nodes.map(n=>[n.id,n]));
@@ -393,6 +398,20 @@ function acercar(id){if(!mapa||!mapa.radial||!nodeSel)return;const n=nodeSel.dat
   const tr=MOV()?svg.transition().duration(650).ease(d3.easeCubicInOut):svg;
   if(n.centro){tr.call(zoom.transform,encuadre);return;}if(!n._r)return;
   const k=Math.max(.2,Math.min(1.6,Math.min(W(),H())/(2*n._r+200)));tr.call(zoom.transform,d3.zoomIdentity.translate(W()/2-k*n.x,H()/2-k*n.y).scale(k));}
+/* la pieza elegida se ve entera: el mapa se desliza lo justo, sin cambiar el acercamiento. Si alguien mueve el mapa a mano, se respeta (2026-12-10) */
+function acomodar(){const id=porAcomodar;if(!id||id!==sel||modo!=="mapa"||!nodeSel)return;const n=nodeSel.data().find(d=>d.id===id);if(!n||n.centro||n._r)return;
+  const T=d3.zoomTransform(svg.node()),k=T.k,foto=n.t!=="termino",f=foto?1.9:1,lt=n._lt||[],m=10;
+  const hw=Math.max(n._w*f,...lt.map(t=>t.length*3.2))*k+m,ar=n._h*f*k+m,ab=(foto?Math.max(n._h*f,n._h+66+(lt.length-1)*14):n._h)*k+m;
+  let izq=0,der=W(),sup=(document.querySelector("#modo-mapa .ctrl")?.offsetTop||0)+(document.querySelector("#modo-mapa .ctrl")?.offsetHeight||40),inf=H();
+  const c=document.getElementById("cons");
+  if(c.classList.contains("hoja-movil")&&!c.classList.contains("hoja-plegada")){/* en celular, la hoja de la ficha tapa la parte de abajo */
+    const r=svg.node().getBoundingClientRect(),hoja=innerHeight-57-document.getElementById("ficha").offsetHeight-r.top,cab=(document.querySelector("header")?.getBoundingClientRect().bottom||0)-r.top,pide=ar+ab;let s2=Math.max(sup,cab),i2=Math.min(inf,hoja);
+    const falta=pide-(i2-s2);
+    if(falta>0&&hoja-cab>=pide){const d=Math.ceil(hoja<inf?falta:-falta);scrollBy({top:d,behavior:MOV()?"smooth":"auto"});s2=Math.max(sup,cab+d);i2=Math.min(inf,hoja+d);}
+    if(i2-s2>=pide-1){sup=s2;inf=i2;}}
+  const x=T.applyX(n.x),y=T.applyY(n.y),ajuste=(p,a,b,lo,hi)=>a+b>hi-lo?(lo+hi+a-b)/2-p:Math.max(lo+a,Math.min(hi-b,p))-p;
+  const dx=ajuste(x,hw,hw,izq,der),dy=ajuste(y,ar,ab,sup,inf);if(Math.hypot(dx,dy)<1)return;
+  (MOV()?svg.transition().duration(450).ease(d3.easeCubicOut):svg).call(zoom.transform,d3.zoomIdentity.translate(T.x+dx,T.y+dy).scale(k));}
 function tick(){const w=W();if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(100,Math.min(H()-78,d.y));});
   linkSel.attr("d",lineaFoto);
   nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);}
@@ -409,7 +428,7 @@ function cerrarFicha(){document.getElementById("cons").classList.remove("con-fic
 document.getElementById("b-cerrar-ficha").addEventListener("click",cerrarFicha);
 document.getElementById("ficha").addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.style.display="none";},true);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("cons").classList.contains("con-ficha"))cerrarFicha();});
-function elegir(id){sel=id;abrirFicha();
+function elegir(id){sel=id;porAcomodar=id;setTimeout(acomodar,550);abrirFicha();
   if(modo==="mapa"){acercar(id);const D=datosMapa(mapa);if(D.tieneFrag.has(id)&&!abiertos.has(id)){abiertos.add(id);dibujar();}else resaltar();}
   else marcarPila();
   ficha(P[id]);}
@@ -642,7 +661,7 @@ function construirBandas(){
   gn.each(function(d){const g=d3.select(this),p=P[d.id];
     g.append("circle").attr("class","b-halo").attr("r",26);
     if(p.t==="termino"){g.append("rect").attr("class","b-term").attr("x",-7).attr("y",-7).attr("width",14).attr("height",14).attr("rx",7);}
-    else if(p.img){g.append("rect").attr("class","b-marco").attr("x",-15).attr("y",-11).attr("width",30).attr("height",22);g.append("image").attr("href",mini(IMG[p.img])).attr("x",-14).attr("y",-10).attr("width",28).attr("height",20).attr("preserveAspectRatio","xMidYMid slice");}
+    else if(p.img){g.append("rect").attr("class","b-marco"+(p.t==="proyecto"?" proy":"")).attr("x",-15).attr("y",-11).attr("width",30).attr("height",22);g.append("image").attr("href",mini(IMG[p.img])).attr("x",-14).attr("y",-10).attr("width",28).attr("height",20).attr("preserveAspectRatio","xMidYMid slice");}
     else{g.append("rect").attr("class","b-marco vacio"+(p.t==="proyecto"?" proy":"")).attr("x",-15).attr("y",-11).attr("width",30).attr("height",22);}
     g.append("text").attr("class","b-et").attr("y",24).attr("text-anchor","middle").text(p.n.length>30?p.n.slice(0,29)+"…":p.n);});
   gn.on("click",(e,d)=>elegir(d.id)).on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(d.id);}})

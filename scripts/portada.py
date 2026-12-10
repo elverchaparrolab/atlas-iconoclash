@@ -8,10 +8,11 @@ from pathlib import Path
 from PIL import Image
 R = Path(__file__).resolve().parent.parent
 MIN = R / "assets/img/portada"
-GRUPOS = [("panofsky", "Iconografía e iconología"), ("koerner", "Joseph Leo Koerner"), ("gamboni", "Dario Gamboni"), ("lowe", "Adam Lowe")]
+GRUPOS = [("yacente", "Cuerpo yacente"), ("rostro", "Rostro que aparece"), ("mezclado", "Cuerpo mezclado"), ("vacio", "Vacío"), ("rota", "Imagen rota")]
 e = lambda s: html.escape(s, quote=True)
 piezas = json.loads((R / "scripts/portada.json").read_text("utf-8"))
 MIN.mkdir(exist_ok=True)
+for x in MIN.glob("*.webp"): x.unlink()  # se regeneran todas
 for p in piezas:
     im = Image.open(R / p["img"]).convert("RGB")
     p["r"] = im.width / im.height
@@ -24,9 +25,9 @@ def ubicar(W, H, centros, lados, vetos, margen, semilla, lista, ajenas={}):
     mejor = None
     for s in range(semilla, semilla + 160):
         rnd, cajas, costo = random.Random(s), {}, 0
-        talla = {p["id"]: rnd.choice(lados) for p in lista}
+        talla = {p["id"]: rnd.choice(lados) * (1.3 if p["hoy"] else 1) for p in lista}  # siglos XX y XXI, un poco más grandes
         largo = lambda p: talla[p["id"]] * math.sqrt(max(p["r"], 1 / p["r"]))
-        turno = ["panofsky", "gamboni", "lowe", "koerner"]  # el grupo del centro se acomoda al final
+        turno = ["yacente", "mezclado", "rostro", "vacio", "rota"]
         for p in sorted(lista, key=lambda p: (turno.index(p["hilo"]), -largo(p))):
             area = talla[p["id"]] ** 2
             w, h = math.sqrt(area * p["r"]), math.sqrt(area / p["r"])
@@ -60,19 +61,13 @@ def svg(clase, W, H, cajas):
     t = "".join(f'<path data-hilo="{g}" pathLength="1" d="M{a[1]:.0f} {a[2]:.0f}L{b[1]:.0f} {b[2]:.0f}"/>' for g, a, b in hilos(cajas))
     return f'<svg class="cf-hilos {clase}" viewBox="0 0 {W} {H}" preserveAspectRatio="none" aria-hidden="true">{t}</svg>'
 
-AW, AH = 1440, 880
-ancho = ubicar(AW, AH, {"panofsky": (300, 740, 230, 75), "koerner": (790, 620, 170, 130), "gamboni": (1190, 590, 130, 130), "lowe": (1130, 160, 170, 80)},
-               [68, 80, 92, 120], [(0, 0, 800, 600)], 14, 1, piezas,
-               {"koerner": [(0, 600, 600, 280)]})  # cada grupo en su zona
-MW, MH = 390, 640
-cupo = {"panofsky": 5, "koerner": 7, "gamboni": 5, "lowe": 4}
-pocas = []
-for p in piezas:
-    if cupo[p["hilo"]]:
-        cupo[p["hilo"]] -= 1
-        pocas.append(p)
-movil = ubicar(MW, MH, {"lowe": (285, 90, 60, 45), "koerner": (110, 215, 65, 100), "gamboni": (285, 350, 60, 85), "panofsky": (150, 530, 90, 60)},
-               [58, 64, 72, 84], [], 10, 1, pocas)
+AW, AH = 1440, 920
+ancho = ubicar(AW, AH, {"mezclado": (1110, 190, 190, 110), "rostro": (1310, 520, 80, 90), "vacio": (960, 530, 110, 80), "yacente": (300, 770, 190, 75), "rota": (980, 800, 220, 65)},
+               [72, 84, 96, 108], [(0, 0, 800, 600)], 14, 1, piezas,
+               {"vacio": [(0, 600, 620, 320)], "rota": [(0, 600, 620, 320)], "yacente": [(640, 0, 800, 920)]})  # cada grupo en su zona
+MW, MH = 390, 720
+movil = ubicar(MW, MH, {"mezclado": (195, 110, 90, 65), "rostro": (300, 300, 45, 60), "vacio": (95, 330, 50, 70), "yacente": (110, 520, 60, 60), "rota": (260, 590, 70, 60)},
+               [56, 62, 70], [], 10, 1, [p for p in piezas if p["movil"]])
 
 def boton(p):
     c = lambda b, W, H, s: f"--x{s}:{b[0]/W*100:.2f}%;--y{s}:{b[1]/H*100:.2f}%;--w{s}:{b[2]/W*100:.2f}%;--h{s}:{b[3]/H*100:.2f}%"
@@ -82,14 +77,14 @@ def boton(p):
             f'<img src="{p["min"]}" width="{p["wh"][0]}" height="{p["wh"][1]}" loading="lazy" decoding="async" alt="{e(p["alt"])}"></button>')
 
 orden = {g: i for i, (g, _) in enumerate(GRUPOS)}
-piezas.sort(key=lambda p: (orden[p["hilo"]], p["id"]))
+piezas.sort(key=lambda p: orden[p["hilo"]])  # dentro del hilo se respeta el orden del JSON: de lo antiguo a lo reciente
 filtros = "".join(f'<button type="button" class="cf-filtro" data-hilo="{g}" aria-pressed="false">{e(n)} <span>{sum(p["hilo"] == g for p in piezas)}</span></button>' for g, n in GRUPOS)
 bloque = f"""<!-- portada:inicio (generado por scripts/portada.py) -->
       <div class="cf-mesa" role="group" aria-label="Constelación de imágenes del atlas">
         {svg("cf-ancho", AW, AH, ancho)}{svg("cf-movil", MW, MH, movil)}
 {chr(10).join(map(boton, piezas))}
       </div>
-      <div class="cf-lectura"><p class="cf-leyenda" id="cf-leyenda"><b>Cada hilo es una selección</b>Une las obras que un curador reunió o que comparten un método de lectura.</p><div class="cf-filtros" role="group" aria-label="Seguir un hilo">{filtros}</div></div>
+      <div class="cf-lectura"><p class="cf-leyenda" id="cf-leyenda"><b>Cada hilo cruza épocas</b>Une imágenes de siglos distintos por un problema común. Es un montaje de tiempos, en el sentido de Didi-Huberman, y una lectura provisional.</p><div class="cf-filtros" role="group" aria-label="Seguir un hilo">{filtros}</div></div>
       <!-- portada:fin -->"""
 f = R / "index.html"
 t, n = re.subn(r"<!-- portada:inicio.*?portada:fin -->", lambda _: bloque, f.read_text("utf-8"), flags=re.S)

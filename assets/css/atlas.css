@@ -1077,7 +1077,7 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .cf-acciones a{display:inline-flex;align-items:center;min-height:48px;text-underline-offset:4px}
 .cf-acciones .cf-boton{padding:0 24px;background:var(--texto);color:var(--tela);text-decoration:none;font-weight:500}
 .cf-acciones .cf-boton:hover{background:var(--bermellon)}
-.cf-mesa{position:relative;aspect-ratio:1440/880}
+.cf-mesa{position:relative;aspect-ratio:1440/920}
 .cf-hilos{position:absolute;inset:0;width:100%;height:100%}.cf-movil{display:none}
 .cf-hilos path{fill:none;stroke:var(--tenue);stroke-width:1.2;opacity:.75;transition:opacity .4s,stroke .4s}
 .cf button{font-family:var(--cuerpo);letter-spacing:0;text-transform:none;background:none;border:0;padding:0;color:inherit}
@@ -1116,7 +1116,7 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 @media (max-width:1199px){
   .cf-texto{position:static;width:auto;padding:32px var(--cf-lado) 24px}
   .cf h1{font-size:clamp(44.5px,14.2vw,116.5px);line-height:.95}
-  .cf-mesa{aspect-ratio:390/640;max-width:720px;margin:auto}
+  .cf-mesa{aspect-ratio:390/720;max-width:720px;margin:auto}
   .cf-ancho,.cf .cf-solo-ancho,.cf-filtro span{display:none}.cf-movil{display:block}
   .cf .cf-pieza{left:var(--xm);top:var(--ym);width:var(--wm);height:var(--hm)}
   .cf-lectura{grid-template-columns:1fr}
@@ -1173,3 +1173,17 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
   html{scroll-padding-bottom:72px}
   .cons.hoja-movil:not(.modo-pila):not(.ampliado) .hoja-cerrar{display:grid;place-items:center;position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;padding:0;border:0;background:var(--hoja);font-size:26px;line-height:1;color:var(--texto)}
 }
+
+/* ---------- Leyenda del mapa: franja debajo del gráfico, no encima (2026-12-10) ---------- */
+#lienzo:not(.en-pila) .ley{position:static!important;display:flex!important;flex-wrap:wrap;gap:6px 22px;max-width:none;margin:0!important;padding:14px 0 4px!important;background:none!important;font-family:var(--cuerpo);font-size:13px!important;line-height:1.5}
+#lienzo:not(.en-pila) .ley .ley-nota{flex-basis:100%}
+.cons.ampliado #lienzo:not(.en-pila) svg.plano{height:calc(100vh - 170px);height:calc(100dvh - 170px)}
+
+/* ---------- El mapa se desborda hacia el margen izquierdo, sin invadir la ficha, los controles ni la leyenda (2026-12-10) ---------- */
+@media (min-width:901px){
+  #lienzo.lienzo:not(.en-pila){overflow:visible!important}
+  #lienzo:not(.en-pila) #modo-mapa{clip-path:inset(0 -12px 0 -100vw)}
+  #lienzo:not(.en-pila) #grafo{overflow:visible}
+}
+/* en celular la ficha llega a media pantalla, para que la pieza elegida quede visible encima */
+@media (max-width:900px){.cons.hoja-movil:not(.modo-pila):not(.ampliado) #ficha{max-height:50vh!important;max-height:50dvh!important}}

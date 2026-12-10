@@ -57,7 +57,7 @@ y abrir `http://localhost:8000/`. La página `404.html` usa rutas absolutas (`/f
 
 ## Cambiar la constelación de la portada
 
-Las piezas y su hilo están en `scripts/portada.json`. Después de editarlo, `python3 scripts/portada.py` (requiere Pillow) crea las miniaturas de `assets/img/portada/` y reescribe el bloque de `index.html` entre las marcas `portada:inicio` y `portada:fin`. Cada hilo debe corresponder a una relación documentada.
+Las piezas y su hilo están en `scripts/portada.json`. Después de editarlo, `python3 scripts/portada.py` (requiere Pillow) crea las miniaturas de `assets/img/portada/` y reescribe el bloque de `index.html` entre las marcas `portada:inicio` y `portada:fin`. Cada hilo une imágenes de épocas distintas por un problema común (montaje de tiempos, Didi-Huberman): debe incluir piezas antiguas y de los siglos XX o XXI, de la más antigua a la más reciente. Son lecturas provisionales y así se presentan en la página. `hoy` agranda la pieza y `movil` la muestra también en celular.
 
 ## Añadir imágenes
 
