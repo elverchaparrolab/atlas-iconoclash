@@ -1202,3 +1202,12 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
   [data-vista="constelacion"] .cons.ampliado #modo-mapa .ctrl button{flex:0 0 auto;white-space:nowrap}
   #modo-mapa .ctrl #b-reset{order:-1}
 }
+
+/* ---------- Fluidez del mapa: sin sombras en montajes grandes ni mientras se mueve (2026-12-10) ---------- */
+#grafo.denso .foto,#grafo.denso .foto image,#grafo.moviendo .foto,#grafo.moviendo .foto image{filter:none}
+#grafo.moviendo .nodo{pointer-events:none}
+#grafo.denso .nodo:not(.etq):not(.sel):not(:hover):not(:focus) .cap{display:none}
+#grafo.denso.moviendo .nodo,#grafo.denso.moviendo .enl,#grafo.denso.moviendo .cap{transition:none}
+#grafo text{text-rendering:geometricPrecision}/* evita recalcular la letra en cada paso del acercamiento */
+/* los controles no pasan por debajo de “Pantalla completa” */
+@media (min-width:1025px){[data-vista="constelacion"] .cons:not(.ampliado) #modo-mapa .ctrl{max-width:calc(100% - 205px);row-gap:0}}

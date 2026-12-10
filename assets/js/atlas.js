@@ -1,6 +1,17 @@
-const IMG={orbis_inv:"assets/img/orbis_01_invitatio.jpg",orbis_sen:"assets/img/orbis_42_sensus.jpg",orbis_ani:"assets/img/orbis_43_anima.jpg",orbis_spe:"assets/img/orbis_79_specularia.jpg",orbis_lib:"assets/img/orbis_96_liber.jpg",orbis_lun:"assets/img/orbis_105_phases_lunae.jpg",c_bamiyan:"assets/img/c_bamiyan.jpg",c_malevich:"assets/img/c_malevich.jpg",c_abraham:"assets/img/c_abraham.jpg",c_sudario:"assets/img/c_sudario.jpg",nepomuceno:"assets/img/nepomuceno.jpg",nepolengua:"assets/img/nepolengua.jpg"};
+const IMG={co_trinidad:"assets/img/colombia/vasquez-trinidad-detalle.jpg",co_monja:"assets/img/colombia/lirio-de-bogota.jpg",co_santander:"assets/img/colombia/garcia-hevia-santander.jpg",orbis_inv:"assets/img/orbis_01_invitatio.jpg",orbis_sen:"assets/img/orbis_42_sensus.jpg",orbis_ani:"assets/img/orbis_43_anima.jpg",orbis_spe:"assets/img/orbis_79_specularia.jpg",orbis_lib:"assets/img/orbis_96_liber.jpg",orbis_lun:"assets/img/orbis_105_phases_lunae.jpg",c_bamiyan:"assets/img/c_bamiyan.jpg",c_malevich:"assets/img/c_malevich.jpg",c_abraham:"assets/img/c_abraham.jpg",c_sudario:"assets/img/c_sudario.jpg",nepomuceno:"assets/img/nepomuceno.jpg",nepolengua:"assets/img/nepolengua.jpg"};
 const IMG_G={};if(typeof ORBIS!=="undefined"){for(const k in ORBIS.img){IMG[k]="assets/img/orbis/min/"+ORBIS.img[k].split("/").pop();/* miniaturas servidas desde el sitio (2026-12-08); la grande sigue en Hugging Face */IMG_G[k]=HF_BANCO+ORBIS.grande[k];}}
 const P={
+ /* cuerpo ominoso en el arte colombiano, de la Colonia a 2026 (2026-12-10) */
+ co_trinidad:{"t": "obra", "n": "Símbolo de la Trinidad", "autor": "Gregorio Vásquez de Arce y Ceballos", "fecha": "siglo XVII", "gesto": "C", "gestoNota": "Se atacó una forma de la imagen por considerarla monstruosa, y el repinte la conservó debajo.", "fuente": "Óleo sobre tela. Museo Colonial, Bogotá. Historia del repinte: Reinoso Fonseca, capítulo “Símbolo de la Trinidad”, Universidad Internacional de Andalucía", "nota": "Un cuerpo con tres rostros. La Iglesia condenó esa forma y, a finales del siglo XVIII, los rostros laterales se cubrieron con pelo. Reaparecieron en la restauración de 1988.", "img": "co_trinidad", "cred": "Detalle. Gregorio Vásquez de Arce y Ceballos, Símbolo de la Trinidad, siglo XVII. Museo Colonial, Bogotá, vía Google Arts & Culture y Wikimedia Commons, dominio público", "alt": "Detalle de un busto con un rostro barbado de frente y otros dos rostros de perfil fundidos con él, sobre fondo dorado con un triángulo."},
+ co_monja:{"t": "obra", "n": "El lirio de Bogotá", "autor": "Anónimo neogranadino", "fecha": "ca. 1730", "fuente": "Sor María Gertrudis Teresa de Santa Inés. Óleo sobre lienzo. Colección de Arte del Banco de la República, Bogotá (Guerrero et al., Nova et Vetera, 2020)", "nota": "Retrato de una monja muerta, coronada de flores para su velorio. La muerte se pinta como sueño y como boda.", "img": "co_monja", "cred": "Anónimo, Sor María Gertrudis Teresa de Santa Inés, “El lirio de Bogotá”, ca. 1730. Colección de Arte del Banco de la República, vía Universidad del Rosario. Obra en dominio público", "alt": "Monja muerta, acostada y con los ojos cerrados, con una corona alta de flores y más flores sobre el hábito; arriba, una cartela ovalada con texto."},
+ co_santander:{"t": "obra", "n": "Muerte del general Santander", "autor": "Luis García Hevia", "fecha": "1841", "fuente": "Óleo sobre tela, 163,5 × 205 cm. Museo Nacional de Colombia, Bogotá, reg. 553", "nota": "El cuerpo del héroe, pálido y rodeado de testigos. La república hereda la escena del santo en su lecho de muerte.", "img": "co_santander", "cred": "Luis García Hevia, Muerte del general Santander, 1841. Museo Nacional de Colombia, vía Wikimedia Commons, dominio público", "alt": "Un hombre pálido agoniza en una cama de sábanas blancas, rodeado de hombres de traje oscuro y de un religioso que lo asiste."},
+ co_arango:{"t": "obra", "n": "El tren de la muerte", "autor": "Débora Arango", "fecha": "ca. 1948", "fuente": "Acuarela sobre papel, 77 × 56 cm. Museo de Arte Moderno de Medellín, inv. 84", "nota": "Vagones cargados de cuerpos después del 9 de abril. Según el museo, la artista vio en Puerto Berrío cómo se llevaban a los presos amontonados en un tren."},
+ co_obregon:{"t": "obra", "n": "Violencia", "autor": "Alejandro Obregón", "fecha": "1962", "fuente": "Óleo sobre tela, 155,5 × 187,5 cm. Colección de Arte del Banco de la República, Bogotá", "nota": "Una mujer embarazada y asesinada se confunde con la línea de las montañas. El paisaje es un cadáver."},
+ co_caballero:{"t": "obra", "n": "Sin título", "autor": "Luis Caballero", "fecha": "1987", "fuente": "Litografía, 12,5 × 19,5 pulgadas. Colección del Banco Interamericano de Desarrollo, Washington", "nota": "Dos cuerpos enredados. No se sabe si es abrazo o agonía, ni si el que yace está vencido o agotado."},
+ co_echavarria:{"t": "obra", "n": "Corte de florero", "autor": "Juan Manuel Echavarría", "fecha": "1997", "fuente": "Serie de 32 fotografías. En la imagen, Anthurium Mutilatum, 50 × 40 cm, colección del artista (post, MoMA, 2019)", "nota": "Parecen láminas de botánica y son huesos humanos. El título nombra una mutilación practicada en la Violencia."},
+ co_diettes:{"t": "obra", "n": "Sudarios", "autor": "Erika Diettes", "fecha": "2011", "fuente": "Serie de 20 fotografías impresas sobre seda, 2,28 × 1,34 m cada una", "nota": "Mujeres de Antioquia retratadas mientras narran el asesinato de sus seres queridos, que tuvieron que presenciar. La artista ha colgado las sedas en iglesias."},
+ co_leguizamo:{"t": "obra", "n": "Inquieta", "autor": "María Leguízamo", "fecha": "2026", "fuente": "Cápsulas de vidrio soplado con mezcla de sangres donadas. Exposición Cicatriz, curaduría de Juliana Steiner Fraser, Cámara de Comercio de Bogotá, sede Chapinero, 3 de julio a 22 de agosto de 2026", "nota": "Sangre donada por varias personas, mezclada hasta que ya no se sabe de quién es. La artista la piensa como una reliquia colectiva."},
+ co_tapadas:{"t": "proyecto", "n": "Tapadas", "autor": "Leonel Castañeda Galeano", "fecha": "2026", "fuente": "Exposición en Espacio El Dorado, Bogotá, presentada por Sala Secuencia, 2026 (Bonart, 26 de septiembre de 2026). Incluye obras de años anteriores", "nota": "Figuras cubiertas que apenas dejan ver un ojo. Parte de las tapadas limeñas del virreinato: quien se oculta también mira."},
  cuerpo:{t:"termino",n:"Cuerpo",ref:"Centro del mapa 1",nota:"El cuerpo como lugar donde se cruzan el saber, el miedo y la imagen."},
  ominoso:{t:"termino",n:"Ominoso",ref:"Sigmund Freud, Das Unheimliche, 1919",nota:"Lo familiar que se vuelve extraño. Es la traducción de Unheimliche en la edición de Amorrortu (José L. Etcheverry); otras traducciones dicen “lo siniestro”."},
  monstruoso:{t:"termino",n:"Monstruoso",ref:"Umberto Eco, Historia de la fealdad, 2007",nota:"El cuerpo fuera de la norma: prodigio, advertencia, espectáculo."},
@@ -110,9 +121,28 @@ P.prudencia={t:"obra",n:"Alegoría de la Prudencia",autor:"Tiziano y taller",fec
 Object.keys(P).forEach(k=>P[k].id=k);
 const E=(arr)=>arr.map(([s,t,d,tipo,lit,nota])=>({source:s,target:t,dir:d,tipo,lit:!!lit,nota:nota||""}));
 const MAPAS=[
- {id:"m1",nombre:"Cuerpo / ominoso",centro:"cuerpo",desc:"",
-  nodos:["cuerpo","ominoso","monstruoso","abyecto","grotesco","pathos","kelley","bellmer","bellmer-art","sherman","mueck","salcedo","munoz","munoz-rostro","abjectart","kiki","margolles","piccinini","bourgeois","atlasdh","iconoclash","abyecta","manos"],
-  enlaces:E([["cuerpo","ominoso","bi","tensión"],["cuerpo","monstruoso","bi","tensión"],["cuerpo","abyecto","bi","tensión"],["cuerpo","grotesco","bi","tensión"],["pathos","cuerpo","uni","forma"],
+ {id:"m1",nombre:"Cuerpo / ominoso",centro:"cuerpo",colombia:true,desc:"El cuerpo ominoso en el arte colombiano, de la Colonia a 2026. Si quitas “Solo arte colombiano”, aparecen las obras de otros lugares con las que dialoga.",
+  nodos:["co_trinidad","co_monja","co_santander","co_arango","co_obregon","co_caballero","co_echavarria","co_diettes","co_leguizamo","co_tapadas","cuerpo","ominoso","monstruoso","abyecto","grotesco","pathos","kelley","bellmer","bellmer-art","sherman","mueck","salcedo","munoz","munoz-rostro","abjectart","kiki","margolles","piccinini","bourgeois","atlasdh","iconoclash","abyecta","manos"],
+  enlaces:E([["co_trinidad", "monstruoso", "uni", "censura", 1, "La Iglesia llamó monstruosa a la Trinidad de tres rostros. ¿El monstruo está en la imagen o en quien la prohíbe?"],
+   ["co_trinidad", "iconoclash", "bi", "repinte", 1, "Cubrir los rostros los borró y también los conservó."],
+   ["co_trinidad", "co_tapadas", "bi", "rima", "", "Rostros cubiertos: unos por censura, otros por decisión propia."],
+   ["co_monja", "ominoso", "uni", "ejemplo", "", "Parece dormida y está muerta."],
+   ["co_monja", "co_santander", "bi", "retorno", "", "Del lecho de la santa al lecho del héroe."],
+   ["co_monja", "co_leguizamo", "bi", "reliquia", "", "El cuerpo que se guarda para que siga actuando."],
+   ["co_santander", "co_obregon", "bi", "retorno", "", "El mismo cuerpo tendido: rodeado de testigos en 1841, solo en 1962."],
+   ["co_santander", "mueck", "bi", "rima", "", "El padre de la patria y el padre del artista, acostados y a la vista."],
+   ["co_arango", "grotesco", "uni", "ejemplo", "", "Cuerpos revueltos, sin dueño ni contorno."],
+   ["co_arango", "abyecto", "uni", "ejemplo"],
+   ["co_obregon", "ominoso", "uni", "ejemplo", "", "El paisaje conocido resulta ser un cadáver."],
+   ["co_echavarria", "co_obregon", "bi", "cita", "", "El ensayo publicado por el MoMA relaciona las flores de hueso con Violencia."],
+   ["co_echavarria", "ominoso", "uni", "ejemplo", "", "La lámina escolar de botánica, hecha con huesos."],
+   ["co_caballero", "pathos", "uni", "forma", "", "El gesto del descendimiento vuelve como abrazo."],
+   ["co_caballero", "abyecto", "uni", "duda", 1, "¿Deseo o violencia?"],
+   ["co_diettes", "pathos", "uni", "forma", "", "El rostro en el punto más alto del relato."],
+   ["co_diettes", "salcedo", "bi", "rima", "", "El duelo de quienes quedan."],
+   ["co_leguizamo", "abyecto", "uni", "duda", 1, "¿La sangre fuera del cuerpo es desecho o reliquia?"],
+   ["co_tapadas", "ominoso", "uni", "ejemplo", "", "Algo cubierto nos mira."],
+   ["cuerpo","ominoso","bi","tensión"],["cuerpo","monstruoso","bi","tensión"],["cuerpo","abyecto","bi","tensión"],["cuerpo","grotesco","bi","tensión"],["pathos","cuerpo","uni","forma"],
    ["kelley","ominoso","uni","nombra","","La exposición toma su título y su método del ensayo de Freud."],["bellmer","ominoso","uni","ejemplo"],["bellmer","sherman","uni","retorno","","Muñecos y prótesis: el cuerpo armado por piezas."],
    ["mueck","ominoso","uni","ejemplo","","Lo exacto a escala equivocada."],["sherman","abyecto","uni","duda",1,"¿Ominoso o abyecto?"],["sherman","grotesco","uni","ejemplo"],
    ["abjectart","abyecto","uni","nombra"],["kiki","abyecto","uni","ejemplo"],["margolles","abyecto","uni","duda",1,"¿El cuerpo ausente es abyección o duelo?"],
@@ -196,6 +226,9 @@ if(typeof ICZ!=="undefined"){const m3=MAPAS.find(m=>m.id==="m3");if(m3){m3.nombr
   const fuera=new Set(ICZ.fuera||[]);m3.nodos=[...new Set([ICZ.centro,...ICZ.hubs,...m3.nodos.filter(id=>!fuera.has(id)),...Object.keys(ICZ.p)])];
   m3.enlaces=[...m3.enlaces.filter(l=>!fuera.has(l.source)&&!fuera.has(l.target)),...E(ICZ.enlaces)];}}
 const CRUCES=[
+ {"de": ["e0", "co_monja"], "a": ["e2", "co_obregon"], "tipo": "yacente", "nota": "El cuerpo acostado de una mujer muerta: adornado en el convento, mutilado en el paisaje.", "texto": ["El lirio de Bogotá muestra a sor María Gertrudis Teresa de Santa Inés en su velorio. Lleva corona y flores, y parece dormir. El convento guardaba estos retratos como ejemplo para las monjas vivas.", "En Violencia, Obregón tiende a una mujer embarazada y asesinada hasta confundirla con las montañas. No hay flores ni cartela, y nadie la vela.", "Entre las dos hay más de doscientos años y una misma postura. La constelación pregunta qué le pasó a ese cuerpo cuando dejó de tener nombre. Es una lectura provisional."]},
+ {"de": ["e0", "nepomuceno"], "a": ["e4", "co_leguizamo"], "tipo": "reliquia", "nota": "Del órgano de un santo a la sangre de muchos.", "texto": ["La lengua de San Juan Nepomuceno se guardó como reliquia: una parte del cuerpo que, según la tradición, no se corrompió.", "María Leguízamo parte de las reliquias de sangre y cambia la pregunta: qué pasa si la sangre no es de un santo, sino de varias personas que la donan. Al mezclarse, ya no se sabe de quién es.", "La línea une dos maneras de confiar en la materia del cuerpo. En una hay un nombre y un milagro; en la otra, una reunión."]},
+ {"de": ["e1", "corbata"], "a": ["e3", "co_echavarria"], "tipo": "corte", "lit": 1, "nota": "Dos cortes con nombre de prenda y de adorno: la corbata y el florero.", "texto": ["El corte de corbata y el corte de florero son nombres de mutilaciones de la Violencia. Los dos usan una palabra doméstica para decir algo insoportable.", "Echavarría toma ese nombre al pie de la letra y arma flores con huesos. La belleza de la lámina atrae primero; el reconocimiento llega después.", "Es una falla porque queda una duda abierta: si la flor permite mirar lo que el documento vuelve imposible de ver, o si lo suaviza."]},
  {de:["e0","nepomuceno"],a:["e1","mn79"],tipo:"reliquia",nota:"El cuerpo sagrado conservado como prueba: la lengua del santo y la hostia que sangra.",texto:["La lengua de San Juan Nepomuceno se guardó como reliquia: según la tradición, apareció incorrupta al abrir su tumba, y eso se tomó como prueba de su santidad. En la escultura colonial esa lengua es el centro del culto.","En el Panel 79, el último del atlas, Warburg reúne la misa, el milagro de Bolsena y la hostia sangrante. Lo llama comer a Dios. Allí el cuerpo sagrado también se vuelve prueba visible.","La constelación une dos formas de creer en la materia: un órgano que no se corrompe y un pan que sangra. Las dos ponen el cuerpo como evidencia, y las dos alimentan la lectura de la lengua en La lengua cercenada."]},
  {de:["e1","mn47"],a:["e4","caudillo"],tipo:"cabeza",lit:1,nota:"La parte del cuerpo exhibida como trofeo: Judit con la cabeza de Holofernes y el caudillo con la lengua al cuello.",texto:["En el Panel 47 Warburg muestra a la ninfa como cazadora de cabezas: Judit y Salomé llevan la cabeza cortada como trofeo. Es el transporte de la cabeza, un gesto que viene de la ménade antigua.","Rosemberg Sandoval se pone una lengua al cuello en una morgue. El órgano cortado vuelve a exhibirse, ahora sobre el cuerpo del artista.","Es una falla porque la relación está en disputa. La forma se parece, pero la violencia de la que habla Sandoval es real y cercana. Habría que preguntar si leerla con Warburg la ilumina o la estetiza."]},
  {de:["e4","iconoclashT"],a:["e3","munoz"],tipo:"tensión",lit:1,nota:"El retrato aparece con el aliento y se borra enseguida. ¿El gesto del espectador crea la imagen o la destruye?",texto:["Latour llama iconoclash al momento en que no sabemos si un gesto sobre una imagen la destruye o la hace aparecer. Aliento cabe exactamente ahí. En los espejos de Muñoz no hay nada a la vista hasta que alguien se acerca y respira sobre ellos. Entonces surge un rostro, que pertenece a una persona muerta, y en pocos segundos el vaho se evapora y el rostro se va.","La pregunta es quién hace la imagen. El espectador la trae con su cuerpo, pero también es él quien la deja ir: su aliento revela y borra en el mismo acto. No hay martillo ni censura, y sin embargo la imagen se pierde cada vez.","Puesta junto a la iconoclasia histórica, la obra invierte el gesto. Allí se ataca la imagen para que no quede; aquí la imagen solo existe mientras se está perdiendo. En el atlas, esta línea sirve para pensar las imágenes de duelo como imágenes en tensión: no se sabe si se conservan o se consumen al mirarlas."]},
@@ -211,11 +244,11 @@ const CRUCES=[
 ];
 const ROM=["I","II","III","IV","V"];
 const ESTRATOS=[
- {id:"e0",nombre:"hasta siglo XVIII",nodos:["abraham","pieta","nepomuceno","lengua","orbis","mirada"]},
- {id:"e1",nombre:"1845-1959",nodos:["malevich","mn5","mn6","mn7","mn40","mn41","mn41a","mn42","mn46","mn47","mn57","mn77","mn78","mn79","ominoso","pathos","montaje","iconoclasia","bellmer","fx","warburgM","nachleben","silencio","corbata","lengua"]},
- {id:"e2",nombre:"1960-1989",nodos:["grotesco","richter","bourgeois","abyecto","atlasgroup","violencia","sintoma","lengua"]},
- {id:"e3",nombre:"1990-1999",nodos:["espectro","sudario","nonaora","factiche","archivo","sherman","kiki","salcedo","renno","kelley","abjectart","munoz","mueck","fx"]},
- {id:"e4",nombre:"2000-hoy",nodos:["vcontagions","bamiyan","cuerpo","ausencia","iconoclashT","iconoclash","cascada","margolles","piccinini","monstruoso","atlasdh","abyecta","manos","kelley","richter","lengua","caudillo","cerca","hannibal","espectaculo","uruena"]}];
+ {id:"e0",nombre:"hasta siglo XVIII",nodos:["co_trinidad","co_monja","abraham","pieta","nepomuceno","lengua","orbis","mirada"]},
+ {id:"e1",nombre:"1845-1959",nodos:["co_arango","malevich","mn5","mn6","mn7","mn40","mn41","mn41a","mn42","mn46","mn47","mn57","mn77","mn78","mn79","ominoso","pathos","montaje","iconoclasia","bellmer","fx","warburgM","nachleben","silencio","corbata","lengua"]},
+ {id:"e2",nombre:"1960-1989",nodos:["co_obregon","co_caballero","grotesco","richter","bourgeois","abyecto","atlasgroup","violencia","sintoma","lengua"]},
+ {id:"e3",nombre:"1990-1999",nodos:["co_echavarria","espectro","sudario","nonaora","factiche","archivo","sherman","kiki","salcedo","renno","kelley","abjectart","munoz","mueck","fx"]},
+ {id:"e4",nombre:"2000-hoy",nodos:["co_diettes","co_leguizamo","co_tapadas","vcontagions","bamiyan","cuerpo","ausencia","iconoclashT","iconoclash","cascada","margolles","piccinini","monstruoso","atlasdh","abyecta","manos","kelley","richter","lengua","caudillo","cerca","hannibal","espectaculo","uruena"]}];
 /* piezas de archivo propio: ocultas por ahora */
 const OCULTOS=new Set(Object.keys(P).filter(k=>P[k].propio));
 MAPAS.forEach(m=>{m.nodos=m.nodos.filter(id=>!OCULTOS.has(id));m.enlaces=m.enlaces.filter(l=>!OCULTOS.has(l.source)&&!OCULTOS.has(l.target));});
@@ -224,6 +257,13 @@ for(let i=CRUCES.length-1;i>=0;i--){if(OCULTOS.has(CRUCES[i].de[1])||OCULTOS.has
 /* obras con derechos reproducidas como cita académica: 480 px como máximo, con crédito y enlace a la fuente. Permisos por solicitar (2026-12-10).
    Para retirar una, basta borrar su línea y el archivo de assets/img/cita/. La lámina descargable las muestra con su crédito al pie. */
 const CITA={
+ "co_arango":{"der": "Débora Arango / Museo de Arte Moderno de Medellín", "cred": "Débora Arango, El tren de la muerte, ca. 1948, acuarela sobre papel. Colección Museo de Arte Moderno de Medellín, inv. 84. © Titulares de los derechos de Débora Arango", "ver": "https://www.elmamm.org/coleccion-mamm/obra/el-tren-de-la-muerte/", "museo": "el MAMM", "alt": "Acuarela de un tren bajo una columna de humo, con cuerpos amontonados en un vagón abierto y huellas de manos en la puerta.", "src": "assets/img/cita/arango-tren-muerte.jpg"},
+ "co_obregon":{"der": "Titulares de los derechos de Alejandro Obregón", "cred": "Alejandro Obregón, Violencia, 1962, óleo sobre tela. Colección de Arte del Banco de la República; imagen vía Google Arts & Culture (Museo de Arte Contemporáneo de Bogotá). © Titulares de los derechos de Alejandro Obregón", "ver": "https://artsandculture.google.com/asset/rQHWSUjDTqqDNA", "museo": "Google Arts & Culture", "alt": "Cuerpo de una mujer embarazada tendida boca arriba, en grises y negros, que forma el horizonte de un paisaje.", "src": "assets/img/cita/obregon-violencia.jpg"},
+ "co_caballero":{"der": "Titulares de los derechos de Luis Caballero", "cred": "Luis Caballero, Sin título, 1987, litografía. Colección del Banco Interamericano de Desarrollo, Washington, vía Google Arts & Culture. © Titulares de los derechos de Luis Caballero", "ver": "https://artsandculture.google.com/asset/gQG1IPAABT5w4Q", "museo": "Google Arts & Culture", "alt": "Litografía en tinta rojiza de dos cuerpos desnudos entrelazados: uno tendido y otro inclinado sobre él.", "src": "assets/img/cita/caballero-sin-titulo-1987.jpg"},
+ "co_echavarria":{"der": "Juan Manuel Echavarría", "cred": "Juan Manuel Echavarría, Anthurium Mutilatum, de la serie Corte de florero, 1997. Colección del artista, vía post, MoMA. © Juan Manuel Echavarría", "ver": "https://post.moma.org/?p=875", "museo": "post, del MoMA", "alt": "Huesos humanos dispuestos como un anturio sobre fondo blanco, a la manera de una lámina botánica.", "src": "assets/img/cita/echavarria-anthurium.jpg"},
+ "co_diettes":{"der": "Erika Diettes", "cred": "Erika Diettes, Sudarios, 2011, vista en el Museo Iglesia de Santa Clara, Bogotá. Imagen: sitio web de la artista. © Erika Diettes", "ver": "https://www.erikadiettes.com/sudarios", "museo": "el sitio de Erika Diettes", "alt": "Retratos en blanco y negro de mujeres, impresos en telas grandes que cuelgan en la nave dorada de una iglesia colonial.", "src": "assets/img/cita/diettes-sudarios.jpg"},
+ "co_leguizamo":{"der": "María Leguízamo", "cred": "María Leguízamo, Inquieta, 2026, vidrio soplado y sangres donadas. Imagen: sitio web de la artista. © María Leguízamo", "ver": "https://marialeguizamo.com/portfolio/inquieta-2/", "museo": "el sitio de María Leguízamo", "alt": "Tubo ondulado de vidrio lleno de sangre oscura, casi negra, apoyado sobre una superficie blanca.", "src": "assets/img/cita/leguizamo-inquieta.jpg"},
+ "co_tapadas":{"der": "Leonel Castañeda Galeano", "cred": "Leonel Castañeda Galeano, imagen de la exposición Tapadas, Espacio El Dorado, Bogotá, 2026. Publicada por Bonart; fotógrafo y fecha de la pieza sin identificar. © Leonel Castañeda Galeano", "ver": "https://www.bonart.cat/en/n/47396/leonel-castaneda-examines-the-power-of-a-hidden-gaze", "museo": "Bonart", "alt": "Grupo de figuras colgadas y cubiertas con telas grises; en cada una solo asoma un ojo, sobre un fondo oscuro.", "src": "assets/img/cita/castaneda-tapadas.jpg"},
  "kelley":{"der": "Mike Kelley", "cred": "Mike Kelley, Harem #1, de la colección “The Harems” que acompañó la exposición en 2004 (no es una vista de sala). Foto: Lisa Rastl. Cortesía de Mike Kelley, vía SHIFT. © Mike Kelley", "ver": "https://www.tate.org.uk/whats-on/tate-liverpool/mike-kelley-uncanny", "museo": "Tate Liverpool", "alt": "Harem #1 de Mike Kelley: cuatro muñecos de goma con forma de león, rana, perro y vaca, sobre fondo negro.", "src": "assets/img/cita/kelley-harem-1.jpg"},
  "bellmer":{"der": "Hans Bellmer / ADAGP, París", "cred": "Hans Bellmer, La poupée, 1935, copia en gelatina de plata. SFMOMA, n.º 2003.146, donación fraccionada y prometida de Carla Emil y Rich Silverstein. © Artists Rights Society (ARS), Nueva York / ADAGP, París", "ver": "https://www.sfmoma.org/artwork/2003.146/", "museo": "el SFMOMA", "alt": "Fotografía en blanco y negro de una muñeca articulada, sin cabeza, armada con piezas de cuerpo y apoyada contra una escalera.", "src": "assets/img/cita/bellmer-poupee.jpg"},
  "sherman":{"der": "Cindy Sherman", "cred": "Cindy Sherman, Untitled #264, 1992, copia cromogénica. The Broad, Los Ángeles. © Cindy Sherman", "ver": "https://www.thebroad.org/art/cindy-sherman/untitled-264", "museo": "The Broad", "alt": "Figura recostada sobre telas moradas, armada con una máscara y prótesis médicas de pechos y sexo.", "src": "assets/img/cita/sherman-untitled-264.jpg"},
@@ -307,7 +347,7 @@ function formaFoto(sel,k=1){sel.each(function(d){const s=d3.select(this);s.selec
     const t=d.n.length>22?d.n.slice(0,20)+"…":d.n;f.append("text").attr("class","phtxt").attr("y",3).attr("text-anchor","middle").style("font-size",(10*k)+"px").style("fill","#5f5c57").text(t);
     if(d.pend)f.append("text").attr("class","phtxt").attr("y",3+10*k).attr("text-anchor","middle").style("font-size",(8*k)+"px").style("fill","#5f5c57").text("pendiente de permiso");
   }
-  const cap=s.append("text").attr("class","cap").attr("y",h/2+13*k).attr("text-anchor","middle"),LT=lineasTitulo(d.n);LT.forEach((t,i)=>cap.append("tspan").attr("x",0).attr("dy",i?"1.15em":0).text(t));d._lt=LT;
+  const cap=s.append("text").attr("class","cap").attr("y",h/2+13*k).attr("text-anchor","middle"),LT=lineasTitulo(d.n);if(d.co&&soloCo&&!d.frag&&d.fecha)LT.push(d.fecha);/* en el recorrido colombiano la fecha va a la vista */LT.forEach((t,i)=>cap.append("tspan").attr("x",0).attr("dy",i?"1.15em":0).text(t));d._lt=LT;
   d._w=w/2;d._h=h/2;});}
 function lineaFoto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y;
   const cut=(n,sg)=>{const hw=(n._w||14)+3,hh=(n._h||14)+3;const t=Math.min(Math.abs(dx)>1e-6?hw/Math.abs(dx):1e9,Math.abs(dy)>1e-6?hh/Math.abs(dy):1e9);return [n.x+sg*dx*t,n.y+sg*dy*t];};
@@ -324,14 +364,24 @@ function formaPunto(sel){sel.each(function(d){const s=d3.select(this);s.selectAl
 function lineaPunto(l){const a=l.source,b=l.target,dx=b.x-a.x,dy=b.y-a.y,d=Math.hypot(dx,dy)||1,ra=rDib(a)+2,rb=rDib(b)+4;
   return `M${a.x+dx/d*ra},${a.y+dy/d*ra}L${b.x-dx/d*rb},${b.y-dy/d*rb}`;}
 /* ---------- modo mapa ---------- */
+["salcedo","munoz","munoz-rostro"].forEach(i=>{if(P[i])P[i].co=true;});Object.keys(P).forEach(i=>{if(i.startsWith("co_"))P[i].co=true;});
+let soloCo=false;const entraCo=id=>P[id].co||P[id].t==="termino";
+function ponerCo(on){soloCo=on;const b=document.getElementById("b-co");b.hidden=!mapa.colombia;b.setAttribute("aria-pressed",on);}
 let mapa=MAPAS[0], abiertos=new Set(), soloLit=false, sel=null, modo="mapa";
 let porAcomodar=null;
 const svg=d3.select("#grafo"), W=()=>svg.node().clientWidth||800, H=()=>svg.node().clientHeight||600;
 marcadores(svg,"");
-const g=svg.append("g"); let encuadre=d3.zoomIdentity,animTok=0;const MOV=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches;const zoom=d3.zoom().scaleExtent([.12,4]).clickDistance(8).on("zoom",e=>{if(e.sourceEvent)porAcomodar=null;g.attr("transform",e.transform);}); svg.call(zoom);
+const g=svg.append("g"); let encuadre=d3.zoomIdentity,animTok=0;const MOV=()=>!matchMedia("(prefers-reduced-motion: reduce)").matches;const zoom=d3.zoom().scaleExtent([.12,4]).clickDistance(8).on("zoom",e=>{if(e.sourceEvent)porAcomodar=null;moviendo();pintarZoom(e.transform,e.sourceEvent&&e.sourceEvent.type==="wheel");}); svg.call(zoom);
+/* fluidez (2026-12-10): mientras el mapa se mueve se apagan sombras y reacciones al cursor; la rueda se desliza en vez de saltar */
+let espMov,enMov=false;function moviendo(){if(!enMov){enMov=true;svg.classed("moviendo",true);}clearTimeout(espMov);espMov=setTimeout(()=>{enMov=false;svg.classed("moviendo",false);},160);}
+let zVis=d3.zoomIdentity,zMeta=zVis,zCuadro=0,zT=0;
+function pintarZoom(T,suave){zMeta=T;if(!suave||!MOV()){cancelAnimationFrame(zCuadro);zCuadro=0;zVis=T;g.attr("transform",T);return;}
+  if(zCuadro)return;zT=performance.now();const paso=t=>{const f=1-Math.exp(-Math.max(8,t-zT)/45);zT=t;const k=zVis.k+(zMeta.k-zVis.k)*f,x=zVis.x+(zMeta.x-zVis.x)*f,y=zVis.y+(zMeta.y-zVis.y)*f;
+    const fin=Math.abs(zMeta.x-x)<.3&&Math.abs(zMeta.y-y)<.3&&Math.abs(zMeta.k-k)<.0005;zVis=fin?zMeta:d3.zoomIdentity.translate(x,y).scale(k);g.attr("transform",zVis);moviendo();zCuadro=fin?0:requestAnimationFrame(paso);};
+  zCuadro=requestAnimationFrame(paso);}
 svg.append("defs").html('<clipPath id="clip-redondo" clipPathUnits="objectBoundingBox"><circle cx=".5" cy=".5" r=".5"/></clipPath>');const gS=g.append("g");{const rnd=d3.randomLcg(7);for(let i=0;i<140;i++)gS.append("circle").attr("class","estrella").attr("cx",rnd()*1400-200).attr("cy",rnd()*900-150).attr("r",rnd()*1.1+.2).attr("opacity",rnd()*.35+.08);}
 const gL=g.append("g"), gN=g.append("g");
-const sim=d3.forceSimulation().force("charge",d3.forceManyBody().strength(-520)).force("link",d3.forceLink().id(d=>d.id).distance(l=>l.contiene?60:130).strength(.5)).force("col",d3.forceCollide(d=>Math.hypot(d._w||14,d._h||14)*.85+8)).force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));
+const sim=d3.forceSimulation().force("charge",d3.forceManyBody().strength(-520)).force("link",d3.forceLink().id(d=>d.id).distance(l=>l.contiene?60:130).strength(.5)).force("col",d3.forceCollide(d=>Math.hypot(d._w||14,d._h||14)*.85+(soloCo&&d.co?18:8))).force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));
 const cache={};
 function datosMapa(m){
   if(!cache[m.id]){const nodos=m.nodos.map(id=>({...P[id],centro:id===m.centro}));const L=m.enlaces.map(l=>({...l}));
@@ -339,30 +389,35 @@ function datosMapa(m){
     cache[m.id]={nodos,L,byId:Object.fromEntries(nodos.map(n=>[n.id,n])),tieneFrag:new Set(nodos.filter(n=>n.frag).map(n=>n.frag))};}
   return cache[m.id];
 }
-function visibles(){const D=datosMapa(mapa);const nodes=D.nodos.filter(n=>!n.frag||abiertos.has(n.frag));const ids=new Set(nodes.map(n=>n.id));
+function visibles(){const D=datosMapa(mapa);const nodes=D.nodos.filter(n=>(!n.frag||abiertos.has(n.frag))&&(!soloCo||entraCo(n.id)));const ids=new Set(nodes.map(n=>n.id));
   let links=D.L.filter(l=>ids.has(idDe(l.source))&&ids.has(idDe(l.target)));if(soloLit)links=links.filter(l=>l.lit||l.contiene);return {nodes,links,D};}
-let linkSel,nodeSel,nuevoMapa=true;
+let linkSel,nodeSel,nuevoMapa=true,aire=1;/* aire: cuánto más grande que el lienzo es el espacio del montaje cuando hay muchas piezas */
+let tope=100;/* las piezas no quedan debajo de los botones */
+function medirAire(n){const ct=document.querySelector("#modo-mapa .ctrl")?.getBoundingClientRect();tope=ct&&ct.height?Math.min(H()*.3,Math.max(100,ct.bottom-svg.node().getBoundingClientRect().top+42)):100;aire=Math.max(1,Math.sqrt(n*10300/(W()*H())));const k=1/aire;encuadre=d3.zoomIdentity.translate(W()/2*(1-k),H()/2*(1-k)).scale(k);}
 /* lleva el concepto central al centro real del lienzo y mueve las demás piezas con él; devuelve cuánto se movió (2026-12-10) */
 function alCentro(){const D=datosMapa(mapa),c=D.byId[mapa.centro];if(!c||c.x==null)return [0,0];const dx=W()/2-c.x,dy=H()/2-c.y;
   D.nodos.forEach(n=>{if(n.x==null)return;n.x+=dx;n.y+=dy;if(n.fx!=null){n.fx+=dx;n.fy+=dy;}});return [dx,dy];}
 function recentrar(){if(!nodeSel||!svg.node().clientWidth)return;porAcomodar=null;
   if(mapa.radial){svg.transition().duration(MOV()?650:0).call(zoom.transform,encuadre);return;}
-  const T=d3.zoomTransform(svg.node()),[dx,dy]=alCentro();tick();
+  medirAire(nodeSel.size());const T=d3.zoomTransform(svg.node()),[dx,dy]=alCentro();tick();
   svg.interrupt().call(zoom.transform,T.translate(-dx,-dy));/* el salto no se ve: se compensa y luego se desliza */
-  svg.transition().duration(MOV()?650:0).call(zoom.transform,d3.zoomIdentity);sim.alpha(.2).restart();}
+  svg.transition().duration(MOV()?650:0).call(zoom.transform,encuadre);sim.alpha(.2).restart();}
 function dibujar(){
   const {nodes,links,D}=visibles(); const c=D.byId[mapa.centro]; if(c.x==null){c.fx=W()/2;c.fy=H()/2;}else if(nuevoMapa&&!mapa.radial)alCentro();
   linkSel=gL.selectAll("path").data(links,l=>idDe(l.source)+">"+idDe(l.target)).join("path").attr("class",l=>"enl"+(l.lit?" lit":"")).attr("marker-end",null);
   linkSel.selectAll("title").data(l=>[l]).join("title").text(l=>`${l.tipo}${l.nota?" · "+l.nota:""}`);
   nodeSel=gN.selectAll("g.nodo").data(nodes,d=>d.id).join(en=>{const e=en.append("g").attr("class","nodo").attr("tabindex",0).attr("role","button");
       e.each(function(d){if(d.frag&&d.x==null){const p=D.byId[d.frag];d.x=(p.x||W()/2)+20;d.y=(p.y||H()/2)+20;}});return e;})
-    .call(formaFoto,1).attr("aria-label",d=>d.n).on("mouseenter",function(){d3.select(this).raise();})
+    .call(formaFoto,1).attr("aria-label",d=>d.n).on("mouseenter",function(){if(!enMov)d3.select(this).raise();})
     .on("click",(e,d)=>elegir(d.id)).on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(d.id);}})
     .call(d3.drag().clickDistance(8).filter(e=>!(mapa.radial&&e.pointerType&&e.pointerType!=="mouse")&&!e.button)
       .on("start",(e,d)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(.22).restart();d.fx=d.x;d.fy=d.y;})
       .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;d.x=e.x;d.y=e.y;tick();})
       .on("end",(e)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(0);}));
+  svg.classed("denso",nodes.length>60);
   if(mapa.radial){sim.stop();sim.on("tick",null);layoutRadial(nodes,links);return;}
+  medirAire(nodes.length);if(nuevoMapa)svg.call(zoom.transform,encuadre);
+  nodes.forEach((n,i)=>{if(n.x==null&&!n.centro){const a=i*2.4;n.x=W()/2+Math.cos(a)*W()*.3;n.y=H()/2+Math.sin(a)*H()*.3;}});
   sim.nodes(nodes).on("tick",tick).on("end",()=>acomodar()); sim.force("link").links(links); sim.alpha(nuevoMapa?.85:.35).restart(); nuevoMapa=false; resaltar();
 }
 /* lámina grande: los conceptos en un óvalo alrededor del centro y sus piezas en anillos alrededor de cada concepto */
@@ -390,7 +445,7 @@ function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries
   if(dur){const hubDe={};links.forEach(l=>{const a=by[idDe(l.source)],b=by[idDe(l.target)];if(a&&b&&hubs.includes(a))hubDe[b.id]=a;});
     nodes.forEach(n=>{n._tx=n.x;n._ty=n.y;const o=n.centro?n:hubs.includes(n)?c:(hubDe[n.id]||c);n._ox=o===n?n.x:(o._tx??o.x);n._oy=o===n?n.y:(o._ty??o.y);});
     nodes.forEach(n=>{n.x=n.fx=n._ox;n.y=n.fy=n._oy;});
-    const t=d3.timer(el=>{if(tok!==animTok){t.stop();return;}const p=Math.min(1,el/dur),e=d3.easeCubicOut(p);
+    const t=d3.timer(el=>{if(tok!==animTok){t.stop();return;}moviendo();const p=Math.min(1,el/dur),e=d3.easeCubicOut(p);
       nodes.forEach(n=>{const q=n.centro||hubs.includes(n)?e:d3.easeCubicOut(Math.max(0,Math.min(1,(el-dur*.25)/(dur*.75))));n.x=n.fx=n._ox+(n._tx-n._ox)*q;n.y=n.fy=n._oy+(n._ty-n._oy)*q;});
       tick();if(p>=1&&el>=dur){nodes.forEach(n=>{n.x=n.fx=n._tx;n.y=n.fy=n._ty;});tick();t.stop();}});}
   tick();resaltar();
@@ -420,13 +475,13 @@ function acomodar(){const id=porAcomodar;if(!id||id!==sel||modo!=="mapa"||!nodeS
   const x=T.applyX(n.x),y=T.applyY(n.y),ajuste=(p,a,b,lo,hi)=>a+b>hi-lo?(lo+hi+a-b)/2-p:Math.max(lo+a,Math.min(hi-b,p))-p;
   const dx=ajuste(x,hw,hw,izq,der),dy=ajuste(y,ar,ab,sup,inf);if(Math.hypot(dx,dy)<1)return;
   (MOV()?svg.transition().duration(450).ease(d3.easeCubicOut):svg).call(zoom.transform,d3.zoomIdentity.translate(T.x+dx,T.y+dy).scale(k));}
-function tick(){const w=W();if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90,Math.min(w-90,d.x));d.y=Math.max(100,Math.min(H()-78,d.y));});
+function tick(){const w=W(),ex=w*(aire-1)/2,ey=H()*(aire-1)/2;if(!mapa.radial)nodeSel.each(d=>{d.x=Math.max(90-ex,Math.min(w+ex-90,d.x));d.y=Math.max(tope-ey,Math.min(H()+ey-78,d.y));});
   linkSel.attr("d",lineaFoto);
   nodeSel.attr("transform",d=>`translate(${d.x},${d.y})`);}
 function resaltar(){if(!nodeSel)return;const v=new Set([sel]);visibles().links.forEach(l=>{const a=idDe(l.source),b=idDe(l.target);if(a===sel)v.add(b);if(b===sel)v.add(a);});
   const neutro=!sel||sel===mapa.centro;
   nodeSel.classed("atenuado",d=>!neutro&&!v.has(d.id)).classed("sel",d=>d.id===sel)
-    .classed("etq",d=>neutro?((GRADO[d.id]||0)>=4):v.has(d.id));
+    .classed("etq",d=>neutro?(soloCo||(GRADO[d.id]||0)>=4):v.has(d.id));
   linkSel.classed("foco",l=>!neutro&&(idDe(l.source)===sel||idDe(l.target)===sel))
     .attr("marker-end",l=>(!neutro&&(idDe(l.source)===sel||idDe(l.target)===sel)&&!l.contiene)?(l.lit?"url(#finL)":"url(#fin)"):null)
     .attr("marker-start",l=>(!neutro&&l.dir==="bi"&&(idDe(l.source)===sel||idDe(l.target)===sel))?(l.lit?"url(#iniL)":"url(#ini)"):null);
@@ -437,12 +492,12 @@ document.getElementById("b-cerrar-ficha").addEventListener("click",cerrarFicha);
 document.getElementById("ficha").addEventListener("error",e=>{if(e.target.tagName==="IMG")e.target.style.display="none";},true);
 addEventListener("keydown",e=>{if(e.key==="Escape"&&document.getElementById("cons").classList.contains("con-ficha"))cerrarFicha();});
 function elegir(id){sel=id;porAcomodar=id;setTimeout(acomodar,550);abrirFicha();
-  if(modo==="mapa"){acercar(id);const D=datosMapa(mapa);if(D.tieneFrag.has(id)&&!abiertos.has(id)){abiertos.add(id);dibujar();}else resaltar();}
+  if(modo==="mapa"){if(soloCo&&!entraCo(id)){ponerCo(false);dibujar();}acercar(id);const D=datosMapa(mapa);if(D.tieneFrag.has(id)&&!abiertos.has(id)){abiertos.add(id);dibujar();}else resaltar();}
   else marcarPila();
   ficha(P[id]);}
 function cambiarMapa(id,selId){{const h="#constelacion/"+id;if(location.hash!==h)history.pushState(null,"",h);}ponerColorLam(id);document.getElementById("portada-atlas").hidden=true;document.getElementById("area-mapa").hidden=false;iniciado=true;mapa=MAPAS.find(m=>m.id===id);abiertos=new Set();soloLit=false;document.getElementById("b-litigio").setAttribute("aria-pressed",false);document.getElementById("b-frag").setAttribute("aria-pressed",false);
   gL.selectAll("*").remove();gN.selectAll("*").remove();nuevoMapa=true;animTok++;encuadre=d3.zoomIdentity;svg.interrupt().call(zoom.transform,d3.zoomIdentity);
-  sel=selId||mapa.centro; ponerModo("mapa"); dibujar(); ficha(P[sel]); botonesMapa();}
+  sel=selId||mapa.centro; ponerCo(!!mapa.colombia&&entraCo(sel)); ponerModo("mapa"); dibujar(); ficha(P[sel]); botonesMapa();}
 function ficha(d){
   const rels=[];MAPAS.forEach(m=>m.enlaces.forEach(l=>{if(l.source===d.id||l.target===d.id)rels.push({...l,mapa:m});}));
   CRUCES.forEach(c=>{if(c.de[1]===d.id||c.a[1]===d.id)rels.push({source:c.de[1],target:c.a[1],dir:"uni",tipo:c.tipo,lit:!!c.lit,nota:c.nota,mapa:{nombre:c.lit?"falla entre estratos":"constelación entre estratos"}});});
@@ -463,6 +518,7 @@ function ficha(d){
   document.querySelectorAll("#ficha [data-mapa]").forEach(b=>b.addEventListener("click",()=>cambiarMapa(b.dataset.mapa,d.id)));
 }
 document.getElementById("b-litigio").addEventListener("click",e=>{soloLit=!soloLit;e.currentTarget.setAttribute("aria-pressed",soloLit);dibujar();});
+document.getElementById("b-co").addEventListener("click",()=>{ponerCo(!soloCo);if(soloCo&&sel&&!entraCo(sel)){sel=mapa.centro;ficha(P[sel]);}dibujar();recentrar();});
 document.getElementById("b-frag").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";abiertos=on?new Set(datosMapa(mapa).tieneFrag):new Set();e.currentTarget.setAttribute("aria-pressed",on);dibujar();});
 document.getElementById("b-reset").addEventListener("click",()=>{sel=mapa.centro;recentrar();ficha(P[sel]);resaltar();});
 /* al cambiar el ancho del lienzo (pantalla completa, girar el celular) el mapa se vuelve a centrar */
