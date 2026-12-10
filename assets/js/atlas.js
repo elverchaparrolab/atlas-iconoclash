@@ -221,6 +221,26 @@ const OCULTOS=new Set(Object.keys(P).filter(k=>P[k].propio));
 MAPAS.forEach(m=>{m.nodos=m.nodos.filter(id=>!OCULTOS.has(id));m.enlaces=m.enlaces.filter(l=>!OCULTOS.has(l.source)&&!OCULTOS.has(l.target));});
 ESTRATOS.forEach(e=>{e.nodos=e.nodos.filter(id=>!OCULTOS.has(id));});
 for(let i=CRUCES.length-1;i>=0;i--){if(OCULTOS.has(CRUCES[i].de[1])||OCULTOS.has(CRUCES[i].a[1]))CRUCES.splice(i,1);}
+/* obras con derechos reproducidas como cita académica: 480 px como máximo, con crédito y enlace a la fuente. Permisos por solicitar (2026-12-10).
+   Para retirar una, basta borrar su línea y el archivo de assets/img/cita/. La lámina descargable no las incluye. */
+const CITA={
+ "kelley":{"der": "Mike Kelley", "cred": "Mike Kelley, Harem #1, de la colección “The Harems” que acompañó la exposición en 2004 (no es una vista de sala). Foto: Lisa Rastl. Cortesía de Mike Kelley, vía SHIFT. © Mike Kelley", "ver": "https://www.tate.org.uk/whats-on/tate-liverpool/mike-kelley-uncanny", "museo": "Tate Liverpool", "alt": "Harem #1 de Mike Kelley: cuatro muñecos de goma con forma de león, rana, perro y vaca, sobre fondo negro.", "src": "assets/img/cita/kelley-harem-1.jpg"},
+ "bellmer":{"der": "Hans Bellmer / ADAGP, París", "cred": "Hans Bellmer, La poupée, 1935, copia en gelatina de plata. SFMOMA, n.º 2003.146, donación fraccionada y prometida de Carla Emil y Rich Silverstein. © Artists Rights Society (ARS), Nueva York / ADAGP, París", "ver": "https://www.sfmoma.org/artwork/2003.146/", "museo": "el SFMOMA", "alt": "Fotografía en blanco y negro de una muñeca articulada, sin cabeza, armada con piezas de cuerpo y apoyada contra una escalera.", "src": "assets/img/cita/bellmer-poupee.jpg"},
+ "sherman":{"der": "Cindy Sherman", "cred": "Cindy Sherman, Untitled #264, 1992, copia cromogénica. The Broad, Los Ángeles. © Cindy Sherman", "ver": "https://www.thebroad.org/art/cindy-sherman/untitled-264", "museo": "The Broad", "alt": "Figura recostada sobre telas moradas, armada con una máscara y prótesis médicas de pechos y sexo.", "src": "assets/img/cita/sherman-untitled-264.jpg"},
+ "mueck":{"der": "Ron Mueck", "cred": "Ron Mueck, Dead Dad, 1996-1997. Imagen: galería Thaddaeus Ropac. © Ron Mueck", "ver": "https://ropac.net/artists/63-ron-mueck/works/12901/", "museo": "la galería Thaddaeus Ropac", "alt": "Escultura hiperrealista y pequeña de un hombre muerto, desnudo y acostado boca arriba sobre una base blanca.", "src": "assets/img/cita/mueck-dead-dad.jpg"},
+ "salcedo":{"der": "Doris Salcedo", "cred": "Doris Salcedo, Atrabiliarios, 1992-1993. MoMA, Nueva York, donación de Marie-Josée y Henry R. Kravis; imagen vía Google Arts & Culture. © Doris Salcedo", "ver": "https://www.moma.org/collection/works/134303", "museo": "el MoMA", "alt": "Seis nichos en una pared blanca con zapatos que se ven borrosos tras una membrana de piel animal cosida al muro.", "src": "assets/img/cita/salcedo-atrabiliarios.jpg"},
+ "munoz":{"der": "Óscar Muñoz", "cred": "Óscar Muñoz, Aliento, 1995, en la exposición Mirror Image, Iniva, Londres, 2008. Foto: Thierry Bal. Imagen: galería Sicardi Ayers Bacino. © Óscar Muñoz", "ver": "https://www.sicardi.com/artists/oscar-munoz", "museo": "la galería Sicardi Ayers Bacino", "alt": "Un hombre de perfil acerca la boca a un disco de metal pulido colgado en la pared y echa su aliento sobre él.", "src": "assets/img/cita/munoz-aliento.jpg"},
+ "abjectart":{"der": "Whitney Museum of American Art", "cred": "Invitación impresa de Abject Art: Repulsion and Desire in American Art, Whitney Museum of American Art, 1993. Digitalización: Internet Archive. © Whitney Museum of American Art y titulares de la obra reproducida", "ver": "https://whitney.org/exhibitions/abject-art", "museo": "el Whitney Museum", "alt": "Pieza impresa de la exposición Abject Art: una silla con un bulto de formas blandas atadas, sobre una franja roja con el título.", "src": "assets/img/cita/abject-art-whitney.jpg"},
+ "kiki":{"der": "Kiki Smith", "cred": "Kiki Smith, Tale, 1992, cera, pigmento y papel maché. Imagen: Media Center for Art History, Universidad de Columbia; fotógrafo sin identificar. © Kiki Smith", "ver": "https://projects.mcah.columbia.edu/courses/fa/htm/fa_ck_smith_k_1.htm", "museo": "la Universidad de Columbia", "alt": "Escultura de una mujer desnuda que gatea por el piso y deja detrás una larga cola oscura.", "src": "assets/img/cita/kiki-smith-tale.jpg"},
+ "margolles":{"der": "Teresa Margolles", "cred": "Teresa Margolles, Vaporización, 2001-2018, versión del PAC Padiglione d’Arte Contemporanea, Milán, 2018. Foto: Rafael Burillo. Cortesía de la artista y James Cohan, Nueva York, vía Artdaily. © Teresa Margolles", "ver": "https://artdaily.cc/news/111277/James-Cohan-now-represents-Teresa-Margolles", "museo": "Artdaily", "alt": "Sala blanca llena de vapor denso donde apenas se distinguen dos siluetas.", "src": "assets/img/cita/margolles-vaporizacion.jpg"},
+ "piccinini":{"der": "Patricia Piccinini", "cred": "Patricia Piccinini, The Young Family, 2002-2003. National Museum of Women in the Arts, Washington, donación de la colección Heather y Tony Podesta; imagen vía Google Arts & Culture. © Patricia Piccinini", "ver": "https://artsandculture.google.com/asset/the-young-family/hQFGEqnmYRqUxg", "museo": "Google Arts & Culture", "alt": "Escultura de una criatura entre humana y animal, acostada de lado, que amamanta a sus crías.", "src": "assets/img/cita/piccinini-young-family.jpg"},
+ "bourgeois":{"der": "The Easton Foundation", "cred": "Louise Bourgeois, The Destruction of the Father, 1974. Glenstone Museum. Foto: Ron Amstutz. © The Easton Foundation / VAGA en Artists Rights Society (ARS), Nueva York", "ver": "https://www.glenstone.org/artworks/the-destruction-of-the-father", "museo": "Glenstone", "alt": "Nicho iluminado de rojo con una mesa cubierta de restos y rodeada de formas abultadas arriba y abajo.", "src": "assets/img/cita/bourgeois-destruction-father.jpg"},
+ "atlasdh":{"der": "Museo Nacional Centro de Arte Reina Sofía", "cred": "Vista de sala de ATLAS ¿Cómo llevar el mundo a cuestas?, 2010. Museo Nacional Centro de Arte Reina Sofía, Madrid. © Museo Reina Sofía y titulares de las obras expuestas", "ver": "https://www.museoreinasofia.es/exposiciones/atlas-como-llevar-mundo-cuestas", "museo": "el Museo Reina Sofía", "alt": "Sala blanca con una mesa larga de láminas en el centro y filas de imágenes enmarcadas en las paredes.", "src": "assets/img/cita/atlas-reina-sofia.jpg"},
+ "iconoclash":{"der": "ZKM Karlsruhe", "cred": "Cubierta del catálogo Iconoclash, B. Latour y P. Weibel (eds.), ZKM y MIT Press, 2002 (no es una vista de sala). © ZKM | Center for Art and Media Karlsruhe", "ver": "https://zkm.de/en/node/31735", "museo": "el ZKM", "alt": "Cubierta azul oscura del catálogo Iconoclash, con un trazo de luz vertical que corta el título.", "src": "assets/img/cita/iconoclash-catalogo.jpg"},
+ "bellmer-art":{"der": "Hans Bellmer / ADAGP, París", "cred": "Detalle recortado. Hans Bellmer, La poupée, 1935, copia en gelatina de plata. SFMOMA, n.º 2003.146, donación fraccionada y prometida de Carla Emil y Rich Silverstein. © Artists Rights Society (ARS), Nueva York / ADAGP, París", "ver": "https://www.sfmoma.org/artwork/2003.146/", "museo": "el SFMOMA", "alt": "Detalle de la muñeca de Bellmer: la unión entre las piezas del cuerpo.", "src": "assets/img/cita/bellmer-poupee-detalle.jpg"},
+ "munoz-rostro":{"der": "Óscar Muñoz", "cred": "Detalle recortado. Óscar Muñoz, Aliento, 1995, en la exposición Mirror Image, Iniva, Londres, 2008. Foto: Thierry Bal. Imagen: galería Sicardi Ayers Bacino. © Óscar Muñoz", "ver": "https://www.sicardi.com/artists/oscar-munoz", "museo": "la galería Sicardi Ayers Bacino", "alt": "Detalle del disco de metal de Aliento, con el reflejo y la marca del aliento.", "src": "assets/img/cita/munoz-aliento-detalle.jpg"}
+};
+Object.entries(CITA).forEach(([id,c])=>{const p=P[id];if(!p)return;const k="cita_"+id;IMG[k]=c.src;Object.assign(p,{cita:true,img:k,der:c.der,cred:c.cred,ver:c.ver,museo:c.museo,alt:c.alt,lic:"Cita académica · © "+c.der});});
 /* imágenes sin licencia para publicar: se muestran como recuadro gris con su título hasta tener permiso */
 const PENDIENTE_PERMISO=new Set(["mn5", "mn6", "mn7", "mn40", "mn41", "mn41a", "mn42", "mn46", "mn47", "mn57", "mn77", "mn78", "mn79", "cerca"]);
 const TXT_PENDIENTE="Imagen pendiente de permiso";
@@ -270,8 +290,8 @@ function formaFoto(sel,k=1){sel.each(function(d){const s=d3.select(this);s.selec
   s.classed("centro",!!d.centro).classed("es-termino",d.t==="termino");
   if(d.t==="termino"){const fs=(d.centro?14:11.5)*k,w=Math.max(40,d.n.length*fs*.56+18*k),h=(d.centro?28:21)*k;
     const f=s.append("g").attr("class","foto tag");
-    f.append("rect").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",h/2).attr("fill",d.centro?"var(--texto)":"#fffdf8").attr("stroke",c).attr("stroke-width",d.centro?0:1.2);
-    f.append("text").attr("class","tagtxt").attr("y",fs*.36).attr("text-anchor","middle").style("font-size",fs+"px").style("fill",d.centro?"#f4f2ed":"var(--texto)").text(d.n);
+    f.append("rect").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",h/2).attr("fill",d.centro?"var(--texto)":"#ffffff").attr("stroke",c).attr("stroke-width",d.centro?0:1.2);
+    f.append("text").attr("class","tagtxt").attr("y",fs*.36).attr("text-anchor","middle").style("font-size",fs+"px").style("fill",d.centro?"#ffffff":"var(--texto)").text(d.n);
     d._w=w/2;d._h=h/2;return;}
   const base=(d.frag?46:54+Math.min(30,(GRADO[d.id]||0)*3))*k,w=base,h=base*.82,b=0;
   const f=s.append("g").attr("class","foto");
@@ -279,7 +299,7 @@ function formaFoto(sel,k=1){sel.each(function(d){const s=d3.select(this);s.selec
     f.append("rect").attr("class","marco sin-marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","transparent").attr("stroke","none");
     f.append("image").attr("href",mini(IMG[d.img])).attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("preserveAspectRatio","xMidYMid slice");
   }else{
-    f.append("rect").attr("class","marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","#ebe6dc").attr("stroke",d.t==="proyecto"?c:"none").attr("stroke-width",d.t==="proyecto"?1.2:0);
+    f.append("rect").attr("class","marco").attr("x",-w/2).attr("y",-h/2).attr("width",w).attr("height",h).attr("rx",3).attr("fill","#edeff2").attr("stroke",d.t==="proyecto"?c:"none").attr("stroke-width",d.t==="proyecto"?1.2:0);
     const t=d.n.length>22?d.n.slice(0,20)+"…":d.n;f.append("text").attr("class","phtxt").attr("y",3).attr("text-anchor","middle").style("font-size",(10*k)+"px").style("fill","#5f5c57").text(t);
     if(d.pend)f.append("text").attr("class","phtxt").attr("y",3+10*k).attr("text-anchor","middle").style("font-size",(8*k)+"px").style("fill","#5f5c57").text("pendiente de permiso");
   }
@@ -406,7 +426,7 @@ function ficha(d){
   document.getElementById("anuncio-ficha").textContent="Ficha: "+d.n;document.getElementById("ficha").innerHTML=`<span class="rot">${d.id===mapa.centro?"Centro · ":""}${d.frag?"Fragmento · ":""}${TIPOS[d.t]}</span>
    <h2>${esc(d.n)}</h2>
    ${d.img?`<img loading="lazy" width="320" height="220" src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
-   <dl>${fila("Referencia",d.ref)}${fila("Autor",d.autor)}${fila("Fecha",d.fecha)}${fila("Fuente",d.fuente)}${fila("Nota",d.nota)}${d.gesto?`<dt>Gesto según Latour</dt><dd>${esc(GESTOS[d.gesto])}${d.gestoNota?`<br><span style="color:var(--tenue)">${esc(d.gestoNota)}</span>`:""}<br><span style="color:var(--tenue);font-size:12px">Lectura provisional.</span></dd>`:""}${fila("Crédito",d.cred)}${(AFLORA[d.id]||[]).length?`<dt>Estrato</dt><dd>${AFLORA[d.id].map(i=>`<span class="chip-est" style="--est:var(--${ESTRATOS[i].id})">${ROM[i]} · ${ESTRATOS[i].nombre}</span>`).join(" ")}</dd>`:""}${(AFLORA[d.id]||[]).length>1?`<dt>Afloramiento</dt><dd>Nachleben: pervive en ${AFLORA[d.id].length} estratos</dd>`:""}${fila("Relaciones",String(GRADO[d.id]||0))}</dl>
+   <dl>${fila("Referencia",d.ref)}${fila("Autor",d.autor)}${fila("Fecha",d.fecha)}${fila("Fuente",d.fuente)}${fila("Nota",d.nota)}${d.gesto?`<dt>Gesto según Latour</dt><dd>${esc(GESTOS[d.gesto])}${d.gestoNota?`<br><span style="color:var(--tenue)">${esc(d.gestoNota)}</span>`:""}<br><span style="color:var(--tenue);font-size:12px">Lectura provisional.</span></dd>`:""}${fila("Crédito",d.cred)}${d.cita?`<dt>Uso</dt><dd>Cita académica, imagen reducida. <a href="${esc(d.ver)}" target="_blank" rel="noopener noreferrer">Ver en ${esc(d.museo)} ↗</a></dd>`:""}${(AFLORA[d.id]||[]).length?`<dt>Estrato</dt><dd>${AFLORA[d.id].map(i=>`<span class="chip-est" style="--est:var(--${ESTRATOS[i].id})">${ROM[i]} · ${ESTRATOS[i].nombre}</span>`).join(" ")}</dd>`:""}${(AFLORA[d.id]||[]).length>1?`<dt>Afloramiento</dt><dd>Nachleben: pervive en ${AFLORA[d.id].length} estratos</dd>`:""}${fila("Relaciones",String(GRADO[d.id]||0))}</dl>
    <div><span class="rot">Aparece en ${en.length} ${en.length===1?"montaje":"montajes"}</span><div class="enmapas">${en.map(m=>`<button data-mapa="${m.id}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("")}</div>${SUBPAG[d.id]?`<a class="btn-sub" href="#${SUBPAG[d.id]}" style="display:inline-block;text-decoration:none">Abrir la subpágina de ${esc(d.n)} →</a>`:""}</div>
    <div><span class="rot">Relaciones (${rels.length})</span>
    <ul class="rel">${rels.map(l=>{const a=l.source,b=l.target;const otro=P[a===d.id?b:a];
@@ -785,7 +805,7 @@ pintarApariciones();
 function miniConst(m){const rnd=d3.randomLcg(m.id.charCodeAt(1)*7);const pos={};m.nodos.filter(id=>P[id]&&!P[id].frag).forEach(id=>pos[id]=id===m.centro?[150,100]:[30+rnd()*240,20+rnd()*160]);
   const ls=m.enlaces.filter(l=>pos[l.source]&&pos[l.target]).map(l=>`<line x1="${pos[l.source][0]}" y1="${pos[l.source][1]}" x2="${pos[l.target][0]}" y2="${pos[l.target][1]}" stroke="#8f99a3" stroke-opacity=".35" stroke-width=".8"/>`).join("");
   const ns=Object.entries(pos).map(([id,p])=>`<circle cx="${p[0]}" cy="${p[1]}" r="${id===m.centro?7:2.5+Math.min(4,Math.sqrt(GRADO[id]||1))}" fill="${id===m.centro?"#1c1b19":COLOR_T[P[id].t]}"/>`).join("");
-  return `<svg class="ph0" viewBox="0 0 300 200" style="background:#fbfaf6">${ls}${ns}</svg>`;}
+  return `<svg class="ph0" viewBox="0 0 300 200" style="background:#ffffff">${ls}${ns}</svg>`;}
 const COLOR_LAM={m1:"var(--coral)",m2:"var(--menta)",m3:"var(--amarillo)",m4:"var(--magenta)",m5:"var(--verde)",m6:"var(--azul)",m7:"var(--lima)"};
 function ponerColorLam(id){document.documentElement.style.setProperty("--lam",COLOR_LAM[id]||"var(--amarillo)");}
 function abrirLamina(id,selId){if(!location.hash.startsWith("#constelacion"))history.pushState(null,"","#constelacion/"+id);ruta(true);cambiarMapa(id,selId);}
@@ -805,7 +825,7 @@ function ruta(forzar){
   let pz=null;if(h.startsWith("imagenes/")){pz=decodeURIComponent(h.slice(9));h="imagenes";}
   const v=VISTAS.includes(h)?h:"entrada";
   document.querySelectorAll("[data-vista]").forEach(s=>s.hidden=s.dataset.vista!==v);
-  document.querySelectorAll(".tabs a").forEach(a=>{if(a.getAttribute("href")==="#"+(PADRE[v]||v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
+  document.querySelectorAll(".tabs a,.tabbar a").forEach(a=>{if(a.getAttribute("href")==="#"+(PADRE[v]||v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   if(v==="constelacion"&&forzar!==true){const m=mid&&MAPAS.find(x=>x.id===mid);
     if(m){if(mapa.id!==m.id||document.getElementById("area-mapa").hidden)cambiarMapa(m.id);}else verPortada();}
   const cambio=vistaPrev!==null&&(v!==vistaPrev||(v!=="constelacion"&&location.hash!==hashPrev));hashPrev=location.hash;
@@ -867,16 +887,21 @@ document.querySelectorAll('.tabs a[href="#constelacion"]').forEach(a=>a.addEvent
  mqH.addEventListener("change",aplicar);aplicar();
  cons.classList.add("hoja-plegada");
  addEventListener("hashchange",()=>cons.classList.add("hoja-plegada"));
- document.getElementById("grafo")?.addEventListener("click",()=>{porUsuario=Date.now();},true);
+ const plegar=()=>cons.classList.add("hoja-plegada");
+ /* la ficha se vuelve a dibujar con cada pieza: el botón de cerrar se repone si falta */
+ const ponerCerrar=()=>{if(fi.querySelector(".hoja-cerrar"))return;const b=document.createElement("button");b.type="button";b.className="hoja-cerrar";b.setAttribute("aria-label","Cerrar la ficha");b.textContent="×";b.addEventListener("click",plegar);fi.prepend(b);};
+ ponerCerrar();
+ addEventListener("keydown",e=>{if(e.key==="Escape"&&cons.classList.contains("hoja-movil"))plegar();});
+ document.getElementById("grafo")?.addEventListener("click",e=>{if(e.target.closest(".nodo"))porUsuario=Date.now();else plegar();},true);
+ document.getElementById("grafo")?.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" ")porUsuario=Date.now();},true);
  fi.addEventListener("click",e=>{if(e.target.closest("[data-ir]"))porUsuario=Date.now();},true);
- new MutationObserver(()=>{if(Date.now()-porUsuario<1500){cons.classList.remove("hoja-plegada");fi.scrollTop=0;}}).observe(fi,{childList:true});
+ new MutationObserver(()=>{ponerCerrar();if(Date.now()-porUsuario<1500){cons.classList.remove("hoja-plegada");fi.scrollTop=0;}}).observe(fi,{childList:true});
  fi.addEventListener("click",e=>{if(!cons.classList.contains("hoja-movil"))return;
-  if(cons.classList.contains("hoja-plegada")){e.preventDefault();e.stopPropagation();cons.classList.remove("hoja-plegada");return;}
   const r=fi.getBoundingClientRect();if(e.clientY-r.top<28&&fi.scrollTop===0)cons.classList.add("hoja-plegada");},true);
  let y0=null;
  fi.addEventListener("touchstart",e=>{y0=fi.scrollTop===0?e.touches[0].clientY:null;},{passive:true});
  fi.addEventListener("touchend",e=>{if(y0===null)return;const dy=e.changedTouches[0].clientY-y0;y0=null;
-  if(dy>50)cons.classList.add("hoja-plegada");else if(dy<-40)cons.classList.remove("hoja-plegada");},{passive:true});
+  if(dy>50)plegar();},{passive:true});
  if(lz&&"IntersectionObserver"in window)new IntersectionObserver(es=>es.forEach(en=>cons.classList.toggle("hoja-fuera",!en.isIntersecting)),{rootMargin:"0px 0px -15% 0px"}).observe(lz);
 })();
 

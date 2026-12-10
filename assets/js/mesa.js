@@ -115,7 +115,7 @@ pintarLista();pintar();
 function dibujarLamina(D,nombre){
   const css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue(n).trim();
   const COL={constelacion:["--cruce",[]],tension:["--litigio",[6,4]],falla:["--falla",[2,4]],aflora:["--aflora",[10,3,2,3]]},NOM={constelacion:"constelación",tension:"tensión",falla:"falla",aflora:"afloramiento"};
-  const urlDe=id=>{const p=P[id];return p&&p.img?((typeof IMG_G!=="undefined"&&IMG_G[p.img])||IMG[p.img]):null;};
+  const urlDe=id=>{const p=P[id];return p&&p.img&&!p.cita?((typeof IMG_G!=="undefined"&&IMG_G[p.img])||IMG[p.img]):null;};
   const cw=150,tam=c=>{const p=P[c.id]||{};return urlDe(c.id)?[cw,136]:(p.t==="termino"?[cw,54]:[cw,112]);};
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;D.cartas.forEach(c=>{const [w,h]=tam(c);x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);x1=Math.max(x1,c.x+w);y1=Math.max(y1,c.y+h);});
   const pad=48,top=96,notas=D.rels.filter(l=>l.nota).length;const W=Math.max(860,x1-x0+pad*2),Hm=y1-y0+pad*2,H=top+Hm+70+notas*20;

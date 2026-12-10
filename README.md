@@ -67,7 +67,7 @@ Las piezas y su hilo están en `scripts/portada.json`. Después de editarlo, `py
 4. Añadir el texto alternativo en el objeto `ALT` (misma clave).
 5. Registrar autor, fuente y licencia en la sección de créditos.
 
-Solo se publican imágenes en dominio público, con licencia libre o con permiso escrito. Las que no tienen permiso se listan en `PENDIENTE_PERMISO` (en `atlas.js`): el sitio las muestra como recuadro gris con el título y el texto “Imagen pendiente de permiso”. Hoy están ahí los 13 paneles del Bilderatlas Mnemosyne (escaneos de la edición de Akal) y el fotograma de *La cerca*. Sus archivos no están en este repositorio; cuando llegue el permiso, se copian a `assets/img/`, se añaden a `IMG` y se quitan de `PENDIENTE_PERMISO`.
+Se publican imágenes en dominio público, con licencia libre o con permiso escrito. La excepción son las obras con derechos del montaje “Cuerpo / ominoso”, reproducidas como cita académica (objeto `CITA` en `atlas.js`, archivos en `assets/img/cita/`, 480 px como máximo, con crédito y enlace); su permiso está por solicitar. Las que no tienen permiso se listan en `PENDIENTE_PERMISO` (en `atlas.js`): el sitio las muestra como recuadro gris con el título y el texto “Imagen pendiente de permiso”. Hoy están ahí los 13 paneles del Bilderatlas Mnemosyne (escaneos de la edición de Akal) y el fotograma de *La cerca*. Sus archivos no están en este repositorio; cuando llegue el permiso, se copian a `assets/img/`, se añaden a `IMG` y se quitan de `PENDIENTE_PERMISO`.
 
 Las piezas de archivo propio (*Anatomía abyecta*, *Ensamblaje*) siguen ocultas por el filtro `OCULTOS` y no tienen imagen en el sitio.
 
