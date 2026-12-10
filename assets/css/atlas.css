@@ -1187,3 +1187,18 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 }
 /* en celular la ficha llega a media pantalla, para que la pieza elegida quede visible encima */
 @media (max-width:900px){.cons.hoja-movil:not(.modo-pila):not(.ampliado) #ficha{max-height:50vh!important;max-height:50dvh!important}}
+
+/* ---------- Pantalla completa: botón sólido, siempre a la vista (2026-12-10) ---------- */
+[data-vista="constelacion"] #lienzo #b-ampliar,[data-vista="constelacion"] #lienzo #b-ampliar[aria-pressed="true"]{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px!important;background:var(--texto)!important;color:var(--tela)!important;font-size:15px!important;font-weight:500;text-decoration:none;z-index:7}
+[data-vista="constelacion"] #lienzo #b-ampliar:hover{background:var(--bermellon)!important}
+[data-vista="constelacion"] #lienzo #b-ampliar:focus-visible{outline:2px solid var(--texto);outline-offset:3px}
+#lienzo #b-ampliar span{font-size:20px;line-height:1}
+@media (min-width:761px){[data-vista="constelacion"] .cons:not(.ampliado) #lienzo #b-ampliar{right:0;top:4px}}
+@media (max-width:760px){[data-vista="constelacion"] .cons:not(.ampliado) #lienzo #b-ampliar{display:flex;justify-content:center;width:100%;margin:0 0 8px}}
+/* celular: controles en una sola fila deslizable también en pantalla completa; “Volver al centro” va primero */
+@media (max-width:760px){
+  [data-vista="constelacion"] .cons.ampliado #modo-mapa .ctrl{top:0;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none}
+  [data-vista="constelacion"] .cons.ampliado #modo-mapa .ctrl::-webkit-scrollbar{display:none}
+  [data-vista="constelacion"] .cons.ampliado #modo-mapa .ctrl button{flex:0 0 auto;white-space:nowrap}
+  #modo-mapa .ctrl #b-reset{order:-1}
+}

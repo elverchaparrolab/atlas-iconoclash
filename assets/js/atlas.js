@@ -222,7 +222,7 @@ MAPAS.forEach(m=>{m.nodos=m.nodos.filter(id=>!OCULTOS.has(id));m.enlaces=m.enlac
 ESTRATOS.forEach(e=>{e.nodos=e.nodos.filter(id=>!OCULTOS.has(id));});
 for(let i=CRUCES.length-1;i>=0;i--){if(OCULTOS.has(CRUCES[i].de[1])||OCULTOS.has(CRUCES[i].a[1]))CRUCES.splice(i,1);}
 /* obras con derechos reproducidas como cita académica: 480 px como máximo, con crédito y enlace a la fuente. Permisos por solicitar (2026-12-10).
-   Para retirar una, basta borrar su línea y el archivo de assets/img/cita/. La lámina descargable no las incluye. */
+   Para retirar una, basta borrar su línea y el archivo de assets/img/cita/. La lámina descargable las muestra con su crédito al pie. */
 const CITA={
  "kelley":{"der": "Mike Kelley", "cred": "Mike Kelley, Harem #1, de la colección “The Harems” que acompañó la exposición en 2004 (no es una vista de sala). Foto: Lisa Rastl. Cortesía de Mike Kelley, vía SHIFT. © Mike Kelley", "ver": "https://www.tate.org.uk/whats-on/tate-liverpool/mike-kelley-uncanny", "museo": "Tate Liverpool", "alt": "Harem #1 de Mike Kelley: cuatro muñecos de goma con forma de león, rana, perro y vaca, sobre fondo negro.", "src": "assets/img/cita/kelley-harem-1.jpg"},
  "bellmer":{"der": "Hans Bellmer / ADAGP, París", "cred": "Hans Bellmer, La poupée, 1935, copia en gelatina de plata. SFMOMA, n.º 2003.146, donación fraccionada y prometida de Carla Emil y Rich Silverstein. © Artists Rights Society (ARS), Nueva York / ADAGP, París", "ver": "https://www.sfmoma.org/artwork/2003.146/", "museo": "el SFMOMA", "alt": "Fotografía en blanco y negro de una muñeca articulada, sin cabeza, armada con piezas de cuerpo y apoyada contra una escalera.", "src": "assets/img/cita/bellmer-poupee.jpg"},
@@ -342,8 +342,16 @@ function datosMapa(m){
 function visibles(){const D=datosMapa(mapa);const nodes=D.nodos.filter(n=>!n.frag||abiertos.has(n.frag));const ids=new Set(nodes.map(n=>n.id));
   let links=D.L.filter(l=>ids.has(idDe(l.source))&&ids.has(idDe(l.target)));if(soloLit)links=links.filter(l=>l.lit||l.contiene);return {nodes,links,D};}
 let linkSel,nodeSel,nuevoMapa=true;
+/* lleva el concepto central al centro real del lienzo y mueve las demás piezas con él; devuelve cuánto se movió (2026-12-10) */
+function alCentro(){const D=datosMapa(mapa),c=D.byId[mapa.centro];if(!c||c.x==null)return [0,0];const dx=W()/2-c.x,dy=H()/2-c.y;
+  D.nodos.forEach(n=>{if(n.x==null)return;n.x+=dx;n.y+=dy;if(n.fx!=null){n.fx+=dx;n.fy+=dy;}});return [dx,dy];}
+function recentrar(){if(!nodeSel||!svg.node().clientWidth)return;porAcomodar=null;
+  if(mapa.radial){svg.transition().duration(MOV()?650:0).call(zoom.transform,encuadre);return;}
+  const T=d3.zoomTransform(svg.node()),[dx,dy]=alCentro();tick();
+  svg.interrupt().call(zoom.transform,T.translate(-dx,-dy));/* el salto no se ve: se compensa y luego se desliza */
+  svg.transition().duration(MOV()?650:0).call(zoom.transform,d3.zoomIdentity);sim.alpha(.2).restart();}
 function dibujar(){
-  const {nodes,links,D}=visibles(); const c=D.byId[mapa.centro]; if(c.x==null){c.fx=W()/2;c.fy=H()/2;}
+  const {nodes,links,D}=visibles(); const c=D.byId[mapa.centro]; if(c.x==null){c.fx=W()/2;c.fy=H()/2;}else if(nuevoMapa&&!mapa.radial)alCentro();
   linkSel=gL.selectAll("path").data(links,l=>idDe(l.source)+">"+idDe(l.target)).join("path").attr("class",l=>"enl"+(l.lit?" lit":"")).attr("marker-end",null);
   linkSel.selectAll("title").data(l=>[l]).join("title").text(l=>`${l.tipo}${l.nota?" · "+l.nota:""}`);
   nodeSel=gN.selectAll("g.nodo").data(nodes,d=>d.id).join(en=>{const e=en.append("g").attr("class","nodo").attr("tabindex",0).attr("role","button");
@@ -456,7 +464,13 @@ function ficha(d){
 }
 document.getElementById("b-litigio").addEventListener("click",e=>{soloLit=!soloLit;e.currentTarget.setAttribute("aria-pressed",soloLit);dibujar();});
 document.getElementById("b-frag").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";abiertos=on?new Set(datosMapa(mapa).tieneFrag):new Set();e.currentTarget.setAttribute("aria-pressed",on);dibujar();});
-document.getElementById("b-reset").addEventListener("click",()=>{sel=mapa.centro;svg.transition().duration(MOV()?650:0).call(zoom.transform,mapa.radial?encuadre:d3.zoomIdentity);ficha(P[sel]);resaltar();});
+document.getElementById("b-reset").addEventListener("click",()=>{sel=mapa.centro;recentrar();ficha(P[sel]);resaltar();});
+/* al cambiar el ancho del lienzo (pantalla completa, girar el celular) el mapa se vuelve a centrar */
+let medida="",espReenc;
+function reencuadrar(){const n=svg.node(),am=document.getElementById("cons").classList.contains("ampliado");if(!n.clientWidth||modo!=="mapa")return;
+  const m=[n.clientWidth,am,am?Math.round(n.clientHeight/30):0].join();if(m===medida)return;const antes=medida;medida=m;if(!antes||!nodeSel)return;
+  clearTimeout(espReenc);espReenc=setTimeout(()=>{if(modo!=="mapa")return;if(mapa.radial)dibujar();else recentrar();resaltar();},120);}
+new ResizeObserver(reencuadrar).observe(svg.node());
 function botonesMapa(){const c=document.getElementById("botones-mapas");c.innerHTML=MAPAS.map(m=>`<button data-m="${m.id}" style="--cb:${COLOR_LAM[m.id]}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("");
   c.querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>cambiarMapa(b.dataset.m)));
   document.getElementById("b-palimpsesto").setAttribute("aria-pressed",modo==="pila");}
@@ -718,11 +732,11 @@ document.getElementById("r-op").addEventListener("input",e=>{opac=+e.target.valu
 /* ---------- pantalla completa ---------- */
 (function(){const c=document.getElementById("cons"),b=document.getElementById("b-ampliar");
   function poner(on){c.classList.toggle("ampliado",on);b.setAttribute("aria-pressed",on);b.innerHTML=on?'<span aria-hidden="true">⤡</span> Reducir':'<span aria-hidden="true">⤢</span> Pantalla completa';b.title=on?"Reducir":"Pantalla completa";
-    document.body.style.overflow=on?"hidden":"";setTimeout(()=>{if(modo==="mapa"){sim.force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));sim.alpha(.4).restart();}else aplicarPila();},60);}
+    document.body.style.overflow=on?"hidden":"";setTimeout(()=>{if(modo==="mapa"){sim.force("x",d3.forceX(()=>W()/2).strength(.07)).force("y",d3.forceY(()=>H()/2).strength(.09));if(!medida)medida="-";reencuadrar();}else aplicarPila();},60);}
   b.addEventListener("click",()=>{const on=!c.classList.contains("ampliado");
     if(on){poner(true);if(c.requestFullscreen){c.requestFullscreen().catch(()=>{});}}
     else{if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(()=>{});poner(false);}});
-  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&c.classList.contains("ampliado"))poner(false);});
+  document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement&&c.classList.contains("ampliado"))poner(false);else setTimeout(reencuadrar,150);});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&c.classList.contains("ampliado"))poner(false);});
 })();
 

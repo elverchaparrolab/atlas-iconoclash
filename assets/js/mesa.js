@@ -111,17 +111,23 @@ document.getElementById("mesa-png").addEventListener("click",()=>{if(!M.cartas.l
 pintarLista();pintar();
 })();
 
-/* Lámina: imagen fija de un montaje, con título, crédito y licencia. Solo usa imágenes del archivo público; las demás piezas van como ficha tipográfica. */
+/* Lámina: imagen fija de un montaje, con título, crédito y licencia. Las obras citadas con derechos salen con su crédito impreso al pie y fuera de la licencia del atlas; las piezas sin imagen van como ficha tipográfica. */
 function dibujarLamina(D,nombre){
   const css=getComputedStyle(document.documentElement),v=n=>css.getPropertyValue(n).trim();
   const COL={constelacion:["--cruce",[]],tension:["--litigio",[6,4]],falla:["--falla",[2,4]],aflora:["--aflora",[10,3,2,3]]},NOM={constelacion:"constelación",tension:"tensión",falla:"falla",aflora:"afloramiento"};
-  const urlDe=id=>{const p=P[id];return p&&p.img&&!p.cita?((typeof IMG_G!=="undefined"&&IMG_G[p.img])||IMG[p.img]):null;};
+  const urlDe=id=>{const p=P[id];return p&&p.img?((typeof IMG_G!=="undefined"&&IMG_G[p.img])||IMG[p.img]):null;};
   const cw=150,tam=c=>{const p=P[c.id]||{};return urlDe(c.id)?[cw,136]:(p.t==="termino"?[cw,54]:[cw,112]);};
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;D.cartas.forEach(c=>{const [w,h]=tam(c);x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);x1=Math.max(x1,c.x+w);y1=Math.max(y1,c.y+h);});
-  const pad=48,top=96,notas=D.rels.filter(l=>l.nota).length;const W=Math.max(860,x1-x0+pad*2),Hm=y1-y0+pad*2,H=top+Hm+70+notas*20;
+  const pad=48,top=96,notas=D.rels.filter(l=>l.nota).length;const W=Math.max(860,x1-x0+pad*2),Hm=y1-y0+pad*2,fCred="11px "+v("--cuerpo");
+  /* créditos: todos si son pocos; en montajes grandes, los de las obras con derechos */
+  const conImg=D.cartas.map(c=>P[c.id]).filter(p=>p&&p.img&&p.cred),unicos=a=>[...new Set(a.map(p=>p.cred.replace(/^Detalle recortado\. /,"")))];
+  let creds=unicos(conImg);const recorte=creds.length>30;if(recorte)creds=unicos(conImg.filter(p=>p.cita));
+  const medir=document.createElement("canvas").getContext("2d");medir.font=fCred;
+  const lineas=creds.flatMap(t=>{const L=[""];t.split(" ").forEach(q=>{const u=L[L.length-1],n=u?u+" "+q:q;if(u&&medir.measureText(n).width>W-pad*2)L.push("   "+q);else L[L.length-1]=n;});return L;});
+  const H=top+Hm+86+notas*20+(lineas.length?30+lineas.length*16:0);
   const por=Object.fromEntries(D.cartas.map(c=>[c.k,c]));
   const cargar=u=>new Promise(r=>{const im=new Image();im.crossOrigin="anonymous";im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u;});
-  Promise.all(D.cartas.map(c=>{const u=urlDe(c.id);return u?cargar(u):Promise.resolve(null);})).then(ims=>{
+  Promise.all(D.cartas.map(c=>{const u=urlDe(c.id);return u?cargar(u).then(im=>im||(IMG[P[c.id].img]!==u?cargar(IMG[P[c.id].img]):null)):Promise.resolve(null);})).then(ims=>{
     const k=Math.max(.25,Math.min(2,Math.sqrt(16e6/(W*H)))),cv=document.createElement("canvas");cv.width=W*k;cv.height=H*k;const x=cv.getContext("2d");x.scale(k,k);
     x.fillStyle=v("--tela");x.fillRect(0,0,W,H);
     x.fillStyle=v("--texto");x.font="30px "+v("--display");x.fillText(D.titulo,pad,52);
@@ -132,15 +138,16 @@ function dibujarLamina(D,nombre){
       const ang=Math.atan2(by-ay,bx-ax),[w,h]=tam(b),t=Math.min(Math.abs((w/2+4)/Math.cos(ang)||1e9),Math.abs((h/2+4)/Math.sin(ang)||1e9)),hx=bx-Math.cos(ang)*t,hy=by-Math.sin(ang)*t;
       x.beginPath();x.moveTo(hx,hy);x.lineTo(hx-10*Math.cos(ang-.4),hy-10*Math.sin(ang-.4));x.lineTo(hx-10*Math.cos(ang+.4),hy-10*Math.sin(ang+.4));x.closePath();x.fill();});
     D.cartas.forEach((c,i)=>{const [a,b]=pos(c),[w,h]=tam(c),p=P[c.id]||{n:c.id},im=ims[i];
-      x.fillStyle=v("--hoja");x.fillRect(a,b,w,h);x.strokeStyle=v("--linea");x.lineWidth=1;x.strokeRect(a+.5,b+.5,w-1,h-1);
+      x.fillStyle=v("--hoja");x.fillRect(a,b,w,h);if(!im){x.strokeStyle=v("--linea");x.lineWidth=1;x.strokeRect(a+.5,b+.5,w-1,h-1);}
       if(im){const iw=w-12,ih=h-42,s=Math.max(iw/im.naturalWidth,ih/im.naturalHeight),sw=iw/s,sh=ih/s;try{x.drawImage(im,(im.naturalWidth-sw)/2,(im.naturalHeight-sh)/2,sw,sh,a+6,b+6,iw,ih);}catch(e){}}
       else if(p.t!=="termino"){x.fillStyle=v("--panel");x.fillRect(a+6,b+6,w-12,h-48);x.fillStyle=v("--tenue");x.font="10px "+v("--mono");const au=(p.autor||"").slice(0,22);x.fillText(au,a+12,b+22);x.fillText((p.fecha||"")+"",a+12,b+36);x.fillText(p.libre?"imagen por cargar":"© derechos reservados",a+12,b+54);}
       x.fillStyle=v("--texto");x.font=(p.t==="termino"?"italic 15px ":"12px ")+(p.t==="termino"?v("--display"):v("--cuerpo"));let n=p.n;while(n.length>4&&x.measureText(n).width>w-16)n=n.slice(0,-2);if(n!==p.n)n=n.slice(0,-1)+"…";x.fillText(n,a+8,b+h-14);});
     let yn=top+Hm+14;x.font="12px "+v("--cuerpo");
     D.rels.filter(l=>l.nota).forEach(l=>{const a=por[l.de],b=por[l.a];if(!a||!b)return;x.fillStyle=v((COL[l.tipo]||COL.constelacion)[0]);x.fillRect(pad,yn-9,14,3);x.fillStyle=v("--texto");
       const t=`${P[a.id].n} → ${P[b.id].n} (${NOM[l.tipo]}): ${l.nota}`;x.fillText(t.length>150?t.slice(0,149)+"…":t,pad+22,yn);yn+=20;});
+    if(lineas.length){yn+=10;x.fillStyle=v("--texto");x.font="500 12px "+v("--cuerpo");x.fillText("Créditos de las imágenes"+(recorte?" con derechos (los demás, en atlasiconoclash.org/#creditos)":""),pad,yn);yn+=18;x.font=fCred;x.fillStyle=v("--tenue");lineas.forEach(t=>{x.fillText(t,pad,yn);yn+=16;});}
     x.fillStyle=v("--tenue");x.font="10.5px "+v("--mono");
-    x.fillText("Elver Chaparro · atlasiconoclash.org · CC BY-NC-SA 4.0.",pad,H-38);x.fillText("Las imágenes de terceros conservan sus derechos; las obras con derechos aparecen como ficha, sin imagen.",pad,H-22);
+    x.fillText("Elver Chaparro · atlasiconoclash.org · CC BY-NC-SA 4.0.",pad,H-38);x.fillText("La licencia no cubre las imágenes de terceros. Las obras con derechos se reproducen como cita académica.",pad,H-22);
     const bajar=b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=(nombre||"lamina")+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);};
     try{cv.toBlob(b=>{if(b)bajar(b);});}catch(e){console.error("No se pudo exportar la lámina",e);}
   });
