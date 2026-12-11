@@ -112,14 +112,6 @@
   "movil": false
  },
  {
-  "id": "bellmer",
-  "hilo": "mezclado",
-  "img": "assets/img/cita/bellmer-poupee.jpg",
-  "alt": "Fotografía en blanco y negro de una muñeca articulada, sin cabeza, armada con piezas de cuerpo y apoyada contra una escalera.",
-  "hoy": true,
-  "movil": true
- },
- {
   "id": "bourgeois",
   "hilo": "mezclado",
   "img": "assets/img/cita/bourgeois-destruction-father.jpg",
