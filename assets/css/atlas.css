@@ -1211,3 +1211,46 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 #grafo text{text-rendering:geometricPrecision}/* evita recalcular la letra en cada paso del acercamiento */
 /* los controles no pasan por debajo de “Pantalla completa” */
 @media (min-width:1025px){[data-vista="constelacion"] .cons:not(.ampliado) #modo-mapa .ctrl{max-width:calc(100% - 205px);row-gap:0}}
+
+/* 2026-12-10 · Entradas de la portada del Atlas como carrusel horizontal en móvil.
+   Idea de artfacts.net/news: imagen a sangre arriba, rótulo pequeño en mayúsculas, título grande,
+   texto gris; el color lo pone la imagen. Tipografías sin cambios.
+   En GitHub Pages no hay filtro de CSS: funcionan scroll-snap y los puntos con scroll-driven animations.
+   Escritorio y tableta conservan la lista actual. */
+
+@media (max-width:640px){
+  .cf-entradas{position:relative;timeline-scope:--entradas;margin:40px 0 16px;padding-bottom:30px}
+  .cf-entradas .cf-indice{
+    margin:0;border-top:0;
+    display:grid;grid-auto-flow:column;grid-auto-columns:82%;gap:12px;
+    overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x mandatory;scroll-padding-inline:16px;padding:0 16px 4px;
+    scrollbar-width:none;
+    scroll-timeline:--entradas inline;
+  }
+  .cf-entradas .cf-indice::-webkit-scrollbar{display:none}
+  .cf-entradas .cf-indice a{
+    scroll-snap-align:start;
+    display:flex;flex-direction:column;gap:6px;
+    padding:0 0 16px;border-bottom:1px solid var(--linea);
+  }
+  .cf-entradas .cf-indice a::before{
+    content:"";display:block;flex:none;width:100%;aspect-ratio:16 / 10;margin-bottom:10px;
+    background:#EEEEEE center / cover no-repeat;
+  }
+  .cf-entradas .cf-indice a:nth-of-type(1)::before{background-image:url("../img/portada/iconoclash.webp")}
+  .cf-entradas .cf-indice a:nth-of-type(2)::before{background-image:url("../img/portada/sudario.webp")}
+  .cf-entradas .cf-indice a:nth-of-type(3)::before{background-image:url("../img/portada/bamiyan.webp")}
+  .cf-entradas .cf-indice a:nth-of-type(4)::before{background-image:url("../img/portada/johannes_hamburgo.webp")}
+  .cf-entradas .cf-indice a span:first-child{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--bermellon)}
+  .cf-entradas .cf-indice b{font-size:24px}
+  .cf-entradas .cf-indice a span:last-child{grid-column:auto;font-size:15.5px;line-height:1.45}
+
+  @supports (animation-timeline: scroll()){
+    /* cuatro puntos: gris los inactivos, negro el activo */
+    .cf-entradas::after,.cf-entradas::before{content:"";position:absolute;bottom:8px;height:8px;left:calc(50% - 28px);pointer-events:none}
+    .cf-entradas::after{width:56px;background:radial-gradient(circle at 4px 4px,#B5B5B5 3.5px,transparent 4px) 0 0 / 16px 8px repeat-x}
+    .cf-entradas::before{width:8px;z-index:1;border-radius:50%;background:var(--texto);animation:entradas-punto linear both;animation-timeline:--entradas}
+  }
+}
+@keyframes entradas-punto{from{transform:translateX(0)}to{transform:translateX(48px)}}
