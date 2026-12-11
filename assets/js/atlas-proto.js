@@ -196,6 +196,7 @@ if(enMapa()){porEncuadrar=!mapa.radial;actualizarBarra();pintarEnlaces();setTime
 document.documentElement.style.setProperty("--p-cab",(document.querySelector("header")?.getBoundingClientRect().height||52)+"px");
 cons.addEventListener("click",e=>{if(modo!=="pila")return;const svg=e.target.closest("svg");if(!svg||e.target.closest(".ficha"))return;
  const pieza=e.target.closest(".nodo,.b-nodo,[data-id]");const abierta=cons.classList.contains("con-ficha");
+ if(!pieza&&abierta&&e.target.closest(".b-cruce,.b-rel,.b-aflora")){e.stopPropagation();cerrarFicha();ultimo=null;return;}
  if(!pieza){if(abierta&&!e.target.closest("button,a,.b-rel,.b-aflora,.b-cruce,.b-fantasma"))cerrarFicha();ultimo=null;return;}
  const id=pieza.getAttribute("data-id")||pieza.__data__?.id||pieza;if(id===ultimo&&abierta&&e.detail!==0){setTimeout(cerrarFicha,0);ultimo=null;}else ultimo=id;},true);
 })();
