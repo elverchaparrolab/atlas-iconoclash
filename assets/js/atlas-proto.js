@@ -104,7 +104,7 @@ function elegirRel(l){relSel=l;const a=P[idDe(l.source)],b=P[idDe(l.target)],f=f
     if(k)em.insertAdjacentHTML("beforebegin",`<span class="p-pt" style="--fam:${FAM[k].c}" title="${esc(FAM[k].n)}"></span>`);});};}
 document.getElementById("b-cerrar-ficha").addEventListener("click",()=>{relSel=null;cerrarCajon();pintarEnlaces();setTimeout(()=>encuadrarTodo(true),320);});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&RAIZ.classList.contains("en-mapa")&&cons.classList.contains("con-ficha")){relSel=null;cerrarCajon();pintarEnlaces();}});
-svg.on("click.proto",e=>{if(e.target===svg.node()&&relSel){relSel=null;cerrarCajon();resaltar();}});
+svg.on("click.proto",e=>{if(modo!=="mapa"||!cons.classList.contains("con-ficha"))return;const tg=e.target;if(!tg.isConnected||[gN,gL,gH,gT].some(s=>s&&s.node().contains(tg))||tg.closest("a,button"))return;relSel=null;cerrarCajon();pintarEnlaces();});
 
 /* ---------- encuadre: todo el montaje a la vista, sin quedar debajo del cajón ni de la barra ---------- */
 function encuadrarTodo(anim){if(!nodeSel||modo!=="mapa"||!svg.node().clientWidth)return;
