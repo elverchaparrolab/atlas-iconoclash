@@ -93,6 +93,8 @@ const P={
 };
 if(typeof ORBIS!=="undefined")Object.assign(P,ORBIS.p);
 if(typeof ICZ!=="undefined"){Object.assign(P,ICZ.p);if(ICZ.img)Object.assign(IMG,ICZ.img);for(const k in (ICZ.extra||{}))if(P[k])Object.assign(P[k],ICZ.extra[k]);
+  /* imágenes tomadas del catálogo Iconoclash (ZKM/MIT Press, 2002) como cita académica: 480 px como máximo, con página y crédito. Para retirar una, borrar su línea en iconoclash-catalogo.js (2026-12-10) */
+  if(typeof ICZCAT!=="undefined")for(const k in ICZCAT){const d=P[k],c=ICZCAT[k];if(!d||d.img)continue;const key="cat_"+k;IMG[key]=c.src;Object.assign(d,{img:key,cita:!/^(Dominio|CC)/.test(c.lic||""),cred:c.cred,alt:c.alt||d.alt,lic:c.lic||(c.libre?"Dominio público · reproducción del catálogo Iconoclash":"Cita académica · © "+(c.der||"titulares de la obra")),ver:c.ver||"https://archive.org/details/iconoclash0000unse",museo:c.museo||"el catálogo Iconoclash (Internet Archive)"});}
   /* obras con derechos sin imagen: quedan como ficha de referencia, “pendiente de permiso”, hasta que lleguen las autorizaciones (2026-12-10) */
   for(const k in ICZ.p){const d=P[k];if(d.t==="obra"&&!d.img)d.pend=true;}}
 /* ejemplo guiado de Panofsky (tablero Iconografía e iconología) */
