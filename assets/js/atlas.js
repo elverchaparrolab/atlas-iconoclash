@@ -92,7 +92,9 @@ const P={
  manos:{t:"obra",n:"Ensamblaje",autor:"Proceso con estudiantes",fecha:"por completar",fuente:"Archivo propio",nota:"Manos que arman un cuerpo con objetos encontrados.",propio:true}
 };
 if(typeof ORBIS!=="undefined")Object.assign(P,ORBIS.p);
-if(typeof ICZ!=="undefined"){Object.assign(P,ICZ.p);if(ICZ.img)Object.assign(IMG,ICZ.img);for(const k in (ICZ.extra||{}))if(P[k])Object.assign(P[k],ICZ.extra[k]);}
+if(typeof ICZ!=="undefined"){Object.assign(P,ICZ.p);if(ICZ.img)Object.assign(IMG,ICZ.img);for(const k in (ICZ.extra||{}))if(P[k])Object.assign(P[k],ICZ.extra[k]);
+  /* obras con derechos sin imagen: quedan como ficha de referencia, “pendiente de permiso”, hasta que lleguen las autorizaciones (2026-12-10) */
+  for(const k in ICZ.p){const d=P[k];if(d.t==="obra"&&!d.img)d.pend=true;}}
 /* ejemplo guiado de Panofsky (tablero Iconografía e iconología) */
 IMG.prudencia="assets/img/panofsky/prudencia-obra.jpg";
 IMG.tiz_autorretrato="assets/img/panofsky/tiziano-autorretrato-prado.jpg";
@@ -408,18 +410,42 @@ function dibujar(){
   linkSel.selectAll("title").data(l=>[l]).join("title").text(l=>`${l.tipo}${l.nota?" · "+l.nota:""}`);
   nodeSel=gN.selectAll("g.nodo").data(nodes,d=>d.id).join(en=>{const e=en.append("g").attr("class","nodo").attr("tabindex",0).attr("role","button");
       e.each(function(d){if(d.frag&&d.x==null){const p=D.byId[d.frag];d.x=(p.x||W()/2)+20;d.y=(p.y||H()/2)+20;}});return e;})
-    .call(formaFoto,1).attr("aria-label",d=>d.n).on("mouseenter",function(){if(!enMov)d3.select(this).raise();})
+    .call(formaFoto,1).attr("aria-label",d=>d.n).on("mouseenter",function(){if(enMov)return;const n=this;d3.select(n).raise();requestAnimationFrame(()=>n.classList.add("sobre"));/* la clase va un cuadro después de subir la pieza, para que la ampliación se anime (2026-12-10) */}).on("mouseleave",function(){this.classList.remove("sobre");})
     .on("click",(e,d)=>elegir(d.id)).on("keydown",(e,d)=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();elegir(d.id);}})
     .call(d3.drag().clickDistance(8).filter(e=>!(mapa.radial&&e.pointerType&&e.pointerType!=="mouse")&&!e.button)
-      .on("start",(e,d)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(.22).restart();d.fx=d.x;d.fy=d.y;})
-      .on("drag",(e,d)=>{d.fx=e.x;d.fy=e.y;d.x=e.x;d.y=e.y;tick();})
-      .on("end",(e)=>{if(!e.active&&!mapa.radial)sim.alphaTarget(0);}));
+      .on("start",(e,d)=>{if(mapa.radial){arrastreRadial.inicio(d);return;}if(!e.active)sim.alphaTarget(.22).restart();d.fx=d.x;d.fy=d.y;})
+      .on("drag",(e,d)=>{if(mapa.radial){arrastreRadial.mover(d,e.x,e.y);return;}d.fx=e.x;d.fy=e.y;d.x=e.x;d.y=e.y;tick();})
+      .on("end",(e,d)=>{if(mapa.radial){arrastreRadial.fin(d);return;}if(!e.active)sim.alphaTarget(0);}));
   svg.classed("denso",nodes.length>60);
   if(mapa.radial){sim.stop();sim.on("tick",null);layoutRadial(nodes,links);return;}
   medirAire(nodes.length);if(nuevoMapa)svg.call(zoom.transform,encuadre);
   nodes.forEach((n,i)=>{if(n.x==null&&!n.centro){const a=i*2.4;n.x=W()/2+Math.cos(a)*W()*.3;n.y=H()/2+Math.sin(a)*H()*.3;}});
   sim.nodes(nodes).on("tick",tick).on("end",()=>acomodar()); sim.force("link").links(links); sim.alpha(nuevoMapa?.85:.35).restart(); nuevoMapa=false; resaltar();
 }
+/* arrastre fluido en los montajes radiales (2026-12-10): al mover un grupo, sus piezas lo siguen con un leve retraso;
+   al mover una pieza, sus vecinas se inclinan hacia ella y, al soltar, vuelven a su lugar. Solo se redibuja lo que se mueve */
+const arrastreRadial=(()=>{let st=null,raf=0;
+  const paso=()=>{raf=0;if(!st)return;let quieto=true;moviendo();
+    st.mov.forEach(m=>{const tx=m.hx+st.dx*m.f,ty=m.hy+st.dy*m.f,ax=(tx-m.n.x)*.28,ay=(ty-m.n.y)*.28;
+      if(Math.abs(ax)>.15||Math.abs(ay)>.15)quieto=false;m.n.x=m.n.fx=m.n.x+ax;m.n.y=m.n.fy=m.n.y+ay;});
+    st.nSel.attr("transform",d=>`translate(${d.x},${d.y})`);st.lSel.attr("d",lineaFoto);
+    if(!quieto||st.activo)raf=requestAnimationFrame(paso);else st=null;};
+  const pedir=()=>{if(!raf)raf=requestAnimationFrame(paso);};
+  return{
+    inicio(d){if(st&&st.activo)return;cancelAnimationFrame(raf);raf=0;
+      const {links}=visibles(),grupo=!!d._r&&!d.centro,mov=[],vistos=new Set([d.id]);
+      links.forEach(l=>{const a=l.source,b=l.target;if(typeof a!=="object"||typeof b!=="object")return;
+        let o=null;if(a.id===d.id)o=b;else if(b.id===d.id)o=a;if(!o||vistos.has(o.id)||o.centro)return;
+        if(grupo){if(a.id===d.id){vistos.add(o.id);mov.push({n:o,hx:o.x,hy:o.y,f:1});}}
+        else if(!o._r){vistos.add(o.id);mov.push({n:o,hx:o.x,hy:o.y,f:.22});}});
+      const ids=new Set([...vistos]);
+      st={d,activo:true,grupo,x0:d.x,y0:d.y,dx:0,dy:0,mov,
+        nSel:nodeSel.filter(n=>ids.has(n.id)),lSel:linkSel.filter(l=>ids.has(idDe(l.source))||ids.has(idDe(l.target)))};},
+    mover(d,x,y){if(!st||st.d!==d)return;d.x=d.fx=x;d.y=d.fy=y;st.dx=x-st.x0;st.dy=y-st.y0;pedir();},
+    fin(d){if(!st||st.d!==d)return;st.activo=false;
+      if(st.grupo)st.mov.forEach(m=>{m.hx+=st.dx;m.hy+=st.dy;});/* el grupo se queda donde se suelta, con sus piezas */
+      st.dx=0;st.dy=0;pedir();/* las vecinas regresan a su sitio */}
+  };})();
 /* lámina grande: los conceptos en un óvalo alrededor del centro y sus piezas en anillos alrededor de cada concepto */
 function layoutRadial(nodes,links){const cx=W()/2,cy=H()/2,by=Object.fromEntries(nodes.map(n=>[n.id,n]));
   links.forEach(l=>{if(typeof l.source!=="object")l.source=by[l.source]||l.source;if(typeof l.target!=="object")l.target=by[l.target]||l.target;});
@@ -507,7 +533,7 @@ function ficha(d){
   const en=(MAPA_DE[d.id]||[]);
   document.getElementById("anuncio-ficha").textContent="Ficha: "+d.n;document.getElementById("ficha").innerHTML=`<span class="rot">${d.id===mapa.centro?"Centro · ":""}${d.frag?"Fragmento · ":""}${TIPOS[d.t]}</span>
    <h2>${esc(d.n)}</h2>
-   ${d.img?`<img loading="lazy" width="320" height="220" src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}">`:(d.t!=="termino"?(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`):"")}
+   ${d.t!=="termino"||d.img?`<button type="button" class="ver-grande" data-visor="${esc(d.id)}" aria-label="Ver ${esc(d.n)} en pantalla completa">${d.img?`<img loading="lazy" width="320" height="220" src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}">`:(d.pend?`<div class="ph"><span><em>${esc(d.n)}</em><br>${TXT_PENDIENTE}</span></div>`:`<div class="ph">imagen por cargar</div>`)}<span class="ver-grande-et">Ver en pantalla completa</span></button>`:""}
    <dl>${fila("Referencia",d.ref)}${fila("Autor",d.autor)}${fila("Fecha",d.fecha)}${fila("Fuente",d.fuente)}${fila("Nota",d.nota)}${d.gesto?`<dt>Gesto según Latour</dt><dd>${esc(GESTOS[d.gesto])}${d.gestoNota?`<br><span style="color:var(--tenue)">${esc(d.gestoNota)}</span>`:""}<br><span style="color:var(--tenue);font-size:12px">Lectura provisional.</span></dd>`:""}${fila("Crédito",d.cred)}${d.cita?`<dt>Uso</dt><dd>Cita académica, imagen reducida. <a href="${esc(d.ver)}" target="_blank" rel="noopener noreferrer">Ver en ${esc(d.museo)} ↗</a></dd>`:""}${(AFLORA[d.id]||[]).length?`<dt>Estrato</dt><dd>${AFLORA[d.id].map(i=>`<span class="chip-est" style="--est:var(--${ESTRATOS[i].id})">${ROM[i]} · ${ESTRATOS[i].nombre}</span>`).join(" ")}</dd>`:""}${(AFLORA[d.id]||[]).length>1?`<dt>Afloramiento</dt><dd>Nachleben: pervive en ${AFLORA[d.id].length} estratos</dd>`:""}${fila("Relaciones",String(GRADO[d.id]||0))}</dl>
    <div><span class="rot">Aparece en ${en.length} ${en.length===1?"montaje":"montajes"}</span><div class="enmapas">${en.map(m=>`<button data-mapa="${m.id}" aria-pressed="${modo==="mapa"&&m.id===mapa.id}">${esc(m.nombre)}</button>`).join("")}</div>${SUBPAG[d.id]?`<a class="btn-sub" href="#${SUBPAG[d.id]}" style="display:inline-block;text-decoration:none">Abrir la subpágina de ${esc(d.n)} →</a>`:""}</div>
    <div><span class="rot">Relaciones (${rels.length})</span>
@@ -516,7 +542,19 @@ function ficha(d){
      return `<li><span class="fl">${fl}</span><span><button class="ir" data-ir="${otro.id}">${esc(otro.n)}</button> <em>${esc(l.tipo)}${l.lit?" · en tensión":""}${MAPAS.length>1&&!l.contiene?" · "+esc(l.mapa.nombre):""}</em>${l.nota&&!l.contiene?`<br><span style="color:var(--tenue)">${esc(l.nota)}</span>`:""}</span></li>`;}).join("")}</ul></div>`;
   document.querySelectorAll("#ficha [data-ir]").forEach(b=>b.addEventListener("click",()=>{const id=b.dataset.ir;if(modo==="mapa"&&!mapa.nodos.includes(id)){const m=(MAPA_DE[id]||[])[0];if(m){cambiarMapa(m.id,id);return;}}elegir(id);}));
   document.querySelectorAll("#ficha [data-mapa]").forEach(b=>b.addEventListener("click",()=>cambiarMapa(b.dataset.mapa,d.id)));
+  document.querySelectorAll("#ficha [data-visor]").forEach(b=>b.addEventListener("click",()=>abrirVisor(P[b.dataset.visor],b)));
 }
+/* visor (2026-12-10): la imagen de la ficha, o su referencia si aún no hay permiso, en el centro y a pantalla completa. Se abre con clic o toque; se cierra con Esc, con un toque fuera o con el botón */
+const visor=document.getElementById("visor");let visorOrigen=null;
+function abrirVisor(d,origen){if(!visor||!d)return;visorOrigen=origen||null;
+  const meta=[d.autor,d.fecha].filter(Boolean).map(esc).join(", ");
+  document.getElementById("visor-cuerpo").innerHTML=(d.img?`<img src="${IMG_G[d.img]||IMG[d.img]}" alt="${esc(altDe(d))}">`:`<div class="visor-ref"><span class="rot">${d.pend?TXT_PENDIENTE:"Imagen por cargar"}</span><p class="visor-ref-tit">${esc(d.n)}</p>${meta?`<p>${meta}</p>`:""}${d.fuente?`<p>${esc(d.fuente)}</p>`:""}${d.der?`<p class="visor-der">${esc(d.der)}</p>`:""}${d.ver?`<p><a href="${esc(d.ver)}" target="_blank" rel="noopener noreferrer">Ver la ficha de origen ↗</a></p>`:""}</div>`)
+    +`<p class="visor-pie"><b>${esc(d.n)}</b>${meta?" · "+meta:""}${d.cred?`<br><span>${esc(d.cred)}</span>`:""}</p>`;
+  document.getElementById("visor-titulo").textContent=d.n;
+  if(typeof visor.showModal==="function")visor.showModal();else visor.setAttribute("open","");}
+if(visor){document.getElementById("visor-cerrar").addEventListener("click",()=>visor.close());
+  visor.addEventListener("click",e=>{if(e.target===visor||e.target.id==="visor-cuerpo")visor.close();});
+  visor.addEventListener("close",()=>{if(visorOrigen&&document.contains(visorOrigen))visorOrigen.focus();visorOrigen=null;});}
 document.getElementById("b-litigio").addEventListener("click",e=>{soloLit=!soloLit;e.currentTarget.setAttribute("aria-pressed",soloLit);dibujar();});
 document.getElementById("b-co").addEventListener("click",()=>{ponerCo(!soloCo);if(soloCo&&sel&&!entraCo(sel)){sel=mapa.centro;ficha(P[sel]);}dibujar();recentrar();});
 document.getElementById("b-frag").addEventListener("click",e=>{const on=e.currentTarget.getAttribute("aria-pressed")!=="true";abiertos=on?new Set(datosMapa(mapa).tieneFrag):new Set();e.currentTarget.setAttribute("aria-pressed",on);dibujar();});
@@ -1032,7 +1070,7 @@ const COLOR_AREA=["#2f5d8a","#b23a2e","#21766c","#94600f","#7a5fc8","#b23d6e","#
   if(d.citado)chips.push(`<span class="fi-der fi-der-ref">Citado en el ensayo, no exhibido</span>`);
   const der=derechosDe(d);if(der)chips.push(`<span class="fi-der fi-der-${der.k}">${esc(der.t)}</span>`);
   if(chips.length)h.insertAdjacentHTML("afterend",`<div class="fi-chips">${chips.join("")}</div>`);
-  if(!d.img&&d.t!=="termino"){const ph=el.querySelector(".ph");if(ph)ph.outerHTML=`<div class="ph ficha-der fi-sinimg"><span class="fd-aut">${esc(d.autor||"")}</span><em class="fd-tit">${esc(d.n)}</em><span>${esc(d.fecha||"")}</span><span class="fd-nota">${der&&der.k==="dp"?"Obra en dominio público: imagen no incorporada.":d.objeto?"Objeto científico: el archivo no conserva su imagen.":"Imagen con derechos de autor: no se reproduce aquí."}${d.ver?` <a href="${esc(d.ver)}" target="_blank" rel="noopener noreferrer">Ver en la fuente ↗</a>`:""}</span></div>`;}};}
+  if(!d.img&&d.t!=="termino"){const ph=el.querySelector(".ph");if(ph){const html=`<div class="ph ficha-der fi-sinimg"><span class="fd-aut">${esc(d.autor||"")}</span><em class="fd-tit">${esc(d.n)}</em><span>${esc(d.fecha||"")}</span><span class="fd-nota">${der&&der.k==="dp"?"Obra en dominio público: imagen no incorporada.":d.objeto?"Objeto científico: el archivo no conserva su imagen.":"Imagen con derechos de autor: no se reproduce aquí."}${d.ver?` <a href="${esc(d.ver)}" target="_blank" rel="noopener noreferrer">Ver en la fuente ↗</a>`:""}</span></div>`;const vg=ph.closest(".ver-grande");/* el enlace a la fuente no puede quedar dentro del botón del visor (2026-12-10) */if(vg){ph.remove();vg.insertAdjacentHTML("beforebegin",html);}else ph.outerHTML=html;}}};}
 barraColores();
 /* la primera ruta se ejecutó antes de envolver ficha y cambiarMapa: rehacer solo en el Atlas */
 if(/^#constelacion/.test(location.hash))ruta();
