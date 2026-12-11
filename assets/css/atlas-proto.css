@@ -1,0 +1,75 @@
+/* Prototipo “modo mapa” (2026-12-11): solo con ?proto en la dirección. Ver assets/js/atlas-proto.js */
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#p-barra,#p-ley,.p-pan{display:none}
+
+/* ---------- líneas y rótulos (en cualquier pantalla) ---------- */
+html.proto #grafo .p-hit path{fill:none;stroke:transparent;stroke-width:14px;pointer-events:stroke;cursor:pointer}
+html.proto #grafo .p-et{cursor:pointer}
+html.proto #grafo .p-et text{font-family:var(--mono);font-size:calc(10.5px / var(--kz,1));letter-spacing:.02em;text-anchor:middle;dominant-baseline:middle;
+  paint-order:stroke;stroke:var(--hoja);stroke-width:calc(4px / var(--kz,1));stroke-linejoin:round}
+html.proto #grafo.moviendo .p-et{transition:none}
+html.proto #grafo .enl{transition:stroke-width .15s,stroke-opacity .2s,opacity .35s}
+html.proto #grafo.p-lejos .p-et{display:none}
+/* zoom por capas: de lejos solo los grupos y conceptos, de cerca todos los títulos */
+html.proto #grafo.p-lejos .nodo:not(.es-termino):not(.sel):not(:hover) .cap{display:none}
+html.proto #grafo.p-lejos .nodo.es-termino .foto.tag{transform:scale(var(--tagz,1));transform-box:fill-box;transform-origin:center}
+html.proto #grafo.p-cerca .nodo .cap{opacity:1;display:inline}
+.p-pt{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--fam);margin-right:6px;vertical-align:baseline}
+.p-rel-tit{font-size:22px!important;line-height:1.25}
+.p-rel-tit .ir{font:inherit;font-family:var(--display);font-size:22px;text-transform:none;letter-spacing:0;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--texto)}
+.p-rel-fl{font-family:var(--mono);font-weight:600}
+.p-rel-tipo{font-family:var(--mono);font-size:13px;letter-spacing:.04em;padding:6px 10px;border-left:4px solid var(--fam);background:color-mix(in srgb,var(--fam) 10%,var(--hoja))}
+.p-rel-nota{font-size:15px;line-height:1.5}
+.p-otra{font:inherit;font-size:13px;text-align:left;background:none;border:0;padding:0;cursor:pointer;color:var(--texto);text-decoration:underline;text-decoration-color:var(--linea);text-underline-offset:3px}
+
+/* ---------- modo mapa en computador ---------- */
+@media (min-width:1000px){
+html.proto.en-mapa,html.proto.en-mapa body{overflow:hidden}
+html.proto.en-mapa .vista[data-vista="constelacion"] .cab-vista{display:none!important}
+html.proto.en-mapa #area-mapa{position:fixed;left:0;right:0;top:var(--p-cab,64px);bottom:0;z-index:20;background:var(--tela)}
+html.proto.en-mapa #area-mapa>.selector,html.proto.en-mapa #b-ampliar,html.proto.en-mapa .lienzo>.ley{display:none!important}
+html.proto.en-mapa .cons{display:block;height:100%;position:relative;margin:0}
+html.proto.en-mapa .lienzo{height:100%;min-height:0;border:0}
+html.proto.en-mapa #modo-mapa,html.proto.en-mapa .lienzo svg.plano{height:100%!important}
+html.proto.en-mapa #modo-mapa{position:absolute;inset:0}
+
+/* ficha como cajón */
+html.proto.en-mapa .cons .ficha{position:absolute!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(380px,40%)!important;max-height:none!important;height:auto!important;margin:0!important;overflow:auto;z-index:8;border:0;border-left:1px solid var(--linea);
+  box-shadow:-10px 0 28px rgba(40,30,20,.10);transform:translateX(105%)!important;transition:transform .3s ease;padding-top:52px;opacity:1!important;visibility:visible!important}
+html.proto.en-mapa .cons.con-ficha .ficha{transform:none!important}
+html.proto.en-mapa .cons .b-cerrar-ficha{position:absolute;top:12px;right:14px;z-index:9;font-size:13px;padding:5px 10px}
+
+/* barra flotante */
+html.proto.en-mapa #p-barra{display:flex;flex-wrap:wrap;align-items:center;gap:6px;position:absolute;left:12px;top:12px;z-index:7;
+  max-width:calc(100% - 24px);padding:6px;background:color-mix(in srgb,var(--hoja) 92%,transparent);border:1px solid var(--linea);box-shadow:0 2px 10px rgba(40,30,20,.06);backdrop-filter:blur(6px)}
+html.proto.en-mapa .cons.con-ficha #p-barra{max-width:calc(100% - min(380px,40%) - 24px)}
+#p-barra button,#p-barra select,#p-barra input{font:inherit;font-size:13.5px;height:32px;padding:0 10px;border:1px solid var(--linea);background:var(--hoja);color:var(--texto);cursor:pointer}
+#p-barra button:hover,#p-barra select:hover{border-color:var(--texto)}
+#p-barra select{font-family:var(--display);font-size:16px;font-weight:500;padding-right:28px;max-width:300px}
+#p-barra button[aria-expanded="true"]{border-color:var(--texto);box-shadow:inset 0 0 0 1px var(--texto)}
+#p-barra button.p-activo{background:color-mix(in srgb,var(--lam,#e9b) 30%,var(--hoja))}
+#p-nfil{font-size:12px;color:var(--tenue)}
+#p-barra input{cursor:text;width:200px}
+#p-barra input.p-nada{border-color:#b8432c;animation:p-no .3s 2}
+@keyframes p-no{50%{transform:translateX(3px)}}
+#p-barra .p-zoom{display:inline-flex;gap:0}
+#p-barra .p-zoom button{min-width:32px}#p-barra .p-zoom button+button{border-left:0}
+
+/* paneles plegables */
+html.proto.en-mapa .p-pan:not([hidden]){display:block;position:absolute;left:12px;top:64px;z-index:7;width:min(520px,calc(100% - 24px));max-height:calc(100% - 90px);overflow:auto;
+  background:var(--hoja);border:1px solid var(--linea);box-shadow:0 8px 24px rgba(40,30,20,.10);padding:16px 18px}
+#p-pan-sobre h2{font-size:26px;margin:0 0 8px}
+#p-pan-sobre p{font-size:15px;line-height:1.55;margin:0}
+html.proto.en-mapa #p-pan-fil .ctrl{position:static;max-width:none;margin-bottom:10px}
+html.proto.en-mapa #p-pan-fil .gestos-bar{margin:0;border:0;padding:0}
+
+/* leyenda plegada */
+html.proto.en-mapa #p-ley{display:block;position:absolute;left:12px;bottom:12px;z-index:7;background:var(--hoja);border:1px solid var(--linea);font-size:13px;max-width:min(430px,calc(100% - 24px))}
+#p-ley summary{cursor:pointer;padding:6px 12px;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+#p-ley .p-ley-c{padding:4px 14px 14px;display:grid;gap:6px;max-height:60vh;overflow:auto}
+#p-ley .p-ley-c>div{display:grid;grid-template-columns:52px 1fr;column-gap:8px;align-items:start}
+#p-ley .p-ley-c>div span{grid-column:2;color:var(--tenue);font-size:12.5px;line-height:1.4}
+#p-ley svg{width:46px;height:10px;margin-top:5px}
+#p-ley .rot{margin-top:8px}
+#p-ley .p-ayuda{color:var(--tenue);font-size:12.5px;margin:6px 0 0}
+}
