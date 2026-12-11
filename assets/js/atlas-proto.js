@@ -1,13 +1,12 @@
-/* Prototipo “modo mapa” (2026-12-11). Se activa solo con ?proto en la dirección; sin eso no cambia nada.
+/* Modo mapa del Atlas (2026-12-11). En pantallas de 1000 px o más; en celular el mapa sigue como antes.
    - el mapa ocupa toda la ventana; la presentación, los filtros y la leyenda se pliegan
    - la ficha se abre como cajón al elegir una pieza o una relación
    - las líneas tienen color por familia de relación, flechas visibles y el nombre de la relación en la mitad
    - clic en una línea: la ficha explica la relación
    - el zoom revela por capas (de lejos, los grupos; de cerca, los títulos) y el mapa se encuadra solo */
 (function(){
-if(!new URLSearchParams(location.search).has("proto"))return;
 const RAIZ=document.documentElement;RAIZ.classList.add("proto");
-{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/atlas-proto.css?v=20261211c";document.head.appendChild(l);}
+{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/atlas-proto.css?v=20261211f";document.head.appendChild(l);}
 
 /* ---------- familias de relación ---------- */
 const FAM={
@@ -133,6 +132,7 @@ barra.innerHTML=`<button type="button" id="p-todos" title="Volver a la portada d
   <button type="button" id="p-sobre" aria-expanded="false">Sobre este montaje</button>
   <button type="button" id="p-filtros" aria-expanded="false">Filtros <span id="p-nfil"></span></button>
   <label class="p-buscar"><span class="vh">Buscar obra o artista</span><input id="p-q" type="search" list="p-lista" placeholder="Buscar obra o artista…" autocomplete="off"></label><datalist id="p-lista"></datalist>
+  <button type="button" id="p-palimp" title="Los montajes apilados como estratos de tiempo">Palimpsesto</button><a class="p-mesa" href="#mesa">Mesa de montaje</a>
   <span class="p-zoom"><button type="button" id="p-mas" aria-label="Acercar">+</button><button type="button" id="p-menos" aria-label="Alejar">−</button><button type="button" id="p-encuadrar" title="Ver todo el montaje">Encuadrar</button></span>`;
 lienzo.appendChild(barra);
 const panSobre=document.createElement("div");panSobre.id="p-pan-sobre";panSobre.className="p-pan";panSobre.hidden=true;lienzo.appendChild(panSobre);
@@ -152,11 +152,13 @@ ley.innerHTML=`<summary>Leyenda</summary><div class="p-ley-c">
 lienzo.appendChild(ley);
 /* los filtros de siempre y la barra de gestos o áreas pasan al panel de filtros */
 const ctrl=document.querySelector("#modo-mapa .ctrl"),gb=document.getElementById("gestos-bar");
-panFil.appendChild(ctrl);panFil.appendChild(gb);
+const ctrlCasa=ctrl.parentNode,ctrlSig=ctrl.nextSibling,gbCasa=gb.parentNode,gbSig=gb.nextSibling;
+function moverFiltros(on){if(on){if(ctrl.parentNode!==panFil){panFil.appendChild(ctrl);panFil.appendChild(gb);}}else if(ctrl.parentNode===panFil){ctrlCasa.insertBefore(ctrl,ctrlSig);gbCasa.insertBefore(gb,gbSig);panFil.hidden=true;}}
 
 const sMont=document.getElementById("p-montaje");
 sMont.innerHTML=MAPAS.map(m=>`<option value="${esc(m.id)}">${esc(m.nombre)}</option>`).join("");
 sMont.addEventListener("change",()=>cambiarMapa(sMont.value));
+document.getElementById("p-palimp").addEventListener("click",()=>document.getElementById("b-palimpsesto").click());
 document.getElementById("p-todos").addEventListener("click",()=>document.getElementById("b-volver").click());
 const tog=(btn,pan,otro,ob)=>{btn.addEventListener("click",()=>{const on=pan.hidden;pan.hidden=!on;btn.setAttribute("aria-expanded",on);if(on){otro.hidden=true;ob.setAttribute("aria-expanded",false);}});};
 const bS=document.getElementById("p-sobre"),bF=document.getElementById("p-filtros");tog(bS,panSobre,panFil,bF);tog(bF,panFil,panSobre,bS);
@@ -179,7 +181,7 @@ function actualizarBarra(){if(!mapa)return;sMont.value=mapa.id;
 
 /* ---------- entrar y salir del modo mapa ---------- */
 function ajustarCab(){const b=document.querySelector("header.barra");RAIZ.style.setProperty("--p-cab",(b?b.getBoundingClientRect().height:0)+"px");}
-function enMapa(){const on=modo==="mapa"&&!area.hidden&&matchMedia("(min-width:1000px)").matches;RAIZ.classList.toggle("en-mapa",on);if(on){ajustarCab();scrollTo(0,0);}return on;}
+function enMapa(){const on=modo==="mapa"&&!area.hidden&&matchMedia("(min-width:1000px)").matches;RAIZ.classList.toggle("en-mapa",on);moverFiltros(on);if(on){ajustarCab();scrollTo(0,0);}return on;}
 {const _cm=cambiarMapa;cambiarMapa=function(id,selId){relSel=null;cerrarCajon();porEncuadrar=true;_cm(id,selId);enMapa();actualizarBarra();if(selId&&selId!==mapa.centro)abrirCajon();setTimeout(actualizarBarra,60);if(mapa.radial)setTimeout(()=>encuadrarTodo(true),MOV()?950:50);};}
 {const _pm=ponerModo;ponerModo=function(m){_pm(m);enMapa();};}
 {const _vp=verPortada;verPortada=function(){_vp();RAIZ.classList.remove("en-mapa");cerrarCajon();};}
