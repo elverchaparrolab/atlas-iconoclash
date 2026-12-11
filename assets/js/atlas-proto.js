@@ -6,7 +6,7 @@
    - el zoom revela por capas (de lejos, los grupos; de cerca, los títulos) y el mapa se encuadra solo */
 (function(){
 const RAIZ=document.documentElement;RAIZ.classList.add("proto");
-{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/atlas-proto.css?v=20261211f";document.head.appendChild(l);}
+{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/atlas-proto.css?v=20261211g";document.head.appendChild(l);}
 
 /* ---------- familias de relación ---------- */
 const FAM={
@@ -190,4 +190,13 @@ for(const id of ["b-co","b-litigio","b-frag"])document.getElementById(id).addEve
 gb.addEventListener("click",()=>setTimeout(actualizarBarra,0));
 /* la ruta inicial ya se dibujó antes de cargar este archivo */
 if(enMapa()){porEncuadrar=!mapa.radial;actualizarBarra();pintarEnlaces();setTimeout(()=>encuadrarTodo(true),mapa.radial?950:900);}
+
+/* Palimpsesto: clic en un espacio vacío del gráfico o de nuevo en la pieza elegida cierra la ficha */
+(function(){const cons=document.getElementById("cons");let ultimo=null;
+document.documentElement.style.setProperty("--p-cab",(document.querySelector("header")?.getBoundingClientRect().height||52)+"px");
+cons.addEventListener("click",e=>{if(modo!=="pila")return;const svg=e.target.closest("svg");if(!svg||e.target.closest(".ficha"))return;
+ const pieza=e.target.closest(".nodo,.b-nodo,[data-id]");const abierta=cons.classList.contains("con-ficha");
+ if(!pieza){if(abierta&&!e.target.closest("button,a,.b-rel,.b-aflora,.b-cruce,.b-fantasma"))cerrarFicha();ultimo=null;return;}
+ const id=pieza.getAttribute("data-id")||pieza.__data__?.id||pieza;if(id===ultimo&&abierta&&e.detail!==0){setTimeout(cerrarFicha,0);ultimo=null;}else ultimo=id;},true);
+})();
 })();
