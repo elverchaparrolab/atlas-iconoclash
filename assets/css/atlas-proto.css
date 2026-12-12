@@ -81,3 +81,17 @@ html.proto.en-mapa #p-ley{display:block;position:absolute;left:12px;bottom:12px;
   .cons.modo-pila:not(.ampliado) .b-cerrar-ficha{position:fixed!important;top:calc(var(--p-cab,52px) + 18px)!important;right:28px!important;z-index:31!important;transform:none}
   .cons.modo-pila:not(.ampliado) .ficha>:first-child{margin-top:40px}
 }
+
+/* Fluidez del mapa (2026-12-12) */
+html.proto.en-mapa .cons .ficha{padding:22px 24px 28px 28px!important;box-shadow:-14px 0 32px rgba(40,30,20,.10)}
+html.proto.en-mapa .cons .ficha>:first-child{margin-top:30px}
+html.proto.en-mapa #grafo .nodo{transition:opacity .3s ease}
+html.proto.en-mapa #grafo .nodo.atenuado{opacity:.2}
+html.proto.en-mapa #grafo .nodo.atenuado.p-grupo{opacity:.6}
+html.proto.en-mapa #grafo .nodo.atenuado:hover{opacity:1}
+html.proto.en-mapa #grafo .foto{transition:transform .3s cubic-bezier(.22,1,.36,1)}
+html.proto.en-mapa #grafo .nodo.sobre:not(.es-termino) .foto,html.proto.en-mapa #grafo .nodo:not(.es-termino):hover .foto,html.proto.en-mapa #grafo .nodo.sel:not(.es-termino) .foto{transform:scale(var(--hz,1.9))}
+html.proto.en-mapa #grafo .nodo:not(.es-termino):hover .cap,html.proto.en-mapa #grafo .nodo.sobre:not(.es-termino) .cap,html.proto.en-mapa #grafo .nodo.sel:not(.es-termino) .cap{transform:translateY(calc((var(--hz,1.9) - 1) * 27px))}
+html.proto.en-mapa #grafo .nodo.centro.sel .foto{transform:scale(1.9)!important}
+html.proto.en-mapa #grafo .nodo.centro.sel .cap{transform:translateY(46px)!important}
+html.proto.en-mapa:not(.p-listo) .cons .ficha{transition:none!important}

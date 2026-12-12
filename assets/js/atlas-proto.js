@@ -6,7 +6,7 @@
    - el zoom revela por capas (de lejos, los grupos; de cerca, los títulos) y el mapa se encuadra solo */
 (function(){
 const RAIZ=document.documentElement;RAIZ.classList.add("proto");
-{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/atlas-proto.css?v=20261211g";document.head.appendChild(l);}
+{const l=document.createElement("link");l.rel="stylesheet";l.href="assets/css/atlas-proto.css?v=20261212f";document.head.appendChild(l);}
 
 /* ---------- familias de relación ---------- */
 const FAM={
@@ -102,9 +102,9 @@ function elegirRel(l){relSel=l;const a=P[idDe(l.source)],b=P[idDe(l.target)],f=f
 {const _f=ficha;ficha=function(d){_f(d);/* puntos de color por familia en la lista de relaciones de la ficha */
   const li=document.querySelectorAll("#ficha ul.rel li em");li.forEach(em=>{const t=em.textContent.split(" · ")[0].trim(),k=FAM_DE[t]||(t==="contiene"?"contiene":null);
     if(k)em.insertAdjacentHTML("beforebegin",`<span class="p-pt" style="--fam:${FAM[k].c}" title="${esc(FAM[k].n)}"></span>`);});};}
-document.getElementById("b-cerrar-ficha").addEventListener("click",()=>{relSel=null;cerrarCajon();pintarEnlaces();setTimeout(()=>encuadrarTodo(true),320);});
-addEventListener("keydown",e=>{if(e.key==="Escape"&&RAIZ.classList.contains("en-mapa")&&cons.classList.contains("con-ficha")){relSel=null;cerrarCajon();pintarEnlaces();}});
-svg.on("click.proto",e=>{if(modo!=="mapa"||!cons.classList.contains("con-ficha"))return;const tg=e.target;if(!tg.isConnected||[gN,gL,gH,gT].some(s=>s&&s.node().contains(tg))||tg.closest("a,button"))return;relSel=null;cerrarCajon();pintarEnlaces();});
+document.getElementById("b-cerrar-ficha").addEventListener("click",()=>{if(modo==="mapa")volverAlMapa();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&RAIZ.classList.contains("en-mapa")&&modo==="mapa"&&cons.classList.contains("con-ficha"))volverAlMapa();},true);
+svg.on("click.proto",e=>{if(modo!=="mapa"||!cons.classList.contains("con-ficha"))return;const tg=e.target;if(!tg.isConnected||[gN,gL,gH,gT].some(s=>s&&s.node().contains(tg))||tg.closest("a,button"))return;volverAlMapa();});
 
 /* ---------- encuadre: todo el montaje a la vista, sin quedar debajo del cajón ni de la barra ---------- */
 function encuadrarTodo(anim){if(!nodeSel||modo!=="mapa"||!svg.node().clientWidth)return;
@@ -119,7 +119,7 @@ let porEncuadrar=false;
 {const _rc=recentrar;recentrar=function(){if(RAIZ.classList.contains("en-mapa")&&!mapa.radial){porAcomodar=null;encuadrarTodo(true);sim.alpha(.15).restart();return;}_rc();};}
 
 /* ---------- zoom por capas ---------- */
-{const _pz=pintarZoom;pintarZoom=function(T,suave){_pz(T,suave);const k=T.k,n=svg.node();
+{const _pz=pintarZoom;pintarZoom=function(T,suave){_pz(T,suave);const k=T.k,n=svg.node();n.style.setProperty("--hz",Math.max(1.25,Math.min(4,120/(52*k))).toFixed(2));
   n.classList.toggle("p-lejos",k<.5);n.classList.toggle("p-cerca",k>1.1);
   n.style.setProperty("--kz",Math.max(k,.35));n.style.setProperty("--tagz",k<.8?Math.min(2.6,.8/k):1);
   if(linkSel)pintarEnlaces();};}
@@ -200,4 +200,26 @@ cons.addEventListener("click",e=>{if(modo!=="pila")return;const svg=e.target.clo
  if(!pieza){if(abierta&&!e.target.closest("button,a,.b-rel,.b-aflora,.b-cruce,.b-fantasma"))cerrarFicha();ultimo=null;return;}
  const id=pieza.getAttribute("data-id")||pieza.__data__?.id||pieza;if(id===ultimo&&abierta&&e.detail!==0){setTimeout(cerrarFicha,0);ultimo=null;}else ultimo=id;},true);
 })();
+
+/* Fluidez del mapa (2026-12-12): al cerrar la ficha vuelven todas las piezas; en los montajes radiales, elegir una imagen acerca su grupo;
+   las imágenes crecen al pasar el cursor según el acercamiento, y el grupo de la pieza elegida no se apaga del todo */
+function volverAlMapa(){relSel=null;cerrarCajon();porAcomodar=null;
+  if(sel!==mapa.centro){sel=mapa.centro;ficha(P[sel]);}resaltar();
+  if(mapa.radial)encuadrarTodo(true);}
+function grupoDe(id){if(!nodeSel)return null;const ns=nodeSel.data(),por={};ns.forEach(n=>por[n.id]=n);let hub=null;
+  visibles().links.forEach(l=>{const a=idDe(l.source),b=idDe(l.target),o=a===id?b:b===id?a:null;if(o&&por[o]&&por[o]._r&&!por[o].centro&&!hub)hub=por[o];});return hub;}
+function acercarGrupo(id){const n=nodeSel.data().find(d=>d.id===id),hub=grupoDe(id);if(!n||n._r||n.centro||!hub)return;porAcomodar=null;
+  const cajon=Math.min(380,W()*.4),ancho=W()-cajon-30,top=74,alto=H()-top-20;
+  const k=Math.max(.55,Math.min(1.1,Math.min(ancho,alto)/(2*hub._r+150)));
+  const cx=(hub.x*2+n.x)/3,cy=(hub.y*2+n.y)/3;
+  (MOV()?svg.transition().duration(700).ease(d3.easeCubicInOut):svg).call(zoom.transform,d3.zoomIdentity.translate(15+ancho/2-k*cx,top+alto/2-k*cy).scale(k));}
+function marcarGrupo(){if(!nodeSel)return;const hub=(mapa.radial&&sel&&sel!==mapa.centro)?(nodeSel.data().find(d=>d.id===sel)?._r?nodeSel.data().find(d=>d.id===sel):grupoDe(sel)):null;
+  const v=new Set();if(hub){v.add(hub.id);visibles().links.forEach(l=>{const a=idDe(l.source),b=idDe(l.target);if(a===hub.id)v.add(b);if(b===hub.id)v.add(a);});}
+  nodeSel.classed("p-grupo",d=>v.has(d.id)).classed("p-centro",d=>d.id===mapa.centro);}
+setTimeout(()=>RAIZ.classList.add("p-listo"),900);
+{const _r2=resaltar;resaltar=function(){_r2();marcarGrupo();};}
+{const _e2=elegir;elegir=function(id){const yaAbierta=id===sel&&cons.classList.contains("con-ficha")&&modo==="mapa";
+  if(yaAbierta&&id!==mapa.centro){volverAlMapa();return;}
+  _e2(id);if(modo==="mapa"&&mapa.radial&&RAIZ.classList.contains("en-mapa"))acercarGrupo(id);};}
+gN.on("mouseover.proto",e=>{const g=e.target.closest&&e.target.closest(".nodo");if(g&&g.parentNode===gN.node()&&g!==gN.node().lastChild)gN.node().appendChild(g);});
 })();
