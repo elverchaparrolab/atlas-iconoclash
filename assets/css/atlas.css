@@ -401,6 +401,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 
 .pie-lic{flex-basis:100%;margin:6px 0 0;font-size:12px;color:var(--tenue,#5f5c57)}
 .pie-lic a{color:inherit}
+.pie-visitas{flex:1 0 100%;max-width:none;margin:6px 0 0;padding-top:12px;border-top:1px solid var(--linea);font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums;color:var(--tenue)}
+.pie-visitas[hidden]{display:none}
 
 .pie-txt a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 
