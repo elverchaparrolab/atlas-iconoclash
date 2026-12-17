@@ -913,12 +913,21 @@
 
     /* Bucle de animación: solo corre con la vista visible, la pestaña activa y el grafo en pantalla,
        a ~30 fps; con movimiento reducido no hay bucle continuo (2026-12-08). */
-    let ultimoCuadro = 0, grafoEnPantalla = true;
+    let ultimoCuadro = 0, grafoEnPantalla = true, pausaHasta = 0, espPausa = 0;
+    const ruedaAcerca = e => e.ctrlKey || e.metaKey || !!document.fullscreenElement || el("escenario").classList.contains("ampliado");
+    /* mientras la página o el gráfico se desplazan se detiene la flotación y se apagan las sombras (2026-12-17) */
+    function pausar() {
+      if (!grafoEnPantalla) return;
+      if (!espPausa) el("escenario").classList.add("moviendo"); else clearTimeout(espPausa);
+      pausaHasta = performance.now() + 160;
+      espPausa = setTimeout(() => { espPausa = 0; el("escenario").classList.remove("moviendo"); reanudar(); }, 180);
+    }
     function animar(t = 0) {
       rafId = null;
       const vistaEl = document.querySelector(`[data-vista="${cfg.vista}"]`);
       if (!vistaEl || vistaEl.hidden || !rootActual || document.hidden || !grafoEnPantalla) return;
       if (matchMedia("(prefers-reduced-motion: reduce)").matches) { actualizarPosicionesFluidas(); return; }
+      if (t < pausaHasta) return;
       if (t - ultimoCuadro >= 32) {
         ultimoCuadro = t;
         tiempo += 0.044;
@@ -1342,7 +1351,13 @@
       gLinks = gRaiz.append("g").attr("class", "tax-links");
       gNodos = gRaiz.append("g").attr("class", "tax-nodos");
 
-      zoom = d3.zoom().scaleExtent([0.25, 3]).on("zoom", e => gRaiz.attr("transform", e.transform));
+      /* la rueda baja la página; para acercar el gráfico: Ctrl o ⌘ con la rueda, pellizco en el panel táctil,
+         o la rueda sola en pantalla completa (2026-12-17) */
+      zoom = d3.zoom().scaleExtent([0.25, 3])
+        .filter(e => e.type === "wheel" ? ruedaAcerca(e) : !e.ctrlKey && !e.button)
+        .wheelDelta(e => -e.deltaY * (e.deltaMode === 1 ? 0.05 : e.deltaMode ? 1 : 0.002) * (e.ctrlKey && Math.abs(e.deltaY) < 50 ? 10 : 1))
+        .on("zoom", e => { pausar(); gRaiz.attr("transform", e.transform); });
+      addEventListener("scroll", pausar, { passive: true });
       svg.call(zoom);
       svg.on("click", () => {
         if (seleccionId) { detenerTour(); seleccionId = null; aplicarEstadoVisual(); }
@@ -1363,7 +1378,7 @@
       });
       window.addEventListener("pointerup", () => { arrastrandoEsfera = false; });
       svgEl.addEventListener("wheel", e => {
-        if (!esfera3D) return;
+        if (!esfera3D || !ruedaAcerca(e)) return;
         e.preventDefault();
         camScale3D = Math.max(0.45, Math.min(2.2, camScale3D * (e.deltaY < 0 ? 1.08 : 0.92)));
         proyectarEsfera3D();

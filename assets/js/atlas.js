@@ -579,16 +579,23 @@ function ponerModo(m){if(m==="pila"&&modo!=="pila")sel=null;modo=m;document.getE
 
 /* ---------- palimpsesto ---------- */
 const PW=900, PH=600; let fantasmas=false, posGlobal=null, ax=56, az=-28, sep=105, opac=.35, visiblesCapa=new Set(ESTRATOS.map(m=>m.id)), densidad=false, soloLam=false, foco=null;
-function calcularGlobal(){
+/* las posiciones se calculan por partes cuando el navegador está libre, para que abrir el palimpsesto no congele la página (2026-12-17) */
+let simGlobal=null;
+function prepararGlobal(){
   const ids=[...new Set([...MAPAS.flatMap(m=>m.nodos),...ESTRATOS.flatMap(m=>m.nodos),...CRUCES.flatMap(c=>[c.de&&c.de[1],c.a&&c.a[1]].filter(Boolean))])].filter(id=>P[id]&&!P[id].frag);
   const nodos=ids.map(id=>({id}));const byId=Object.fromEntries(nodos.map(n=>[n.id,n]));
   const fijos={cuerpo:[300,330],archivo:[620,220],iconoclashT:[610,450],lengua:[170,140]};
   Object.entries(fijos).forEach(([id,[x,y]])=>{byId[id].fx=x;byId[id].fy=y;});
   const links=MAPAS.flatMap(m=>m.enlaces.filter(l=>byId[l.source]&&byId[l.target]).map(l=>({source:l.source,target:l.target})));
   const s=d3.forceSimulation(nodos).force("charge",d3.forceManyBody().strength(-260)).force("link",d3.forceLink(links).id(d=>d.id).distance(85)).force("col",d3.forceCollide(30)).force("x",d3.forceX(PW/2).strength(.03)).force("y",d3.forceY(PH/2).strength(.05)).stop();
-  for(let i=0;i<400;i++)s.tick();
-  posGlobal={};nodos.forEach(n=>posGlobal[n.id]={x:Math.max(50,Math.min(PW-50,n.x)),y:Math.max(50,Math.min(PH-40,n.y))});
+  simGlobal={s,nodos,i:0};
 }
+function calcularGlobal(hayTiempo){
+  if(posGlobal)return true;if(!simGlobal)prepararGlobal();const {s,nodos}=simGlobal;
+  while(simGlobal.i<400){if(hayTiempo&&!hayTiempo())return false;s.tick();simGlobal.i++;}
+  posGlobal={};nodos.forEach(n=>posGlobal[n.id]={x:Math.max(50,Math.min(PW-50,n.x)),y:Math.max(50,Math.min(PH-40,n.y))});simGlobal=null;return true;
+}
+if("requestIdleCallback"in window){const tanda=d=>{if(!calcularGlobal(()=>d.timeRemaining()>5))requestIdleCallback(tanda);};setTimeout(()=>requestIdleCallback(tanda),1200);}
 function construirPila(){
   if(!posGlobal)calcularGlobal();
   const esc3=document.getElementById("escena");esc3.innerHTML="";
@@ -816,7 +823,8 @@ function ponerVista3d(on){vista3d=on;document.getElementById("b-vista3d").setAtt
   document.getElementById("pila").hidden=!on;document.getElementById("bandas").hidden=on;document.getElementById("modo-pila").classList.toggle("es-3d",on);
   if(on){aplicarPila();marcarPila();}else{construirBandas();}}
 document.getElementById("b-vista3d").addEventListener("click",()=>ponerVista3d(!vista3d));
-document.getElementById("b-palimpsesto").addEventListener("click",()=>{document.getElementById("b-sololam").textContent="Solo: "+mapa.nombre;ponerModo("pila");construirPila();sel=sel||"salcedo";ficha(P[sel]);ponerVista3d(vista3d);});
+document.getElementById("b-palimpsesto").addEventListener("click",()=>{document.getElementById("b-sololam").textContent="Solo: "+mapa.nombre;ponerModo("pila");construirPila();sel=sel||"salcedo";ficha(P[sel]);ponerVista3d(vista3d);
+  if(location.hash!=="#palimpsesto")history.replaceState(null,"","#palimpsesto");/* al recargar se vuelve al palimpsesto y no al montaje (2026-12-17) */});
 document.getElementById("b-sololam").addEventListener("click",e=>{soloLam=!soloLam;e.currentTarget.setAttribute("aria-pressed",soloLam);construirPila();if(!vista3d)construirBandas();});
 document.getElementById("b-fantasmas").addEventListener("click",e=>{fantasmas=!fantasmas;e.currentTarget.setAttribute("aria-pressed",fantasmas);document.getElementById("escena").classList.toggle("fantasmas",fantasmas);document.getElementById("svg-bandas").classList.toggle("fantasmas",fantasmas);document.getElementById("nota-fantasmas").hidden=!fantasmas;});
 document.getElementById("b-densidad").addEventListener("click",e=>{densidad=!densidad;e.currentTarget.setAttribute("aria-pressed",densidad);document.getElementById("escena").classList.toggle("densidad",densidad);aplicarPila();if(!vista3d)construirBandas();});
@@ -956,7 +964,7 @@ function ruta(forzar){
   document.querySelectorAll("[data-vista]").forEach(s=>s.hidden=s.dataset.vista!==v);
   document.querySelectorAll(".tabs a,.tabbar a").forEach(a=>{if(a.getAttribute("href")==="#"+(PADRE[v]||v))a.setAttribute("aria-current","page");else a.removeAttribute("aria-current");});
   if(v==="constelacion"&&forzar!==true){const m=mid&&MAPAS.find(x=>x.id===mid);
-    if(m){if(mapa.id!==m.id||document.getElementById("area-mapa").hidden)cambiarMapa(m.id);}else verPortada();}
+    if(m){if(mapa.id!==m.id||modo==="pila"||document.getElementById("area-mapa").hidden)cambiarMapa(m.id);}else verPortada();}
   const cambio=vistaPrev!==null&&(v!==vistaPrev||(v!=="constelacion"&&location.hash!==hashPrev));hashPrev=location.hash;
   if(cambio&&!pz)scrollTo(0,0);
   const t=v==="constelacion"&&mid&&MAPAS.find(x=>x.id===mid)?MAPAS.find(x=>x.id===mid).nombre:(TITULOS[v]||"");

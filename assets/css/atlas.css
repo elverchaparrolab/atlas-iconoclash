@@ -763,16 +763,16 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 
 
 /* ---------- Taxonomía visual (4 niveles 3D, acabado exacto IRIS / Warburg) ---------- */
-.tax-escenario{position:relative;border:1px solid var(--linea);background:#ffffff;--tax-bg:#ffffff;--tax-dot:#b8bdb4;--tax-fg:#1c1c1b;--tax-tenue:#6e6a61;--tax-anillo:rgba(52,55,49,.12);--tax-card:rgba(255,255,255,.88);--tax-card-borde:rgba(28,28,27,.14);--tax-nodo-bg:#ffffff;--tax-hud-bg:rgba(255,255,255,.88);overflow:hidden}
-.tax-escenario[data-tema="oscuro"]{--tax-bg:#101116;--tax-dot:#3b3e4a;--tax-fg:#f1efe9;--tax-tenue:#9d9b95;--tax-anillo:rgba(241,239,233,.11);--tax-card:rgba(20,21,28,.84);--tax-card-borde:rgba(255,255,255,.14);--tax-nodo-bg:#181a22;--tax-hud-bg:rgba(20,21,28,.84);background:var(--tax-bg)}
+.tax-escenario{position:relative;border:1px solid var(--linea);background:#ffffff;--tax-bg:#ffffff;--tax-dot:#b8bdb4;--tax-fg:#1c1c1b;--tax-tenue:#6e6a61;--tax-anillo:rgba(52,55,49,.12);--tax-card:#ffffff;--tax-card-borde:rgba(28,28,27,.14);--tax-nodo-bg:#ffffff;--tax-hud-bg:#ffffff;overflow:hidden}
+.tax-escenario[data-tema="oscuro"]{--tax-bg:#101116;--tax-dot:#3b3e4a;--tax-fg:#f1efe9;--tax-tenue:#9d9b95;--tax-anillo:rgba(241,239,233,.11);--tax-card:#14151c;--tax-card-borde:rgba(255,255,255,.14);--tax-nodo-bg:#181a22;--tax-hud-bg:#14151c;background:var(--tax-bg)}
 .tax-escenario:fullscreen,.tax-escenario.ampliado{position:fixed;inset:0;z-index:90;width:100vw;height:100vh;border:0;margin:0}
 .tax-escenario:fullscreen .tax-lienzo,.tax-escenario.ampliado .tax-lienzo{height:100vh;min-height:100vh}
-.tax-btn-fs{position:absolute;top:14px;left:14px;z-index:4;background:var(--tax-hud-bg);color:var(--tax-fg);border:1px solid var(--tax-card-borde);border-radius:3px;padding:6px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);transition:background .15s ease,border-color .15s ease}
+.tax-btn-fs{position:absolute;top:14px;left:14px;z-index:4;background:var(--tax-hud-bg);color:var(--tax-fg);border:1px solid var(--tax-card-borde);border-radius:3px;padding:6px 12px;font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:background .15s ease,border-color .15s ease}
 .tax-btn-fs:hover{border-color:var(--tax-fg)}
 .tax-btn-fs[aria-pressed="true"]{background:var(--tax-fg);color:var(--tax-bg);border-color:var(--tax-fg)}
-.tax-hud{box-sizing:border-box;position:absolute;bottom:14px;left:14px;max-width:calc(100% - 388px);z-index:3;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px 10px;background:var(--tax-hud-bg);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--tax-card-borde);border-radius:4px}
+.tax-hud{box-sizing:border-box;position:absolute;bottom:14px;left:14px;max-width:calc(100% - 388px);z-index:3;display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;padding:6px 10px;background:var(--tax-hud-bg);border:1px solid var(--tax-card-borde);border-radius:4px}
 .tax-mas-wrap{position:relative}
-.tax-mas-menu{position:absolute;bottom:calc(100% + 8px);right:0;min-width:168px;display:grid;gap:2px;padding:6px;background:var(--tax-card);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid var(--tax-card-borde);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:10}
+.tax-mas-menu{position:absolute;bottom:calc(100% + 8px);right:0;min-width:168px;display:grid;gap:2px;padding:6px;background:var(--tax-card);border:1px solid var(--tax-card-borde);border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.14);z-index:10}
 .tax-mas-menu[hidden]{display:none}
 .tax-mas-menu button{text-align:left;width:100%;padding:6px 10px;border-bottom:0 !important}
 .tax-hud button{background:transparent;color:var(--tax-tenue);border:1px solid transparent;border-bottom:2px solid transparent;border-radius:2px;padding:5px 8px;font-size:11px;letter-spacing:.07em;transition:color .15s ease,border-color .15s ease,background .15s ease}
@@ -810,9 +810,10 @@ a.puerta:hover h3{text-decoration:underline;text-underline-offset:4px}
 .tax-nodo.n-4:hover .tax-obra-grupo{transform:scale(1.16)}
 .tax-lbl-op,.tax-lbl-dom,.tax-lbl-mec,.tax-lbl-obra,.tax-obra-sigla{pointer-events:none}
 .tax-nodo.n-4 image,.tax-nodo.n-4 .tax-obra-ficha{filter:drop-shadow(0 5px 12px rgba(0,0,0,.18))}
+.tax-escenario.moviendo .tax-nodo.n-4 image,.tax-escenario.moviendo .tax-nodo.n-4 .tax-obra-ficha{filter:none}
 .tax-lateral{position:absolute;top:14px;right:14px;bottom:14px;width:min(340px,calc(100% - 28px));z-index:2;display:flex;flex-direction:column;justify-content:space-between;gap:10px;pointer-events:none}
-.tax-tarjeta{box-sizing:border-box;position:relative;width:100%;background:var(--tax-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--tax-card-borde);border-radius:6px;padding:14px 16px;color:var(--tax-fg);flex:1 1 auto;min-height:0;overflow-y:auto;pointer-events:auto}
-.tax-herramientas{box-sizing:border-box;width:100%;background:var(--tax-card);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--tax-card-borde);border-radius:6px;padding:11px 14px;color:var(--tax-fg);display:grid;gap:8px;flex:0 0 auto;pointer-events:auto}
+.tax-tarjeta{box-sizing:border-box;position:relative;width:100%;background:var(--tax-card);border:1px solid var(--tax-card-borde);border-radius:6px;padding:14px 16px;color:var(--tax-fg);flex:1 1 auto;min-height:0;overflow-y:auto;pointer-events:auto}
+.tax-herramientas{box-sizing:border-box;width:100%;background:var(--tax-card);border:1px solid var(--tax-card-borde);border-radius:6px;padding:11px 14px;color:var(--tax-fg);display:grid;gap:8px;flex:0 0 auto;pointer-events:auto}
 .tax-herramientas .g-rot{font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--tax-tenue)}
 .tax-herr-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .tax-herr-grid button{font-family:var(--mono);font-size:10px;letter-spacing:.05em;padding:7px 8px;border-radius:3px;background:transparent;color:var(--tax-fg);border:1px solid var(--tax-card-borde);text-align:center;transition:background .15s ease,border-color .15s ease}
